@@ -8,14 +8,15 @@ const destination = ref('Tokyo')
 const route = computed(() => routes[destination.value])
 const seat = ref('3A')
 const confirmed = ref(false)
-const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5C', '5E']
+const occupied = ['1A', '1B', '2D', '3C', '4B', '5D']
 </script>
 <template>
     <UICard>
         <div class="flight">
             <div class="ticket">
                 <div class="row"><UIBadge color="neutral" :label="route[3]" /><span>Seoul · Economy</span></div>
-                <UISelect color="neutral"
+                <UISelect
+                    color="neutral"
                     v-model="destination"
                     :items="Object.keys(routes)"
                     aria-label="Destination"
@@ -26,7 +27,7 @@ const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5
                     ><div class="route" :key="destination">
                         <div>ICN<small>10:20</small></div>
                         <div class="path">
-                            <svg viewBox="0 -10 160 56" aria-hidden="true">
+                            <svg viewBox="0 -18 160 68" aria-hidden="true">
                                 <path
                                     d="M2 40Q80 -30 158 40"
                                     fill="none"
@@ -45,46 +46,33 @@ const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5
                         </div>
                     </div> </UITransition
                 ><UISeparator />
-                <UITitle title="Choose your seat" description="Select an available seat on the cabin map." />
+                <div class="row summary">
+                    <div class="swap">
+                        <UITransition variant="blur">
+                            <UITitle
+                                :key="seat + confirmed"
+                                :title="(confirmed ? 'Confirmed · ' : 'Seat ') + seat"
+                                :description="'AD'.includes(seat[1]) ? 'Window' : 'Aisle'"
+                            />
+                        </UITransition>
+                    </div>
+                    <UIButton
+                        color="neutral"
+                        :icon="confirmed ? 'check' : undefined"
+                        :label="confirmed ? 'Change seat' : 'Confirm seat'"
+                        @click="confirmed = !confirmed"
+                    />
+                </div>
             </div>
             <div class="aircraft">
                 <div class="cabin">
-                    <svg
-                        viewBox="0 0 440 400"
-                        class="plane"
-                        aria-hidden="true"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linejoin="round"
-                        fill="none"
-                    >
-                        <g
-                            v-for="side in [1, -1]"
-                            :key="side"
-                            :transform="side === 1 ? '' : 'translate(440 0) scale(-1 1)'"
-                        >
-                            <path d="M60 174V140Q60 130 70 130H78Q87 130 87 140V156M60 141H87" />
-                            <path
-                                d="M112 137L16 208 7 199 11 235 112 212Z M112 197L25 221 M178 322L116 367 115 381 210 365Z"
-                                fill="currentColor"
-                                fill-opacity=".09"
-                            />
-                            <path d="M220 3C187 3 112 49 112 105V261Q112 299 167 324L208 370Q215 379 220 379" />
-                            <path
-                                d="M215 27L185 34 192 47 215 42ZM180 36L160 50 167 58 188 48Z"
-                                fill="currentColor"
-                            />
-                            <path d="M120 98V257" stroke-dasharray="8 9" stroke-width="3.5" stroke-linecap="round" />
-                        </g>
-                        <path d="M220 306Q203 352 220 396Q237 352 220 306Z" fill="currentColor" fill-opacity=".25" />
-                    </svg>
                     <div class="rows">
                         <div class="seats labels" aria-hidden="true">
-                            <span v-for="letter in 'ABC DEF'" :key="letter">{{ letter }}</span>
+                            <span v-for="letter in 'AB CD'" :key="letter">{{ letter }}</span>
                         </div>
                         <div v-for="n in 5" :key="n" class="seats">
-                            <template v-for="letter in 'ABCDEF'" :key="letter">
-                                <span v-if="letter === 'D'">{{ n }}</span>
+                            <template v-for="letter in 'ABCD'" :key="letter">
+                                <span v-if="letter === 'C'">{{ n }}</span>
                                 <button
                                     class="seat"
                                     :class="{ taken: occupied.includes(n + letter) }"
@@ -131,28 +119,11 @@ const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <template #footer
-            ><div class="row summary">
-                <UITransition mode="out-in"
-                    ><UITitle
-                        :key="seat"
-                        :title="'Seat ' + seat"
-                        :description="'AF'.includes(seat[1]) ? 'Window' : 'CD'.includes(seat[1]) ? 'Aisle' : 'Middle'"
-                    />
-                </UITransition>
                 <div class="key">
                     <span>Available</span><span class="selected">Selected</span><span class="taken">Taken</span>
                 </div>
-                <UIButton
-                    :color="'neutral'"
-                    :icon="confirmed ? 'check' : undefined"
-                    :label="confirmed ? 'Change seat' : 'Confirm seat'"
-                    @click="confirmed = !confirmed"
-                />
             </div>
-        </template>
+        </div>
     </UICard>
 </template>
 <style scoped>
@@ -194,34 +165,53 @@ small,
     font-weight: 400;
 }
 
+.swap {
+    display: grid;
+}
+.swap > * {
+    grid-area: 1/1;
+}
 .aircraft {
-    color: var(--ui-text-muted);
+    display: grid;
+    justify-items: center;
+    gap: 16px;
 }
 .cabin {
+    width: min(100%, 290px);
     position: relative;
-    max-width: 415px;
-    aspect-ratio: 440/400;
-    margin: auto;
-    container-type: inline-size;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 40px;
+    padding: 12px 28px 20px;
 }
-.plane {
-    width: 100%;
-    opacity: 0.55;
+.cabin::before,
+.cabin::after {
+    content: '';
+    position: absolute;
+    top: 48px;
+    bottom: 20px;
+    width: 4px;
+    background: repeating-linear-gradient(var(--ui-border) 0 16px, transparent 16px 24px);
+    border-radius: 4px;
+}
+.cabin::before {
+    left: 9px;
+}
+.cabin::after {
+    right: 9px;
 }
 .rows {
-    position: absolute;
-    inset: 17% 29.5% 33%;
     display: grid;
-    grid-template-rows: repeat(6, 1fr);
+    gap: 8px;
 }
 .seats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr) 1.15fr repeat(3, 1fr);
-    gap: 0.55cqw;
+    grid-template-columns: repeat(2, 1fr) 1.25fr repeat(2, 1fr);
+    gap: 6px;
     text-align: center;
 }
 .seats span {
-    font-size: clamp(10px, 3.2cqw, 13px);
+    font-size: 12px;
 }
 .seat {
     cursor: pointer;
@@ -239,7 +229,10 @@ small,
     color: var(--ui-text);
 }
 .seat[aria-pressed='true'] rect {
-    fill-opacity: 0.45;
+    fill-opacity: 1;
+}
+.seat[aria-pressed='true'] path:last-child {
+    stroke: var(--ui-text-inverted);
 }
 .taken {
     color: color-mix(in srgb, var(--ui-text-muted) 40%, transparent);
@@ -256,8 +249,12 @@ small,
     width: 9px;
     height: 9px;
     border-radius: 3px;
-    background: currentColor;
+    border: 1px solid currentColor;
     margin-right: 6px;
+}
+.key .selected:before,
+.key .taken:before {
+    background: currentColor;
 }
 .key .selected {
     color: var(--ui-text);
@@ -292,13 +289,9 @@ small,
         flex-wrap: wrap;
     }
     .key {
-        order: 3;
+        gap: 8px;
         width: 100%;
         margin-top: 10px;
-    }
-    .cabin {
-        width: 112%;
-        margin-inline: -6%;
     }
 }
 </style>
