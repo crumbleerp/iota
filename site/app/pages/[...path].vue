@@ -26,7 +26,7 @@ useSeoMeta({ description: page.description })
 useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
 const outline = ref()
 const active = ref(toc[0]?.to)
-const viewport = computed(() => article.value?.closest('[data-slot="page"]'))
+const viewport = computed(() => article.value?.closest('[data-slot="workspace"]'))
 let sections = []
 function updateSection() {
     const root = viewport.value
@@ -202,7 +202,7 @@ aside {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    max-height: calc(100dvh - 130px);
+    max-height: calc(100dvh - 64px);
     overflow: auto;
 }
 .pager {

@@ -2,7 +2,7 @@
 import { preloadGuide } from './guides'
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
-const { pages, repo, version, start, catalog } = data
+const { pages, repo, version } = data
 const resources = [
     { label: 'Releases', to: repo + '/releases' },
     { label: 'Report an issue', to: repo + '/issues/new/choose' },
@@ -74,10 +74,6 @@ const commands = groups.map(([label, entries]) => ({
     id: label,
     items: entries.map((p) => ({ label: p.title, value: p.url, keywords: p.keywords })),
 }))
-const top = computed(() => [
-    { label: 'Get started', to: start, active: route.path.startsWith('/docs/getting-started/') },
-    { label: 'Components', to: catalog, active: route.path.startsWith(catalog) },
-])
 function shortcuts(e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -104,6 +100,7 @@ watch(
                 v-model:collapsed="collapsed"
                 :breakpoint="touch ? 640 : 0"
                 storage-key="iota-docs-sidebar"
+                :theme="{ content: 'overflow-y-auto', page: 'flex-auto overflow-visible' }"
                 resizable
             >
                 <template #header>
@@ -150,14 +147,6 @@ watch(
                 </template>
                 <template #toolbar>
                     <div class="toolbar">
-                        <div class="desktop">
-                            <UIMenu
-                                color="neutral"
-                                variant="solid"
-                                :items="top"
-                                aria-label="Documentation sections"
-                            />
-                        </div>
                         <div class="compact">
                             <UIButton
                                 to="/"
@@ -254,7 +243,10 @@ watch(
 }
 .toolbar {
     flex: 1;
-    justify-content: space-between;
+    justify-content: flex-end;
+}
+.toolbar > .compact {
+    margin-right: auto;
 }
 .site-layout {
     display: flex;
