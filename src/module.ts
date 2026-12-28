@@ -131,6 +131,8 @@ export default defineNuxtModule<IotaOptions>({
     },
     setup(options, nuxt) {
         const { resolve } = createResolver(import.meta.url)
+        nuxt.options.vite.define ??= {}
+        nuxt.options.vite.define.__IOTA_VARIANTS__ = JSON.stringify(options.theme?.defaultVariants ?? {})
         nuxt.options.vite.optimizeDeps.include.push('highlight.js/lib/core')
         Object.assign(nuxt.options.appConfig, { ui: defu(nuxt.options.appConfig.ui, themes, defaults) })
         const transform = nuxt.options.imports.transform ??= {}

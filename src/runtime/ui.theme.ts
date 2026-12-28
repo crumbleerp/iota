@@ -1,5 +1,5 @@
 /** Shared control sizes, foregrounds, surfaces and matching press tints. */
-export default {
+const theme = {
     filled: ['solid', 'soft', 'subtle'] as const,
     fields: [
         { color: 'neutral' as const, tone: 'field-neutral' },
@@ -58,8 +58,22 @@ export default {
             error: { base: 'bg-poppy text-soot', ripple: 'bg-petal' },
         },
     },
+} as const
+
+declare const __IOTA_VARIANTS__: { size?: string, color?: string }
+
+const selected = typeof __IOTA_VARIANTS__ === 'undefined' ? {} : __IOTA_VARIANTS__
+
+/** Apply configured defaults only to variants supported by Iota. */
+function resolveVariant<T extends string>(choices: Record<T, unknown>, value: string | undefined, fallback: T): T {
+    return value && Object.hasOwn(choices, value) ? value as T : fallback
+}
+
+/** Shared recipes with the module's control defaults. */
+export default {
+    ...theme,
     defaultVariants: {
-        size: 'md',
-        color: 'neutral',
+        size: resolveVariant(theme.variants.size, selected.size, 'md'),
+        color: resolveVariant(theme.variants.color, selected.color, 'neutral'),
     },
 } as const
