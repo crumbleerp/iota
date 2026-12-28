@@ -1,4 +1,5 @@
 <script setup>
+import { MOTION_QUERY, MOTION_SETTLE } from '../../src/runtime/ui.const'
 import { preloadGuide } from './guides'
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
@@ -13,12 +14,30 @@ useHead(() => ({
     link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: systemDark.value ? '/assets/symbol.svg' : '/assets/symbol-light.svg' }],
 }))
 const mode = useColorMode()
+const reducedMotion = useMediaQuery(MOTION_QUERY)
 watch(systemDark, () => {
     mode.preference = 'system'
 })
+let themeTransition
 function toggleMode() {
     const next = mode.value === 'dark' ? 'light' : 'dark'
-    mode.preference = next === (systemDark.value ? 'dark' : 'light') ? 'system' : next
+    const apply = () => {
+        mode.preference = next === (systemDark.value ? 'dark' : 'light') ? 'system' : next
+        return nextTick()
+    }
+    if (reducedMotion.value || !document.startViewTransition) return apply()
+
+    const root = document.documentElement
+    root.classList.add('theme-switching')
+    root.style.setProperty('--theme-duration', `${MOTION_SETTLE}ms`)
+    const transition = document.startViewTransition(apply)
+    themeTransition = transition
+    transition.finished.finally(() => {
+        if (themeTransition !== transition) return
+        themeTransition = undefined
+        root.classList.remove('theme-switching')
+        root.style.removeProperty('--theme-duration')
+    })
 }
 const route = useRoute()
 const drawer = ref(false)
@@ -231,6 +250,15 @@ watch(
     </NuxtApp>
 </template>
 <style>
+html.theme-switching::view-transition {
+    pointer-events: none;
+}
+html.theme-switching::view-transition-group(root),
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+    animation-duration: var(--theme-duration);
+    animation-timing-function: linear;
+}
 .shell {
     height: 100dvh;
 }
