@@ -206,10 +206,12 @@ onBeforeUnmount(() => {
                             ><small>0{{ item.value + 1 }}　/　0:32</small>{{ item.label }}</span
                         ></template
                     >
-                    <template #trailing="{ item }"
-                        ><UITransition
-                            ><UIIcon v-if="index === item.value" name="volume-2" :loop="playing" /></UITransition
-                    ></template>
+                    <template #trailing="{ item }">
+                        <span class="status"
+                            ><UITransition
+                                ><UIIcon v-if="index === item.value" name="volume-2" :loop="playing" /></UITransition
+                        ></span>
+                    </template>
                 </UITabs>
             </div>
         </template>
@@ -339,6 +341,12 @@ h2 {
     align-items: center;
     gap: 10px;
     width: 34%;
+}
+.status {
+    display: grid;
+    place-items: center;
+    width: 1.25em;
+    height: 1.25em;
 }
 .queue {
     display: flex;

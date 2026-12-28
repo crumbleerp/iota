@@ -9,6 +9,21 @@ useSeoMeta({
     ogDescription: description,
 })
 const tab = ref('player')
+const stage = ref()
+let observer
+onMounted(() => {
+    // Keep the tallest visited demo at this width so scrolling never clamps between tabs.
+    let width = 0
+    let height = 0
+    observer = new ResizeObserver(([entry]) => {
+        const rect = entry.contentRect
+        height = width === rect.width ? Math.max(height, rect.height) : rect.height
+        width = rect.width
+        stage.value.style.minHeight = height + 'px'
+    })
+    observer.observe(stage.value.firstElementChild)
+})
+onBeforeUnmount(() => observer?.disconnect())
 const tabs = [
     { label: 'Player', value: 'player' },
     { label: 'Flights', value: 'flights' },
@@ -32,12 +47,17 @@ const tabs = [
             <div class="choices">
                 <UITabs v-model="tab" :items="tabs" :content="false" label="Interactive examples" />
             </div>
-            <UITransition mode="out-in"
-                ><KeepAlive>
-                    <RecordPlayer v-if="tab === 'player'" />
-                    <FlightPass v-else-if="tab === 'flights'" />
-                    <MotionStudy v-else /> </KeepAlive
-            ></UITransition>
+            <div ref="stage">
+                <div class="panels">
+                    <UITransition>
+                        <KeepAlive>
+                            <RecordPlayer v-if="tab === 'player'" />
+                            <FlightPass v-else-if="tab === 'flights'" />
+                            <MotionStudy v-else />
+                        </KeepAlive>
+                    </UITransition>
+                </div>
+            </div>
         </div>
     </UIContainer>
 </template>
@@ -66,6 +86,14 @@ p {
     text-wrap: balance;
     font-size: 18px;
     color: var(--ui-text-muted);
+}
+.panels {
+    display: grid;
+    align-items: start;
+}
+.panels > * {
+    grid-area: 1/1;
+    min-width: 0;
 }
 .choices {
     display: flex;
