@@ -133,23 +133,25 @@ onMounted(() => {
                     aria-label="On this page"
                 />
                 <UISeparator v-if="toc.length" />
-                <UIButton
-                    variant="ghost"
-                    size="sm"
-                    icon="bug"
-                    label="Report an issue"
-                    :to="repo + '/issues/new/choose'"
-                    target="_blank"
-                />
-                <UIButton
-                    v-if="guide.file"
-                    variant="ghost"
-                    size="sm"
-                    icon="pencil"
-                    label="Edit this page"
-                    :to="repo + '/edit/main/' + guide.file + '.md'"
-                    target="_blank"
-                />
+                <div class="page-actions">
+                    <UIButton
+                        variant="ghost"
+                        size="xs"
+                        icon="bug"
+                        label="Report an issue"
+                        :to="repo + '/issues/new/choose'"
+                        target="_blank"
+                    />
+                    <UIButton
+                        v-if="guide.file"
+                        variant="ghost"
+                        size="xs"
+                        icon="pencil"
+                        label="Edit this page"
+                        :to="repo + '/edit/main/' + guide.file + '.md'"
+                        target="_blank"
+                    />
+                </div>
             </aside>
         </div>
     </UIContainer>
@@ -203,9 +205,14 @@ aside {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
     max-height: calc(100dvh - 64px);
     overflow: auto;
+}
+.page-actions {
+    display: grid;
+    justify-items: start;
+    gap: 2px;
 }
 .pager {
     display: grid;
