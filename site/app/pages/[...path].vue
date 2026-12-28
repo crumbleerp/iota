@@ -7,6 +7,16 @@ const page = pages[index]
 const files = import.meta.glob('../../.cache/content/*.json', { import: 'default' })
 const { data: guide } = await useAsyncData('guide-' + index, () => files['../../.cache/content/' + index + '.json']())
 const article = ref()
+const preview = ref('')
+const viewing = ref(false)
+function openImage(event) {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const link = event.target.closest('a')
+    if (!link || link.origin !== location.origin || !/\.(gif|webp|jpe?g|png|svg)$/i.test(link.pathname)) return
+    event.preventDefault()
+    preview.value = link.href
+    viewing.value = true
+}
 const groups = Object.entries(
     Object.groupBy(
         pages.filter((p) => p.component),
@@ -29,7 +39,13 @@ onMounted(() => {
 <template>
     <UIContainer>
         <div class="layout">
-            <article ref="article">
+            <article ref="article" @click="openImage">
+                <UIDialog v-model:open="viewing" title="Image preview" fullscreen>
+                    <template #body>
+                        <img v-if="preview" class="preview" :src="preview" :alt="page.title" />
+                    </template>
+                    <template #footer><UIButton label="Close preview" @click="viewing = false" /></template>
+                </UIDialog>
                 <div class="row">
                     <UIBadge :label="page.group" variant="soft" />
                     <UIButton
@@ -92,6 +108,7 @@ onMounted(() => {
     </UIContainer>
 </template>
 <style scoped>
+.preview {width:100%;max-height:calc(100dvh - 180px);object-fit:contain;border:1px solid var(--ui-border);border-radius:12px}
 .layout {
     max-width: 1110px;
     margin: auto;
