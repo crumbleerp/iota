@@ -72,7 +72,9 @@ export default {
                     description: context.parameters.docs?.description?.story ?? context.parameters.description,
                 }
             },
-            template: `
+            template: new URLSearchParams(location.search).has('embed')
+                ? '<UIProvider><div class="story-demo"><Story /></div></UIProvider>'
+                : `
                 <UIProvider>
                     <UITabs
                         @update:model-value="loadReference"
