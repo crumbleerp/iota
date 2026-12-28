@@ -6,4 +6,4 @@
 
 <p align="center">A UI kit for Nuxt and Vue.</p>
 
-<p align="center"><a href="docs/brand.md">Brand assets</a></p>
+<p align="center"><a href="docs/brand.md">Brand assets</a> · <a href="docs/identity/">Visual identity</a> · <a href="docs/identity/08-motion.md">Motion</a> · <a href="docs/identity/09-iconography.md">Icons</a></p>
