@@ -1,0 +1,11 @@
+node_modules/
+.nuxt/
+.output/
+.cache/
+dist/
+*.log
+*.tgz
+.DS_Store
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
