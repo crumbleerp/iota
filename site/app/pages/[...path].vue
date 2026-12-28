@@ -136,6 +136,7 @@ onMounted(() => {
                 <UIButton
                     variant="ghost"
                     size="sm"
+                    icon="bug"
                     label="Report an issue"
                     :to="repo + '/issues/new/choose'"
                     target="_blank"
@@ -144,6 +145,7 @@ onMounted(() => {
                     v-if="guide.file"
                     variant="ghost"
                     size="sm"
+                    icon="pencil"
                     label="Edit this page"
                     :to="repo + '/edit/main/' + guide.file + '.md'"
                     target="_blank"
