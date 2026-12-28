@@ -10,6 +10,8 @@ import { defu } from 'defu'
 import defaults from './defaults.ts'
 import { resolveDefinitions } from './runtime/components/element/icon/Icon.utils.ts'
 import * as themes from './runtime/components/index.ts'
+import type { IotaOptions } from './module.mjs'
+import type { ModuleDependencies } from 'nuxt/schema'
 
 /** Generate local links without shipping the catalog or renderer to the browser. */
 async function createCatalog(source: string, output: string, cache: string, prepare: boolean): Promise<string> {
@@ -112,9 +114,21 @@ async function createCatalog(source: string, output: string, cache: string, prep
 }
 
 /** Register UI components and generate the editor catalog. */
-export default defineNuxtModule<{ previews?: boolean }>({
+export default defineNuxtModule<IotaOptions>({
     meta: { name: '@crumbleerp/iota', configKey: 'iota' },
-    moduleDependencies: { '@nuxt/ui': { defaults: { prefix: 'Nuxt', fonts: false } } },
+    defaults: { prefix: 'UI' },
+    moduleDependencies(nuxt): ModuleDependencies {
+        const config = nuxt.options as { iota?: IotaOptions, ui?: IotaOptions['ui'] }
+        const shared = { ...config.iota }
+        delete shared.prefix
+        delete shared.previews
+        delete shared.kit
+        delete shared.ui
+        const settings = defu(config.iota?.ui, shared, config.ui, { prefix: 'Nuxt', fonts: false })
+        if ((config.iota?.prefix ?? 'UI') === settings.prefix) throw new Error('Iota and Nuxt UI require different component prefixes.')
+        config.ui = settings
+        return { '@nuxt/ui': {} }
+    },
     setup(options, nuxt) {
         const { resolve } = createResolver(import.meta.url)
         nuxt.options.vite.optimizeDeps.include.push('highlight.js/lib/core')
@@ -122,14 +136,22 @@ export default defineNuxtModule<{ previews?: boolean }>({
         const transform = nuxt.options.imports.transform ??= {}
         transform.include = [...transform.include ?? [], /@crumbleerp\/iota\/dist\/runtime\//]
         nuxt.options.css.unshift(resolve('./runtime/assets/css/main.css'))
-        nuxt.options.build.transpile.push(resolve('./runtime'))
+
         addImports({ name: 'useNotifications', from: resolve('./runtime/composables/useNotifications') })
         addImports({ name: 'useDrag', from: resolve('./runtime/composables/useDrag') })
-        addComponentsDir({ path: resolve('./runtime/components'), ignore: ['internal/**'], prefix: 'UI', extensions: ['vue'], pathPrefix: false })
+        const components = options.kit?.components
+        addComponentsDir({
+            ...components,
+            path: resolve('./runtime/components'),
+            ignore: ['internal/**', ...components?.ignore ?? []],
+            prefix: options.prefix,
+            extensions: ['vue'],
+            pathPrefix: false,
+        })
         nuxt.hook('components:extend', components => {
             const link = components.findIndex(component => component.pascalName === 'NuxtLink' && component.filePath.endsWith('/@nuxt/ui/dist/runtime/components/Link.vue'))
             if (link >= 0) components.splice(link, 1)
-            const icon = components.find(component => component.pascalName === 'UIIcon')
+            const icon = components.find(component => component.filePath === resolve('./runtime/components/element/icon/Icon.vue'))
             if (!icon) return
             const local = resolve('../docs/identity')
             const docs = existsSync(local) ? pathToFileURL(local).href : 'https://github.com/crumbleerp/iota/blob/main/docs/identity'
