@@ -105,6 +105,7 @@ onBeforeUnmount(() => {
     <section ref="host" :id="story.value" class="example">
         <h2 class="section-title"><a :href="'#' + story.value">{{ story.label }}</a></h2>
         <UIMarkdown v-if="story.description" :value="story.description" />
+        <a v-if="/\bcontrols?\b/i.test(story.description)" :href="'/storybook/?path=/story/' + story.value" target="_blank" rel="noopener" class="text-sm underline">Open Storybook controls</a>
         <div class="surface">
             <div class="canvas">
                 <component :is="demo" v-if="demo && !isolated" />
