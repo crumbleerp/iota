@@ -3,8 +3,8 @@ import { tv } from '@nuxt/ui/utils/tv'
 /** Prose inherits the surrounding text color and uses elevated code surfaces. */
 export default tv({
     slots: {
-        root: 'min-w-0 wrap-anywhere leading-relaxed space-y-3',
-        heading: 'font-medium leading-tight mt-6 first:mt-0',
+        root: 'grid min-w-0 grid-cols-1 gap-4 wrap-anywhere leading-relaxed',
+        heading: 'mt-6 font-semibold leading-tight tracking-tight first:mt-0',
         link: 'cursor-pointer outline-hidden transition-opacity interact:opacity-50 motion-reduce:transition-none text-violet-800 dark:text-veil',
         inline: 'rounded bg-elevated px-1 py-0.5 font-cousine text-sm',
         block: 'relative min-w-0',
@@ -29,7 +29,7 @@ export default tv({
     variants: {
         header: { true: { cell: 'py-2.5 font-medium' } },
         depth: {
-            1: { heading: 'text-3xl' }, 2: { heading: 'text-xl' }, 3: { heading: 'text-lg' },
+            1: { heading: 'text-3xl' }, 2: { heading: 'text-2xl' }, 3: { heading: 'text-xl' },
             4: { heading: 'text-base' }, 5: { heading: 'text-sm' }, 6: { heading: 'text-xs' },
         },
         ordered: { true: { list: 'list-decimal' }, false: { list: 'list-disc' } },
