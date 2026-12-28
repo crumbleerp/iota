@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Keep the visible revision in view when a virtual ScrollArea changes column count.
+
 ## 0.2.6
 
 - Select aligns trailing icons, exposes clear and delete actions by name and supports keyboard clearing. Listbox options communicate disabled state.
