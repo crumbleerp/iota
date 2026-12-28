@@ -100,7 +100,7 @@ pnpm storybook
 
 Run `pnpm dev` for the [Nuxt playground](app/app.vue). Run `pnpm pack` to build
 the package locally. In a Nuxt application, install that archive with
-`pnpm add /path/to/crumbleerp-iota-0.1.0.tgz`.
+`pnpm add /path/to/crumbleerp-iota-0.2.0.tgz`.
 
 ## Visual identity
 

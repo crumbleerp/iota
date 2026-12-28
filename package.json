@@ -1,6 +1,6 @@
 {
   "name": "@crumbleerp/iota",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "UI components, motion and themes for Nuxt and Vue",
   "type": "module",
   "repository": {
