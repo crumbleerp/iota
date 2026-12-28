@@ -7,7 +7,7 @@ export default tv({
         panel: 'relative flex min-h-0 shrink-0 flex-col bg-elevated',
         header: 'flex h-15 shrink-0 items-center overflow-hidden whitespace-nowrap py-3 ps-3 pe-3.5',
         caption: 'shrink-0 motion-safe:transition-[opacity,filter] motion-safe:duration-(--motion-blur-duration) motion-safe:ease-out',
-        body: 'min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-2.5',
+        body: 'min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain',
         footer: 'flex h-16 shrink-0 items-center gap-2 overflow-hidden whitespace-nowrap p-4',
         content: 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden',
         toolbar: 'flex shrink-0 items-center gap-2 p-3',

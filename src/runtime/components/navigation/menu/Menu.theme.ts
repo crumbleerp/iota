@@ -18,7 +18,7 @@ export default tv({
         drop: indicator.surface,
         selection: 'pointer-events-none absolute start-0 top-0 opacity-0',
         current: 'menu-current relative font-medium',
-        label: 'flex items-center font-medium',
+        label: 'flex items-center font-semibold text-muted tracking-wide text-xs',
         separator: 'my-1 col-span-full',
         input: 'm-1',
         empty: 'p-3 text-sm text-muted',
