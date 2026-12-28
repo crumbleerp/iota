@@ -24,3 +24,12 @@ NODE_PATH="$PWD/.cache/node_modules" node render.cjs
 The renderer writes the 50 fps GIF and a full-resolution still to
 `docs/assets`. Intermediate PNGs stay in `.cache/frames`. Check both
 theme transitions on light and dark backgrounds before committing.
+
+## Workspace portraits
+
+The three sample profiles use 128 × 128 portraits from Unsplash
+([first](https://images.unsplash.com/photo-1494790108377-be9c29b29330),
+[second](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d),
+[third](https://images.unsplash.com/photo-1531123897727-8f129e1688ce)).
+The [Unsplash License](https://unsplash.com/license) applies to these photos.
+The profile names are fictional.

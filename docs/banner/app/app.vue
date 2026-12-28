@@ -1,5 +1,14 @@
 <script setup>
 import background from './base.png?inline'
+import ava from './avatars/1494790108377-be9c29b29330.jpg?inline'
+import jo from './avatars/1507003211169-0a1dd7228f2d.jpg?inline'
+import max from './avatars/1531123897727-8f129e1688ce.jpg?inline'
+
+const members = [
+    { alt: 'Ava Lee', src: ava },
+    { alt: 'Jo Wu', src: jo },
+    { alt: 'Max Day', src: max },
+]
 const mode = useColorMode()
 const light = ref(false)
 const time = ref(0)
@@ -45,12 +54,7 @@ onMounted(() => {
                         <UITitle title="Workspace" size="md" />
                         <div class="row">
                             <UIAvatarGroup>
-                                <UIAvatar
-                                    v-for="name in ['Ava Lee', 'Jo Wu', 'Max Day']"
-                                    :key="name"
-                                    :alt="name"
-                                    size="lg"
-                                />
+                                <UIAvatar v-for="member in members" :key="member.alt" v-bind="member" size="lg" />
                             </UIAvatarGroup>
                             <UIBadge color="success" variant="soft" label="Online" />
                         </div>
