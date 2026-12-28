@@ -18,10 +18,13 @@ Scale the artwork uniformly. Use the standalone symbol for compact placements.
 
 The [animated banner](assets/header.webp) shows Iota controls in both themes.
 Use the [2000 × 700 still](assets/header.png) for reduced motion.
-The background uses Clarity’s BackgroundGlow GLSL shader at 92 seconds,
-rendered at 2240 × 1560 and cropped from (100, 440). The color grade follows
-Flow. Keep the original Crumble and xlsft credit at (48, 593).
 
-Use `UICard` for the panels and `UIContainer` for the theme switch and
-pagination. Place a `UISeparator` between those controls.
+Use the default Iota background with soft cards on elevated surfaces.
+Keep the wordmark, headline and Crumble / xlsft credit together on the left.
 See [composition](identity/06-composition.md) for layout and timing.
+
+## Link previews
+
+The [1200 × 630 social card](assets/og.png) pairs the wordmark and headline
+with a compact player. Keep 64 px around the composition and 32 px inside
+the player card.

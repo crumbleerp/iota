@@ -14,7 +14,7 @@ const fs = require('node:fs')
         await page.route('**/stage.html', (r) =>
             r.fulfill({
                 contentType: 'text/html',
-                body: `<style>body{margin:0;overflow:hidden}iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:transparent}iframe+iframe{clip-path:circle(0 at 1174px 329px)}</style><iframe src="/?theme=dark"></iframe><iframe src="/?theme=light"></iframe>`,
+                body: `<style>body{margin:0;overflow:hidden}iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:transparent}iframe+iframe{opacity:0}</style><iframe src="/?theme=dark"></iframe><iframe src="/?theme=light"></iframe>`,
             }),
         )
         await page.goto('http://localhost:3498/stage.html', { waitUntil: 'networkidle' })
@@ -38,14 +38,13 @@ const fs = require('node:fs')
             const start = new WeakMap()
             window.tick = async (t) => {
                 const frames = Array.from(document.querySelectorAll('iframe'))
-                const phase = Math.min(1, Math.max(0, (t - 2080) / 700), Math.max(0, (6860 - t) / 700))
-                frames[1].style.clipPath =
-                    'circle(' + (1270 * (1 - Math.cos(Math.PI * phase))) / 2 + 'px at 1174px 329px)'
+                frames[1].style.opacity = Math.min(1, Math.max(0, (t - 2080) / 280), Math.max(0, (6860 - t) / 280))
                 for (const f of frames) {
                     await f.contentWindow.advance(t)
                     const doc = f.contentDocument
                     for (const a of doc.getAnimations()) {
                         if (!start.has(a)) {
+                            if (a.playState === 'paused') continue
                             start.set(a, t)
                             a.pause()
                         }
