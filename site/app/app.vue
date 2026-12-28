@@ -1,4 +1,5 @@
 <script setup>
+import {preloadGuide} from './guides'
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
 const { pages, repo, version, start, catalog } = data
@@ -107,7 +108,7 @@ watch(
                     </div>
                 </template>
                 <template #body="{ collapsed }">
-                    <div class="navigation">
+                    <div class="navigation" @pointerover="preloadGuide" @focusin="preloadGuide">
                         <UIMenu
                             v-model="expanded"
                             :items="menu"

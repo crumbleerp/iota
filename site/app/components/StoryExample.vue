@@ -4,16 +4,13 @@ const sample = shallowRef()
 const props = defineProps({ story: Object, file: String })
 const mode = useColorMode()
 const stories = import.meta.glob('../../../src/runtime/components/*/*/*.stories.ts')
-const isolated = ref(
-    /\/(Error|Sidebar|Drawer|Dialog|NotificationGroup|Notification|Dropdown|ContextMenu|CommandPalette)$/.test(
-        props.file,
-    ),
-)
+const isolated = ref(props.file.endsWith('/NotificationGroup') || props.story.exportName === 'WithinErrorPage')
 const demo = shallowRef()
 async function loadStory() {
     if (isolated.value) return
     try {
         const module = await stories['../../../' + props.file + '.stories.ts']()
+        if (!host.value) return
         const meta = module.default
         const story = module[props.story.exportName]
         const args = reactive({ ...meta.args, ...story.args })
@@ -42,7 +39,7 @@ const mounted = ref(false)
 const ready = ref(false)
 const height = ref(props.file.endsWith('/Error') ? 400 : 210)
 const code = computed(() => '```vue\n' + (sample.value?.() ?? props.story.source) + '\n```')
-let viewport, observer
+let viewport, observer, pending
 onMounted(() => {
     viewport = new IntersectionObserver(
         ([entry]) => {
@@ -51,7 +48,7 @@ onMounted(() => {
             loadStory()
             viewport.disconnect()
         },
-        { rootMargin: isolated.value ? '450px 0px' : '1200px 0px' },
+        { rootMargin: isolated.value ? '0px' : '750px 0px' },
     )
     viewport.observe(host.value)
 })
@@ -71,7 +68,7 @@ function measure(event) {
     observer = new ResizeObserver(resize)
     observer.observe(body)
     if (!body.querySelector('.story-demo')) {
-        const pending = new MutationObserver(() => {
+        pending = new MutationObserver(() => {
             if (body.querySelector('.story-demo')) {
                 pending.disconnect()
                 resize()
@@ -82,6 +79,7 @@ function measure(event) {
     resize()
 }
 onBeforeUnmount(() => {
+    pending?.disconnect()
     viewport?.disconnect()
     observer?.disconnect()
 })
@@ -107,7 +105,10 @@ onBeforeUnmount(() => {
                     @load="measure"
                 />
             </div>
-            <div class="snippet"><UIMarkdown :value="code" /></div>
+            <div class="snippet">
+                <UIMarkdown v-if="mounted" :value="code" />
+                <pre v-else><code>{{story.source}}</code></pre>
+            </div>
         </div>
     </section>
 </template>
@@ -123,6 +124,7 @@ onBeforeUnmount(() => {
     border-top: 1px solid var(--ui-border);
     min-width: 0;
 }
+.snippet > pre { padding:1rem; overflow:auto; font-size:.875rem; line-height:1.625; }
 .snippet :deep(pre) {
     border: 0;
     border-radius: 0;

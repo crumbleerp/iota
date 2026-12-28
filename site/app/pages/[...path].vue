@@ -1,11 +1,11 @@
 <script setup>
+import {guideAt} from '../guides'
 import { pages, repo, catalog } from '../../.cache/content/index.json'
 const route = useRoute()
 const index = pages.findIndex((p) => p.url === route.path.replace(/\/?$/, '/'))
 if (index < 0) throw createError({ statusCode: 404, statusMessage: 'Page not found' })
 const page = pages[index]
-const files = import.meta.glob('../../.cache/content/*.json', { import: 'default' })
-const { data: guide } = await useAsyncData('guide-' + index, () => files['../../.cache/content/' + index + '.json']())
+const { data: guide } = await useAsyncData('guide-' + index, () => guideAt(index), {deep:false})
 const article = ref()
 const groups = Object.entries(
     Object.groupBy(
