@@ -20,7 +20,7 @@ export default tv({
         summary: 'cursor-pointer text-muted hover:text-default font-cousine text-sm',
         keyColumn: 'w-px whitespace-nowrap align-top',
         typeColumn: 'min-w-56 align-top',
-        table: 'w-full border-collapse text-start text-sm leading-5 tabular-nums',
+        table: 'w-full wrap-normal border-collapse text-start text-sm leading-5 tabular-nums',
         header: 'bg-elevated text-default',
         row: 'border-t border-default',
         cell: 'px-4 py-3 text-start sm:px-5',
