@@ -6,7 +6,7 @@ const large = computed(() => props.theme.code.split('\n').length > 7)
 </script>
 <template>
     <section id="component-theme">
-        <h2 class="section-title">Theme</h2>
+        <h2 class="section-title"><a href="#component-theme">Theme</a></h2>
         <div class="frame">
             <header><b>TS</b> {{ theme.name }}</header>
             <div :class="{ collapsed: large && !open }"><UIMarkdown :value="'```ts\n' + theme.code + '\n```'" /></div>

@@ -119,7 +119,8 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
     const content = parts.join('\n\n') + (reference ? '\n\n## API\n\n' + reference.replace(/^## /gm, '### ') : '')
     const headings = []
     let fenced = false
-    for (const line of content.split('\n')) {
+    const lines = content.split('\n')
+    for (const [position, line] of lines.entries()) {
         if (line.startsWith('```')) fenced = !fenced
         if (fenced || !/^#{2,3} /.test(line)) continue
         const text = line.replace(/^#+ /, '').replaceAll('`', '')
@@ -128,6 +129,7 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
             n = 1
         while (headings.some((h) => h.id === id)) id = key + '-' + ++n
         headings.push({ label: text, id })
+        lines[position] = line.replace(/^(#{2,3} )(.+)$/, `$1[$2](#${id})`)
     }
     writeFileSync(
         out + '/' + i + '.json',
@@ -135,7 +137,7 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
             theme: file ? themeFor(file) : undefined,
             changes: file ? history(file) : [],
             intro,
-            content,
+            content: lines.join('\n'),
             items,
             file,
             headings,

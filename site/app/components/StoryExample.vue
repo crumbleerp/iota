@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
     <section ref="host" :id="story.value" class="example">
-        <h2 class="section-title">{{ story.label }}</h2>
+        <h2 class="section-title"><a :href="'#' + story.value">{{ story.label }}</a></h2>
         <UIMarkdown v-if="story.description" :value="story.description" />
         <div class="surface">
             <div class="canvas">

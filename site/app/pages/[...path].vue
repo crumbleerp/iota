@@ -1,4 +1,5 @@
 <script setup>
+import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { guideAt } from '../guides'
 import { pages, repo, catalog } from '../../.cache/content/index.json'
 const route = useRoute()
@@ -23,12 +24,39 @@ const toc = [
 ]
 useSeoMeta({ description: page.description })
 useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
+const outline = ref()
+const active = ref(toc[0]?.to)
+const viewport = computed(() => article.value?.closest('[data-slot="page"]'))
+let sections = []
+function updateSection() {
+    const root = viewport.value
+    if (!root || !sections.length) return
+    const top = root.getBoundingClientRect().top + 40
+    const atEnd = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 1
+    const section = atEnd ? sections.at(-1) : sections.findLast(el => el.getBoundingClientRect().top <= top)
+    active.value = '#' + (section ?? sections[0]).id
+}
+useEventListener(viewport, 'scroll', updateSection, { passive: true })
+useResizeObserver(article, updateSection)
+watch(active, (hash) => {
+    const list = outline.value?.querySelector('.toc-list')
+    const link = list?.querySelector(`a[href$="${hash}"]`)
+    if (!link || !list.clientHeight) return
+    const row = link.getBoundingClientRect()
+    const bounds = list.getBoundingClientRect()
+    if (row.top < bounds.top || row.bottom > bounds.bottom) {
+        list.scrollTop += row.top - bounds.top - (list.clientHeight - row.height) / 2
+    }
+}, { flush: 'post' })
 onMounted(() => {
-    article.value.closest('[data-slot="page"]')?.scrollTo(0, 0)
     article.value.querySelectorAll('.guide h2,.guide h3').forEach((el, i) => {
         if (guide.value.headings[i]) el.id = guide.value.headings[i].id
     })
-    if (route.hash) document.getElementById(route.hash.slice(1))?.scrollIntoView()
+    sections = toc.map(item => article.value.querySelector(item.to)).filter(Boolean)
+    const target = sections.find(el => '#' + el.id === route.hash)
+    if (target) target.scrollIntoView()
+    else viewport.value?.scrollTo(0, 0)
+    updateSection()
 })
 </script>
 <template>
@@ -51,7 +79,7 @@ onMounted(() => {
                 <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" />
                 <template v-if="page.url === catalog">
                     <section v-for="[name, entries] in groups" :key="name" class="chapter" :id="name.toLowerCase()">
-                        <h2 class="section-title">{{ name }}</h2>
+                        <h2 class="section-title"><a :href="'#' + name.toLowerCase()">{{ name }}</a></h2>
                         <div class="catalog">
                             <NuxtLink v-for="entry in entries" :key="entry.url" :to="entry.url" no-prefetch>
                                 <img
@@ -91,13 +119,17 @@ onMounted(() => {
                     </template>
                 </nav>
             </article>
-            <aside>
+            <aside ref="outline">
                 <UITitle v-if="toc.length" title="On this page" size="sm" />
                 <UIMenu
                     color="neutral"
                     v-if="toc.length"
                     orientation="vertical"
                     :items="toc"
+                    :selected="active"
+                    value-key="to"
+                    variant="solid"
+                    :theme="{ viewport: 'toc-list' }"
                     aria-label="On this page"
                 />
                 <UISeparator v-if="toc.length" />
@@ -121,6 +153,15 @@ onMounted(() => {
     </UIContainer>
 </template>
 <style scoped>
+.document :deep(:is(.section-title, .guide h2, .guide h3) > a) {
+    color: inherit;
+    text-decoration: none;
+}
+.document :deep(:is(.section-title, .guide h2, .guide h3) > a:is(:hover, :focus-visible)) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+.chapter,
 .document :deep(.guide > article > :is(h2, h3)) {
     scroll-margin-top: 24px;
 }

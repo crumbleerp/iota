@@ -4,7 +4,7 @@ defineProps({ changes: Array })
 </script>
 <template>
     <section id="changelog">
-        <h2 class="section-title">Changelog</h2>
+        <h2 class="section-title"><a href="#changelog">Changelog</a></h2>
         <ol>
             <li v-for="group in changes" :key="group.tag">
                 <span class="marker"><UIIcon name="package" :size="14" /></span>
