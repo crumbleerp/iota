@@ -13,5 +13,14 @@ MARKDOWN_HIGHLIGHT.registerLanguage('typescript', typescript)
 MARKDOWN_HIGHLIGHT.registerLanguage('xml', xml)
 MARKDOWN_HIGHLIGHT.registerLanguage('css', css)
 MARKDOWN_HIGHLIGHT.registerLanguage('json', json)
-MARKDOWN_HIGHLIGHT.registerLanguage('bash', bash)
+MARKDOWN_HIGHLIGHT.registerLanguage('bash', (hljs) => {
+    const grammar = bash(hljs)
+    grammar.contains?.unshift(
+        { scope: 'built_in', match: /\b(?:pnpm|npm|npx|yarn|bun|node|git)\b/ },
+        { scope: 'keyword', match: /\b(?:add|install|run|exec|build|dev|test)\b/ },
+        { scope: 'string', match: /@[\w.-]+\/[\w.-]+/ },
+    )
+    return grammar
+})
+MARKDOWN_HIGHLIGHT.registerAliases(['sh', 'shell', 'zsh'], { languageName: 'bash' })
 MARKDOWN_HIGHLIGHT.registerAliases('vue', { languageName: 'xml' })

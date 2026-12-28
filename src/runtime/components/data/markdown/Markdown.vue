@@ -1,6 +1,8 @@
 <script setup lang="ts">
+    import { useClipboard } from '@vueuse/core'
     import { marked, type Token, type Tokens } from 'marked'
-    import { h, type VNodeChild } from 'vue'
+    import { defineComponent, h, type VNodeChild } from 'vue'
+    import UIButton from '../../element/button/Button.vue'
     import UISeparator from '../../element/separator/Separator.vue'
     import Quote from '../../internal/quote/Quote.vue'
     import UIPreview from '../../overlay/preview/Preview.vue'
@@ -14,6 +16,18 @@
     }>()
 
     const styles = recipe()
+    const Copy = defineComponent({
+        props: { source: { type: String, required: true } },
+        setup(input) {
+            const { copy, copied } = useClipboard({ legacy: true })
+            return () => h(UIButton, {
+                size: 'xs', variant: 'outline', square: true,
+                icon: copied.value ? 'check' : 'copy',
+                'aria-label': copied.value ? 'Copied' : 'Copy code',
+                onClick: () => copy(input.source),
+            })
+        },
+    })
     const methods = {
         resolveUrl(href: string, image = false) {
             try {
@@ -30,7 +44,10 @@
             const code = language && MARKDOWN_HIGHLIGHT.getLanguage(language)
                 ? h('code', { ...attrs, innerHTML: MARKDOWN_HIGHLIGHT.highlight(token.text, { language, ignoreIllegals: true }).value })
                 : h('code', attrs, token.text)
-            return h('pre', { tabindex: 0, class: styles.pre({ class: props.theme?.pre }) }, [code])
+            return h('div', { class: styles.block() }, [
+                h('pre', { tabindex: 0, class: styles.pre({ class: props.theme?.pre }) }, [code]),
+                h('div', { class: styles.copy() }, [h(Copy, { source: token.text })]),
+            ])
         },
         renderSignature(token: Token): VNodeChild {
             if (token.type === 'link') {
@@ -97,7 +114,7 @@
                     ]),
                 ])
             }
-            case 'codespan': return h('code', { class: styles.inline({ class: props.theme?.inline }) }, token.text)
+            case 'codespan': return /^[\w-]+\??: /.test(token.text) ? methods.renderSignature(token) : h('code', { class: styles.inline({ class: props.theme?.inline }) }, token.text)
             case 'code': return methods.renderCode(token as Tokens.Code)
             case 'escape': return token.text
             case 'text': return token.tokens?.map(methods.renderToken) ?? token.text
