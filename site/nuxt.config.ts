@@ -4,6 +4,9 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     modules: ['../src/module'],
     dir: { public: '.cache/public' },
+    $development: {
+        experimental: { payloadExtraction: false, defaults: { nuxtLink: { prefetch: false } } },
+    },
     devtools: { enabled: false },
     app: { head: { htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/assets/symbol-light.svg' }] } },
     nitro: { prerender: { crawlLinks: false, routes: ['/', ...data.pages.map((page) => page.url)] } },

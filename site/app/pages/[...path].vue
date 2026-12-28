@@ -21,6 +21,7 @@ const toc = [
     ...(guide.value.theme ? [{label:'Theme', to:'#component-theme'}] : []),
     ...(guide.value.changes?.length ? [{label:'Changelog', to:'#changelog'}] : []),
 ]
+useSeoMeta({ description: page.description })
 useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
 onMounted(() => {
     article.value.closest('[data-slot="page"]')?.scrollTo(0, 0)
