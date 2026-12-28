@@ -16,9 +16,11 @@ Scale the artwork uniformly. Use the standalone symbol for compact placements.
 
 ## Repository banner
 
-The [2000 × 700 banner](assets/header.png) pairs the notification settings template
-with its preview. The background uses Clarity’s BackgroundGlow GLSL shader
-at 92 seconds, rendered at 2240 × 1560 and cropped from (100, 440).
-The color grade follows Flow. Panel labels use Google Sans at 20 px and
-source code uses Google Sans Code at 18 px. Keep the original Crumble and
-xlsft credit at (48, 593).
+The [animated banner](assets/header.gif) shows Iota controls in both themes.
+Use the [2000 × 700 still](assets/header.png) for reduced motion.
+The background uses Clarity’s BackgroundGlow GLSL shader at 92 seconds,
+rendered at 2240 × 1560 and cropped from (100, 440). The color grade follows
+Flow. Keep the original Crumble and xlsft credit at (48, 593).
+
+Render the panels with `UICard` and the active theme’s elevated surface.
+See [composition](identity/06-composition.md) for layout and timing.

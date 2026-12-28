@@ -1,20 +1,20 @@
 # Banner composition
 
-![Iota repository banner showing a notification form beside its Vue template](../assets/header.png)
+![Iota components in dark mode](../assets/header.png)
 
-The **2000 × 700** canvas places the [wordmark](03-spacing.md) and description
-in the open space above the editor. The two background panels introduce
-components and theme tokens. They fade toward the lower corners so the
-credit stays readable.
+Keep the [wordmark](03-spacing.md) and description centered above the
+notifications card. Arrange nine cards in five columns. Step the outer
+columns up to leave room for the credit below the workspace controls.
 
-| Element | Position and dimensions |
-| --- | --- |
-| Rear panels | Start at y = 122, with inner edges at x = 667 and 1335 |
-| Editor | Starts at (271, 228) and extends below the frame |
-| Split | x = 942 with a 50 px header |
-| Preview card | 508 × 344 at (1082, 321) |
-| Credit | 327 × 60 at (48, 593) |
+| Column | Top at 1400 × 490 | Contents |
+| --- | ---: | --- |
+| Left | 85 px | Workspace, search and shortcut |
+| Inner left | 143 px | Appearance, opacity and grid settings |
+| Center | 173 px | Notification switches and save feedback |
+| Inner right | 143 px | Export progress and format |
+| Right | 85 px | Layers, color mode and pagination |
 
-Use the [brand specification](../brand.md#repository-banner) for the GLSL frame
-and typography. Keep the labels in the template and preview identical.
-At thumbnail size, check that the square and name still read as a single logo.
+The [animation](../assets/header.gif) loops over 80 frames at 80 ms per frame.
+Light mode expands from the theme switch at frame 24. Dark mode returns
+from the same point at frame 64. Keep the [shader, logo and credit](../brand.md#repository-banner)
+fixed throughout. Use the first frame when reduced motion is requested.
