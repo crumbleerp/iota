@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Pagination follows the selected page URL even when the range of visible links shifts during a click.
+
 ## 0.2.2
 
 - Transition now renders updated scoped slots. Calendar headings, weekdays and grids follow navigation, locale and externally controlled dates.
