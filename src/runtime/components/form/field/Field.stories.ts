@@ -1,5 +1,5 @@
-import { useClipboard } from '@vueuse/core'
 import Form from '@nuxt/ui/components/Form.vue'
+import { useClipboard } from '@vueuse/core'
 import { computed, h, onScopeDispose, ref } from 'vue'
 import { FIELD_COLORS, FIELD_VARIANTS } from '../../../storybook/const'
 import { UI_SIZES } from '../../../ui.const'
