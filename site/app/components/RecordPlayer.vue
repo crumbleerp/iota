@@ -1,9 +1,12 @@
 <script setup>
+import { useMediaQuery } from '@vueuse/core'
+const compact = useMediaQuery('(max-width: 880px)')
 const tracks = [
     { title: 'Afterglow', artist: 'Iota Ensemble', tint: '#ff6739', notes: [57, 64, 69, 72, 76, 71, 64, 67] },
     { title: 'Blue Hour', artist: 'Iota Ensemble', tint: '#619aff', notes: [50, 57, 65, 69, 72, 64, 62, 57] },
     { title: 'Soft Focus', artist: 'Iota Ensemble', tint: '#b089ff', notes: [53, 60, 67, 69, 72, 77, 76, 67] },
 ]
+const queue = tracks.map((track, value) => ({ ...track, value, label: track.title }))
 const index = ref(0)
 const track = computed(() => tracks[index.value])
 const position = ref(0)
@@ -93,52 +96,57 @@ onBeforeUnmount(() => {
 </script>
 <template>
     <UICard>
-        <div class="player" :style="{ '--ink': track.tint }">
-            <div class="sleeve" :key="index">
-                <div class="disc" :class="{ playing }"></div>
-                <div class="art">
-                    <svg viewBox="0 0 300 300" aria-hidden="true">
-                        <defs>
-                            <filter id="paper"><feTurbulence baseFrequency=".72" numOctaves="3" /></filter>
-                        </defs>
-                        <g :transform="'rotate(' + (-32 + index * 30) + ' 150 150)'">
-                            <ellipse
-                                v-for="n in 30"
-                                :key="n"
-                                :cx="140 + Math.sin(n / 9) * 48"
-                                :cy="n * 8 + 30"
-                                :rx="138 - 37 * Math.cos(n / 5)"
-                                ry="49"
-                                stroke="#19151e"
-                                stroke-width="4"
-                                fill="none"
-                            />
-                        </g>
-                        <rect width="300" height="300" filter="url(#paper)" opacity=".32" />
-                    </svg>
-                    <strong>{{ track.title }}</strong><small>IOTA RECORDS　/　0{{ index + 1 }}</small>
+        <div class="player">
+            <UITransition mode="out-in">
+                <div class="sleeve" :key="index" :style="{ '--ink': track.tint }">
+                    <div class="disc" :class="{ playing }"></div>
+                    <div class="art">
+                        <svg viewBox="0 0 300 300" aria-hidden="true">
+                            <defs>
+                                <filter id="paper"><feTurbulence baseFrequency=".72" numOctaves="3" /></filter>
+                            </defs>
+                            <g :transform="'rotate(' + (-32 + index * 30) + ' 150 150)'">
+                                <ellipse
+                                    v-for="n in 30"
+                                    :key="n"
+                                    :cx="140 + Math.sin(n / 9) * 48"
+                                    :cy="n * 8 + 30"
+                                    :rx="138 - 37 * Math.cos(n / 5)"
+                                    ry="49"
+                                    stroke="#19151e"
+                                    stroke-width="4"
+                                    fill="none"
+                                />
+                            </g>
+                            <rect width="300" height="300" filter="url(#paper)" opacity=".32" />
+                        </svg>
+                        <strong>{{ track.title }}</strong><small>IOTA RECORDS　/　0{{ index + 1 }}</small>
+                    </div>
                 </div>
-            </div>
+            </UITransition>
             <div class="transport">
                 <div class="row">
                     <UIBadge label="Studio sessions" variant="soft" color="primary" /><span
                         >0{{ index + 1 }} / 03</span
                     >
                 </div>
-                <h2>{{ track.title }}</h2>
+                <UITransition mode="out-in"
+                    ><h2 :key="index">{{ track.title }}</h2></UITransition
+                >
                 <span>{{ track.artist }}</span>
-                <div class="wave" aria-hidden="true">
-                    <i
-                        v-for="n in 80"
-                        :key="n"
-                        :style="{
-                            height:
-                                Math.round(15 + 68 * Math.abs(Math.cos(n * 0.74) * Math.sin(n * 0.153 + index))) +
-                                '%',
-                            background: n <= (position * 80) / duration ? 'var(--ink)' : undefined,
-                        }"
-                    />
-                </div>
+                <UITransition mode="out-in"
+                    ><div class="wave" :key="index" aria-hidden="true">
+                        <i
+                            v-for="n in 80"
+                            :key="n"
+                            :style="{
+                                height:
+                                    Math.round(15 + 68 * Math.abs(Math.cos(n * 0.74) * Math.sin(n * 0.153 + index))) +
+                                    '%',
+                                background: n <= (position * 80) / duration ? track.tint : undefined,
+                            }"
+                        /></div
+                ></UITransition>
                 <UISlider
                     :model-value="position"
                     :max="duration"
@@ -180,13 +188,29 @@ onBeforeUnmount(() => {
         </div>
         <template #footer>
             <div class="queue">
-                <button v-for="(item, i) in tracks" :key="item.title" :aria-pressed="index === i" @click="select(i)">
-                    <span class="mini" :style="{ backgroundColor: item.tint }"></span>
-                    <span
-                        ><small>0{{ i + 1 }}　/　0:32</small>{{ item.title }}</span
+                <UITabs
+                    label="Track list"
+                    :model-value="index"
+                    :items="queue"
+                    :content="false"
+                    :orientation="compact ? 'vertical' : 'horizontal'"
+                    variant="ghost"
+                    size="xl"
+                    @update:model-value="select"
+                >
+                    <template #leading="{ item }"
+                        ><span class="mini" :style="{ backgroundColor: item.tint }"></span
+                    ></template>
+                    <template #default="{ item }"
+                        ><span class="track"
+                            ><small>0{{ item.value + 1 }}　/　0:32</small>{{ item.label }}</span
+                        ></template
                     >
-                    <UIIcon v-if="i === index" name="volume-2" :loop="playing" />
-                </button>
+                    <template #trailing="{ item }"
+                        ><UITransition
+                            ><UIIcon v-if="index === item.value" name="volume-2" :loop="playing" /></UITransition
+                    ></template>
+                </UITabs>
             </div>
         </template>
     </UICard>
@@ -283,19 +307,10 @@ h2 {
     .playing {
         animation-play-state: running;
     }
-    .sleeve {
-        animation: slide 0.38s var(--ease-settle);
-    }
 }
 @keyframes spin {
     to {
         transform: rotate(360deg);
-    }
-}
-@keyframes slide {
-    from {
-        transform: translateX(-6%);
-        opacity: 0.4;
     }
 }
 @container (max-width:680px) {
@@ -326,21 +341,14 @@ h2 {
     width: 34%;
 }
 .queue {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-.queue button {
     display: flex;
-    align-items: center;
-    text-align: left;
-    gap: 12px;
-    cursor: pointer;
-    font-weight: 550;
+    justify-content: center;
 }
-.queue button:hover,
-.queue button[aria-pressed='true'] {
-    color: var(--ui-primary);
+.track {
+    display: block;
+    text-align: left;
+    min-width: 12cqw;
+    font-size: 15px;
 }
 .queue small {
     display: block;
@@ -349,14 +357,14 @@ h2 {
     font-variant-numeric: tabular-nums;
 }
 .mini {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     border-radius: 6px;
     background-image: repeating-radial-gradient(ellipse at 85% 60%, #18141e 0 2px, transparent 2px 5px);
 }
 @container (max-width:680px) {
     .queue {
-        grid-template-columns: 1fr;
+        justify-content: flex-start;
     }
     .volume {
         width: 30%;
