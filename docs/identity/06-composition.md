@@ -5,7 +5,7 @@
 The **2000 × 700** canvas places the [wordmark](03-spacing.md) and description
 in the open space above the editor. The two background panels introduce
 components and theme tokens. They fade toward the lower corners so the
-credit and release label stay readable.
+credit stays readable.
 
 | Element | Position and dimensions |
 | --- | --- |
