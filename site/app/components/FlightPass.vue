@@ -12,6 +12,17 @@ const routes = {
     Taipei: ['TPE', '12:05', '2h 45m', 'IO 418'],
     Osaka: ['KIX', '12:10', '1h 50m', 'IO 712'],
 }
+const destinationSelect = ref()
+function keepDestinationInView(open) {
+    if (!open || !window.matchMedia('(pointer: coarse)').matches) return
+    const workspace = destinationSelect.value?.triggerRef?.closest('[data-slot="workspace"]')
+    if (!workspace) return
+    const top = workspace.scrollTop
+    // Keep native focus scrolling inside the list when the mobile popup mounts.
+    requestAnimationFrame(() => {
+        if (workspace.isConnected && workspace.scrollTop !== top) workspace.scrollTo({ top, behavior: 'instant' })
+    })
+}
 const destination = ref('Tokyo')
 const route = computed(() => routes[destination.value])
 const seat = ref('3A')
@@ -23,6 +34,8 @@ const occupied = ['1A', '1B', '2D', '3C', '4B', '5D']
         <div class="ticket">
             <div class="row"><UIBadge color="neutral" :label="route[3]" /><span>Seoul · Economy</span></div>
             <UISelect
+                ref="destinationSelect"
+                @update:open="keepDestinationInView"
                 color="neutral"
                 v-model="destination"
                 :items="Object.keys(routes)"

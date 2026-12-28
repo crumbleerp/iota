@@ -157,7 +157,7 @@ watch(
                 mobile-mode="inline"
                 :breakpoint="768"
                 storage-key="iota-docs-sidebar"
-                :theme="{ content: 'overflow-y-auto motion-safe:scroll-smooth', page: 'flex-auto overflow-visible' }"
+                :theme="{ content: route.path === '/' ? 'overflow-y-auto' : 'overflow-y-auto motion-safe:scroll-smooth', page: 'flex-auto overflow-visible' }"
                 resizable
             >
                 <template #header>
