@@ -57,6 +57,11 @@
     const current = computed<number>(() => Math.min(count.value, Math.max(1, page.value ?? props.defaultPage)))
     const outlineMasks: Animation[] = []
     const methods = {
+        select(next: number) {
+            // Let the browser follow the original href before numbered links shift.
+            if (props.to) setTimeout(() => { page.value = next }, 0)
+            else page.value = next
+        },
         outline(label: HTMLElement) {
             if (props.variant !== 'outline') return 'none'
             const shadow = getComputedStyle(label).boxShadow
@@ -193,7 +198,7 @@
                 v-bind="$attrs" :as="as" :page="current" :total="total" :items-per-page="Math.max(1, itemsPerPage)"
                 :sibling-count="siblingCount ?? (width && width < 360 ? 1 : 2)"
                 :disabled="disabled" :show-edges="showEdges" :show-controls="showControls"
-                :ui="theme" @update:page="page = $event"
+                :ui="theme" @update:page="methods.select"
             >
                 <template v-for="control in PAGINATION_CONTROLS.filter(key => showControls || slots[key])" #[control]>
                     <slot :name="control">
