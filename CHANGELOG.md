@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Transition now renders updated scoped slots. Calendar headings, weekdays and grids follow navigation, locale and externally controlled dates.
+
 ## 0.2.1
 
 - Textarea keeps edits on blur and rerender, including inside named forms.
