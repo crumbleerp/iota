@@ -110,6 +110,7 @@ onBeforeUnmount(() => {
                 <pre v-else><code>{{story.source}}</code></pre>
             </div>
         </div>
+        <UIAlert v-if="file.endsWith('/Calendar') && story.exportName==='Default'" color="neutral" variant="soft" icon="globe" description="Calendar uses @internationalized/date. The browser locale sets weekday names and the start of the week. Pass locale to use the same language on the server and client." />
     </section>
 </template>
 <style scoped>

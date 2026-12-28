@@ -1,3 +1,4 @@
+import {describeStory} from './descriptions.mjs'
 import { themeFor } from './theme.mjs'
 import { history } from './history.mjs'
 import ts from 'typescript'
@@ -72,7 +73,8 @@ for (const [key, items] of Object.entries(grouped)) {
         }
     }
     const vue = resolve(file + '.vue')
-    const reference = createReference(vue, checker.getComponentMeta(vue), false).split('\n').slice(1).join('\n')
+    const meta = checker.getComponentMeta(vue)
+    const reference = createReference(vue, meta, false).split('\n').slice(1).join('\n')
     const md = read(file + '.md')
         .replace(/^# .*\n/, '')
         .trim()
@@ -92,7 +94,7 @@ for (const [key, items] of Object.entries(grouped)) {
                 value: id,
                 exportName,
                 label: name,
-                description: ts.getTextOfJSDocComment(ts.getJSDocCommentsAndTags(node)[0]?.comment),
+                description: describeStory(title, exportName, ts.getTextOfJSDocComment(ts.getJSDocCommentsAndTags(node)[0]?.comment), meta.props),
                 source,
                 line: tree.getLineAndCharacterOfPosition(node.getStart()).line + 1,
             }
