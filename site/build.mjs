@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, mkdirSync, cpSync, writeFileSync, rmSync } from 'node:fs'
+import { readFileSync, mkdirSync, cpSync, writeFileSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createChecker } from 'vue-component-meta'
 import { createReference } from '../src/runtime/storybook/utils/reference.ts'
@@ -71,26 +71,35 @@ for (const [key, items] of Object.entries(grouped)) {
         reference,
     })
 }
-const identity = readdirSync('docs/identity').filter((n) => n.endsWith('.md'))
-const designPath = (n) => brand + (n === 'README.md' ? '' : n.slice(3, -3) + '/')
-for (const file of ['README.md', ...identity.filter((n) => n !== 'README.md'), 'brand.md']) {
-    const path = file === 'brand.md' ? 'docs/brand.md' : 'docs/identity/' + file
-    let md = read(path).replace(/\]\(([^)]+)\)/g, (match, href) => {
-        if (/^(https?:|#)/.test(href)) return match
-        const u = new URL(href, 'https://iota.xlsft.com/' + path)
-        let url = u.pathname
-        if (url === '/docs/banner/') url = repo + '/tree/main/docs/banner'
-        if (url === '/docs/brand.md') url = brand + 'brand/'
-        if (url.startsWith('/docs/identity/') && url.endsWith('.md')) url = designPath(url.split('/').pop())
-        return '](' + url + u.hash + ')'
-    })
-    const title =
-        file === 'brand.md'
-            ? 'Brand assets'
-            : file === 'README.md'
-              ? 'Design system'
-              : md.split('\n')[0].replace(/^# (Iota )?/, '')
-    add('Design system', title, file === 'brand.md' ? brand + 'brand/' : designPath(file), md.replace(/^# .*\n/, ''))
+const guides = {
+    '00-typography.md': 'Typography',
+    '04-colors.md': 'Colors',
+    '05-geometry.md': 'Geometry',
+    '08-motion.md': 'Motion',
+    '09-iconography.md': 'Iconography',
+}
+const designPath = (file) => brand + file.slice(3, -3) + '/'
+add(
+    'Design system',
+    'Overview',
+    brand,
+    'Iota uses the same tokens across controls, navigation and overlays. Explore the typography, colors and motion behind the components.\n\n' +
+        Object.entries(guides)
+            .map(([file, title]) => `- [${title}](${designPath(file)})`)
+            .join('\n'),
+)
+for (const [file, title] of Object.entries(guides)) {
+    const md = read('docs/identity/' + file)
+        .split('## Design history')[0]
+        .replace(/^# .*\n/, '')
+        .replace(/^The \[Iota wordmark\].*$/m, '')
+        .replace(/\]\(([^)]+)\)/g, (match, href) => {
+            if (/^(https?:|#)/.test(href)) return match
+            const [target, hash] = href.split('#')
+            if (target in guides) return '](' + designPath(target) + (hash ? '#' + hash : '') + ')'
+            return '](/docs/identity/' + target.replace(/^\.\//, '') + ')'
+        })
+    add('Design system', title, designPath(file), md)
 }
 
 const index = pages.map(({ group, title, url, items, md, reference, file }, i) => {
@@ -122,6 +131,12 @@ writeFileSync(out + '/index.json', JSON.stringify({ pages: index, version, repo,
 console.log(pages.length, 'guides and indexes,', stories.length, 'examples')
 const assets = 'site/.cache/public'
 rmSync(assets, { recursive: true, force: true })
-for (const from of ['assets', 'docs/identity/assets', 'docs/assets', 'dist/storybook']) {
+for (const from of ['assets/logo.svg', 'assets/logo-light.svg', 'assets/symbol-light.svg', 'dist/storybook']) {
     cpSync(from, assets + '/' + from.replace(/^dist\//, ''), { recursive: true })
+}
+
+for (const { md } of pages) {
+    for (const [, path] of md.matchAll(/\]\(\/(docs\/identity\/assets\/[^)]+)\)/g)) {
+        if (!path.includes('..')) cpSync(path, assets + '/' + path)
+    }
 }
