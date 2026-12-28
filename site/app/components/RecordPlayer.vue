@@ -1,106 +1,103 @@
 <script setup>
+import afterglow from '../media/afterglow.mp3'
+import blueHour from '../media/blue-hour.mp3'
+import softFocus from '../media/soft-focus.mp3'
+const sources = [afterglow, blueHour, softFocus]
 const tracks = [
-    { title: 'Afterglow', artist: 'Iota Ensemble', tint: '#ff6739', notes: [57, 64, 69, 72, 76, 71, 64, 67] },
-    { title: 'Blue Hour', artist: 'Iota Ensemble', tint: '#619aff', notes: [50, 57, 65, 69, 72, 64, 62, 57] },
-    { title: 'Soft Focus', artist: 'Iota Ensemble', tint: '#72706d', notes: [53, 60, 67, 69, 72, 77, 76, 67] },
+    {
+        title: 'Afterglow',
+        artist: 'Iota Ensemble',
+        tint: '#ff6739',
+        duration: 63.16,
+        wave: [
+            1, 1, 1, 1, 38, 25, 11, 9, 88, 34, 56, 25, 60, 42, 54, 31, 76, 32, 56, 21, 80, 29, 54, 31, 78, 50, 57, 30,
+            66, 24, 54, 32, 85, 35, 57, 20, 77, 51, 53, 33, 70, 24, 52, 29, 77, 31, 58, 37, 57, 26, 41, 17, 77, 35,
+            52, 34, 88, 34, 59, 32, 60, 42, 54, 31, 76, 31, 55, 20, 80, 28, 53, 32, 78, 51, 57, 30, 35, 12, 5, 1,
+        ],
+    },
+    {
+        title: 'Blue Hour',
+        artist: 'Iota Ensemble',
+        tint: '#619aff',
+        duration: 69.57,
+        wave: [
+            1, 1, 1, 1, 37, 20, 18, 12, 67, 41, 53, 19, 66, 12, 53, 31, 82, 30, 57, 28, 67, 43, 53, 31, 67, 23, 49,
+            26, 81, 18, 56, 33, 74, 47, 56, 28, 74, 22, 53, 34, 70, 21, 53, 25, 73, 45, 58, 34, 63, 29, 39, 26, 83,
+            25, 57, 35, 68, 43, 56, 26, 66, 12, 53, 31, 82, 29, 57, 29, 66, 43, 53, 33, 67, 23, 49, 27, 33, 7, 6, 2,
+        ],
+    },
+    {
+        title: 'Soft Focus',
+        artist: 'Iota Ensemble',
+        tint: '#73ac92',
+        duration: 57.14,
+        wave: [
+            1, 1, 1, 1, 38, 23, 11, 9, 75, 29, 56, 22, 83, 23, 56, 33, 81, 54, 61, 36, 65, 24, 58, 38, 86, 36, 59, 23,
+            81, 52, 58, 34, 81, 37, 57, 35, 82, 33, 60, 40, 70, 48, 59, 22, 82, 39, 57, 39, 69, 29, 43, 34, 71, 49,
+            61, 40, 76, 35, 58, 24, 83, 22, 56, 33, 81, 54, 60, 35, 64, 26, 58, 39, 86, 36, 59, 23, 32, 12, 5, 1,
+        ],
+    },
 ]
 const index = ref(0)
 const track = computed(() => tracks[index.value])
+const duration = computed(() => track.value.duration)
 const position = ref(0)
-const playing = ref(false)
-const duration = 32
-let context, source, start, frame, output
 const volume = ref(65)
-watch(volume, (value) => output?.gain.setTargetAtTime(value / 100, context.currentTime, 0.015))
-const buffers = new Map()
-// Render a short original arpeggio locally, with a soft attack and overlapping tails.
-function render(notes) {
-    const rate = 22050
-    const buffer = context.createBuffer(1, duration * rate, rate)
-    const samples = buffer.getChannelData(0)
-    for (let beat = 0; beat < 64; beat++) {
-        const pitch = notes[beat % 8] + [0, -2, -5, 0][Math.floor(beat / 16)]
-        const frequency = 440 * 2 ** ((pitch - 69) / 12)
-        const offset = (beat * rate) / 2
-        for (let i = 0; i < Math.min(rate * 3, samples.length - offset); i++) {
-            const t = i / rate
-            const angle = 2 * Math.PI * frequency * t
-            const tone =
-                Math.sin(angle) + 0.2 * Math.sin(angle * 2.003) + (beat % 4 === 0 ? 0.7 * Math.sin(angle / 2) : 0)
-            samples[offset + i] +=
-                0.16 *
-                tone *
-                Math.min(1, t * 36) *
-                Math.exp(-2 * t) *
-                Math.min(1, (samples.length - offset - i) / 1000)
-        }
-    }
-    return buffer
-}
+const audio = ref()
+const playing = ref(false)
+const failed = ref(false)
+const clock = (value) => Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2, '0')
+watch(volume, (value) => {
+    audio.value.volume = value / 100
+})
 function pause() {
-    cancelAnimationFrame(frame)
-    source?.stop()
-    source = null
+    audio.value?.pause()
     playing.value = false
 }
-function play() {
-    context ??= new AudioContext()
-    context.resume()
-    source = context.createBufferSource()
-    if (!buffers.has(index.value)) buffers.set(index.value, render(track.value.notes))
-    source.buffer = buffers.get(index.value)
-    if (!output) {
-        output = context.createGain()
-        output.gain.value = volume.value / 100
-        output.connect(context.destination)
+async function play() {
+    failed.value = false
+    audio.value.volume = volume.value / 100
+    try {
+        await audio.value.play()
+    } catch (error) {
+        if (error.name !== 'AbortError') failed.value = true
     }
-    source.connect(output)
-    if (position.value >= duration) position.value = 0
-    start = context.currentTime - position.value
-    source.start(0, position.value)
-    playing.value = true
-    function tick() {
-        position.value = Math.min(duration, Math.floor((context.currentTime - start) * 20) / 20)
-        if (position.value >= duration) {
-            pause()
-            position.value = 0
-            if (index.value < tracks.length - 1) {
-                index.value++
-                play()
-            }
-            return
-        }
-        frame = requestAnimationFrame(tick)
-    }
-    tick()
+}
+function select(next, resume = playing.value) {
+    index.value = (next + tracks.length) % tracks.length
+    position.value = 0
+    failed.value = false
+    audio.value.src = sources[index.value]
+    if (resume) play()
 }
 function seek(value) {
     position.value = value
-    if (playing.value) {
-        pause()
-        play()
-    }
-}
-function select(i) {
-    index.value = (i + tracks.length) % tracks.length
-    seek(0)
+    audio.value.currentTime = value
 }
 onDeactivated(pause)
-onBeforeUnmount(() => {
-    pause()
-    context?.close()
-})
+onBeforeUnmount(pause)
 </script>
 <template>
     <UICard>
+        <audio
+            ref="audio"
+            :src="sources[index]"
+            preload="metadata"
+            @play="playing = true"
+            @pause="playing = false"
+            @ended="select(index + 1, true)"
+            @timeupdate="position = audio.currentTime"
+        />
         <div class="player">
-            <UITransition mode="out-in">
-                <div class="sleeve" :key="index" :style="{ '--ink': track.tint }">
-                    <div class="disc" :class="{ playing }"></div>
-                    <div class="art">
+            <div class="sleeve" :style="{ '--ink': track.tint }">
+                <div class="disc" :class="{ playing }"></div>
+                <UITransition variant="blur">
+                    <div class="art" :key="index" :style="{ '--ink': track.tint }">
                         <svg viewBox="0 0 300 300" aria-hidden="true">
                             <defs>
-                                <filter id="paper"><feTurbulence baseFrequency=".72" numOctaves="3" /></filter>
+                                <filter :id="'paper-' + index">
+                                    <feTurbulence baseFrequency=".72" numOctaves="3" />
+                                </filter>
                             </defs>
                             <g :transform="'rotate(' + (-32 + index * 30) + ' 150 150)'">
                                 <ellipse
@@ -115,36 +112,39 @@ onBeforeUnmount(() => {
                                     fill="none"
                                 />
                             </g>
-                            <rect width="300" height="300" filter="url(#paper)" opacity=".32" />
+                            <rect width="300" height="300" :filter="'url(#paper-' + index + ')'" opacity=".32" />
                         </svg>
                         <strong>{{ track.title }}</strong><small>IOTA RECORDS　/　0{{ index + 1 }}</small>
                     </div>
-                </div>
-            </UITransition>
+                </UITransition>
+            </div>
             <div class="transport">
                 <div class="row">
                     <UIBadge label="Studio sessions" variant="soft" color="neutral" /><span
                         >0{{ index + 1 }} / 03</span
                     >
                 </div>
-                <UITransition mode="out-in"
-                    ><h2 :key="index">{{ track.title }}</h2></UITransition
-                >
-                <span>{{ track.artist }}</span>
-                <UITransition mode="out-in"
-                    ><div class="wave" :key="index" aria-hidden="true">
-                        <i
-                            v-for="n in 80"
-                            :key="n"
-                            :style="{
-                                height:
-                                    Math.round(15 + 68 * Math.abs(Math.cos(n * 0.74) * Math.sin(n * 0.153 + index))) +
-                                    '%',
-                                background: n <= (position * 80) / duration ? track.tint : undefined,
-                            }"
-                        /></div
-                ></UITransition>
-                <UISlider color="neutral"
+                <div class="swap">
+                    <UITransition variant="blur"
+                        ><h2 :key="index">{{ track.title }}</h2></UITransition
+                    >
+                </div>
+                <span>{{ failed ? 'Playback unavailable' : track.artist }}</span>
+                <div class="swap">
+                    <UITransition variant="blur"
+                        ><div class="wave" :key="index" aria-hidden="true">
+                            <i
+                                v-for="n in 80"
+                                :key="n"
+                                :style="{
+                                    height: Math.min(100, 10 + track.wave[n - 1]) + '%',
+                                    opacity: n <= (position * 80) / duration ? 1 : 0.35,
+                                }"
+                            /></div
+                    ></UITransition>
+                </div>
+                <UISlider
+                    color="neutral"
                     :model-value="position"
                     :max="duration"
                     :step="0.1"
@@ -152,8 +152,7 @@ onBeforeUnmount(() => {
                     @update:model-value="seek"
                 />
                 <div class="row">
-                    <span>0:{{ String(Math.floor(position)).padStart(2, '0') }}</span
-                    ><span>0:32</span>
+                    <span>{{ clock(position) }}</span><span>{{ clock(duration) }}</span>
                 </div>
                 <div class="row playback">
                     <div class="controls">
@@ -178,7 +177,12 @@ onBeforeUnmount(() => {
                         />
                     </div>
                     <div class="volume">
-                        <UIIcon name="volume-2" /><UISlider color="neutral" v-model="volume" aria-label="Volume" size="sm" />
+                        <UIIcon name="volume-2" /><UISlider
+                            color="neutral"
+                            v-model="volume"
+                            aria-label="Volume"
+                            size="sm"
+                        />
                     </div>
                 </div>
             </div>
@@ -186,6 +190,12 @@ onBeforeUnmount(() => {
     </UICard>
 </template>
 <style scoped>
+.swap {
+    display: grid;
+}
+.swap > * {
+    grid-area: 1/1;
+}
 .player {
     display: grid;
     grid-template-columns: 1fr 1.06fr;
@@ -309,7 +319,11 @@ h2 {
     width: 34%;
 }
 @container (max-width:680px) {
-    .volume {width:30%}
-    .controls {gap:2px}
+    .volume {
+        width: 30%;
+    }
+    .controls {
+        gap: 2px;
+    }
 }
 </style>

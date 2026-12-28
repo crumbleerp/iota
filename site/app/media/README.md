@@ -1,0 +1,1 @@
+Afterglow, Blue Hour and Soft Focus are original synthesized recordings for the Iota demo. They contain no third-party recordings or samples. You can use, modify and redistribute these tracks royalty-free.
