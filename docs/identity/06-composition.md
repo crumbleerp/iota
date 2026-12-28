@@ -14,7 +14,7 @@ columns up to leave room for the credit below the workspace controls.
 | Inner right | 143 px | Export progress and format |
 | Right | 85 px | Layers, color mode and pagination |
 
-The [animation](../assets/header.gif) loops over 400 frames at 50 fps.
+The [animation](../assets/header.webp) loops over 400 frames at 50 fps.
 Light mode expands from the theme switch at 2.08 seconds and recedes at
 6.16 seconds. The [Nuxt scene](../banner/) keeps both sets of controls
 moving throughout the transition. Keep the [shader, logo and credit](../brand.md#repository-banner)

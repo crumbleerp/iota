@@ -21,7 +21,7 @@ npm install --prefix .cache --no-save playwright-core@1.66.1 sharp@0.35.6
 NODE_PATH="$PWD/.cache/node_modules" node render.cjs
 ```
 
-The renderer writes the 50 fps GIF and a full-resolution still to
+The renderer writes the lossless 50 fps WebP and a full-resolution still to
 `docs/assets`. Intermediate PNGs stay in `.cache/frames`. Check both
 theme transitions on light and dark backgrounds before committing.
 

@@ -16,7 +16,7 @@ Scale the artwork uniformly. Use the standalone symbol for compact placements.
 
 ## Repository banner
 
-The [animated banner](assets/header.gif) shows Iota controls in both themes.
+The [animated banner](assets/header.webp) shows Iota controls in both themes.
 Use the [2000 × 700 still](assets/header.png) for reduced motion.
 The background uses Clarity’s BackgroundGlow GLSL shader at 92 seconds,
 rendered at 2240 × 1560 and cropped from (100, 440). The color grade follows

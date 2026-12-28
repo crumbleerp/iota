@@ -89,16 +89,14 @@ const fs = require('node:fs')
     const raw = { width, height: count * height, pageHeight: height, channels: 4 }
     console.log(
         await sharp(pixels, { raw, limitInputPixels: count * width * height })
-            .gif({
+            .webp({
                 delay: Array(count).fill(20),
                 loop: 0,
-                dither: 0.45,
-                effort: 5,
-                interFrameMaxError: 2,
-                interPaletteMaxError: 8,
+                lossless: true,
+                effort: 3,
                 keepDuplicateFrames: true,
             })
-            .toFile('../assets/header.gif'),
+            .toFile('../assets/header.webp'),
     )
     fs.copyFileSync('.cache/frames/000.png', '../assets/header.png')
 })()
