@@ -7,3 +7,85 @@
 <p align="center">A UI kit for Nuxt and Vue.</p>
 
 <p align="center"><a href="docs/brand.md">Brand assets</a> · <a href="docs/identity/">Visual identity</a> · <a href="docs/identity/08-motion.md">Motion</a> · <a href="docs/identity/09-iconography.md">Icons</a></p>
+
+## Try Iota
+
+The [catalog](src/runtime/components) contains 63 components. Each directory
+includes a Vue source file, a guide and interactive Storybook examples.
+
+Use Node 24.16 or later with pnpm 11.8.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm storybook
+```
+
+Run `pnpm dev` for the [Nuxt playground](app/app.vue). Run `pnpm pack` to build
+the package locally. In a Nuxt application, install that archive with
+`pnpm add /path/to/crumbleerp-iota-0.1.0-beta.1.tgz`.
+
+## Configure Nuxt
+
+```ts
+export default defineNuxtConfig({
+    modules: ['@crumbleerp/iota'],
+})
+```
+
+By default, Iota registers `UI` components and Nuxt UI registers `Nuxt`
+components. Wrap the application in the Nuxt UI provider.
+
+```vue
+<template>
+    <NuxtApp>
+        <UICard title="Notifications">
+            <UISwitch label="Email updates" />
+        </UICard>
+        <UINotificationGroup />
+    </NuxtApp>
+</template>
+```
+
+### Independent prefixes
+
+```ts
+export default defineNuxtConfig({
+    modules: ['@crumbleerp/iota'],
+    iota: {
+        prefix: 'I',
+        ui: { prefix: 'U' },
+        kit: { components: { priority: 4 } },
+        fonts: false,
+        colorMode: false,
+        theme: {
+            transitions: false,
+            defaultVariants: { color: 'primary', size: 'lg' },
+        },
+    },
+})
+```
+
+This registers `IButton`, `ICard` and `ISwitch` alongside `UApp` and `UButton`.
+Use different prefixes to avoid name collisions. Changing the prefix leaves
+the `UI.Icon` TypeScript namespace and composable names intact.
+
+| Option | Effect |
+| --- | --- |
+| `iota.prefix` | Sets the public component prefix. Defaults to `UI`. |
+| `iota.ui` | Passes options to the underlying Nuxt UI module, including its own prefix. |
+| `iota.kit.components` | Configures Nuxt Kit directory registration with `priority`, `global`, `watch`, `transpile` and `ignore`. Internal components stay private. |
+| `iota.theme.defaultVariants` | Sets shared Iota control defaults for supported sizes and colors. Explicit component values take precedence. |
+| `iota.previews` | Enables GIF rendering for editor links. Defaults to false. Static previews and runtime animation work without it. |
+
+The [options type](src/module.d.mts) extends Nuxt UI’s `ModuleOptions`.
+Shared settings such as `fonts`, `colorMode`, `theme`, `prose`, `content`,
+`eslint` and `experimental` pass through to Nuxt UI. Nested `iota.ui`
+settings take precedence over shared settings, followed by the application's
+`ui` configuration. Nuxt UI theme generation settings apply to its primitives.
+Iota also ships its own CSS, animation recipes and local Onest and Cousine fonts.
+
+### Checks
+
+Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm storybook:build`.
+Run `node scripts/consumer.mjs` to install the packed module in a clean Nuxt
+application, check both prefix configurations and prerender the example.
