@@ -1,202 +1,277 @@
 <script setup>
 import { pages, start, catalog } from '../../.cache/content/index.json'
+import ava from '../../../docs/banner/app/avatars/1494790108377-be9c29b29330.jpg?inline'
+import jo from '../../../docs/banner/app/avatars/1507003211169-0a1dd7228f2d.jpg?inline'
+import max from '../../../docs/banner/app/avatars/1531123897727-8f129e1688ce.jpg?inline'
 useHead({ title: 'Iota · UI components for Nuxt and Vue' })
-const palettes = {
-    Aster: ['#141027', '#ad8bff', '#ffa7c4', '#7a6cff', '#ffe6dd'],
-    Jade: ['#052127', '#25dfad', '#c7ff8c', '#3788ef', '#d5fff4'],
-    Poppy: ['#260b15', '#ff647f', '#ffb353', '#a14cfa', '#fff3bc'],
+const people = { 'Ava Lee': ava, 'Jo Wu': jo, 'Max Day': max }
+const stages = ['Backlog', 'In progress', 'Done']
+const tags = { Design: 'primary', Engineering: 'info', Content: 'warning', Research: 'success' }
+const initial = [
+    ['Illustrate the onboarding flow', 'Design', 'Ava Lee', 0, 0],
+    ['Test keyboard navigation', 'Research', 'Max Day', 0],
+    ['Build the share dialog', 'Engineering', 'Jo Wu', 1, 1],
+    ['Review empty states', 'Design', 'Ava Lee', 1],
+    ['Publish the launch page', 'Content', 'Max Day', 2, 2],
+    ['Set up analytics', 'Engineering', 'Jo Wu', 2],
+    ['Interview five teams', 'Research', 'Max Day', 2],
+]
+const tasks = ref(initial.map(([name, tag, owner, stage, scene], id) => ({ name, tag, owner, stage, scene, id })))
+const filter = ref('Everyone')
+const selected = ref()
+const editing = ref(false)
+const drag = ref(null)
+const over = ref(null)
+const shown = computed(() => tasks.value.filter((t) => filter.value === 'Everyone' || filter.value === t.owner))
+const done = computed(() => shown.value.filter((t) => t.stage === 2).length)
+let next = tasks.value.length
+function edit(t) {
+    selected.value = t
+        ? { ...t }
+        : { name: '', tag: 'Design', owner: filter.value === 'Everyone' ? 'Ava Lee' : filter.value, stage: 0 }
+    editing.value = true
 }
-const forms = ['Orbit', 'Bloom', 'Twist']
-const shape = ref('Bloom')
-const palette = ref('Aster')
-const density = ref(104)
-const motion = ref(false)
-const canvas = ref()
-let phase = 0,
-    request,
-    last
-function draw() {
-    const c = canvas.value
-    if (!c) return
-    const ctx = c.getContext('2d')
-    const [bg, a, b, d, e] = palettes[palette.value]
-    const tau = Math.PI * 2
-    ctx.fillStyle = bg
-    ctx.fillRect(0, 0, c.width, c.height)
-    ctx.save()
-    ctx.translate(600, 390)
-    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 615)
-    glow.addColorStop(0, a + '55')
-    glow.addColorStop(1, bg)
-    ctx.fillStyle = glow
-    ctx.fillRect(-600, -390, 1200, 780)
-    ctx.rotate(-0.4)
-    const petals = { Orbit: 1, Bloom: 5, Twist: 2 }[shape.value]
-    for (let i = 0; i < density.value; i++) {
-        const t = (i * tau) / density.value
-        const wave = Math.sin(petals * t + phase)
-        const radius = 239 + wave * 41
-        ctx.save()
-        ctx.translate(radius * Math.cos(t) * 1.3, radius * Math.sin(t) * 0.78)
-        ctx.rotate(t + Math.sin(phase + t * petals) * 0.76)
-        const width = 142 + wave * 38
-        const height = 80 + 48 * Math.cos(t * petals + phase)
-        const line = ctx.createLinearGradient(-width, 0, width, 0)
-        line.addColorStop(0, d)
-        line.addColorStop(0.37, a)
-        line.addColorStop(0.68, b)
-        line.addColorStop(1, e)
-        ctx.beginPath()
-        ctx.ellipse(0, 0, width, height, 0, 0, tau)
-        ctx.fillStyle = bg + '18'
-        ctx.fill()
-        ctx.strokeStyle = line
-        ctx.lineWidth = 2.4
-        ctx.stroke()
-        ctx.restore()
-    }
-    ctx.restore()
-    ctx.fillStyle = e
-    ctx.font = 'bold 26px monospace'
-    ctx.fillText('IOTA / 0' + (forms.indexOf(shape.value) + 1), 42, 62)
-    ctx.font = '22px monospace'
-    ctx.fillText(shape.value.toUpperCase() + '   —   ' + palette.value.toUpperCase(), 42, 735)
-    for (const x of [64, 1136])
-        for (const y of [390]) {
-            ctx.fillRect(x - 10, y, 21, 1.5)
-            ctx.fillRect(x, y - 10, 1.5, 21)
-        }
-    ctx.fillRect(1126, 719, 32, 16)
-    ctx.fillRect(1100, 719, 16, 16)
-    ctx.fillRect(1082, 719, 8, 16)
+function save() {
+    const t = selected.value
+    if (!t.name.trim()) return
+    if (t.id === undefined) tasks.value.unshift({ ...t, id: next++ })
+    else
+        Object.assign(
+            tasks.value.find((item) => item.id === t.id),
+            t,
+        )
+    editing.value = false
 }
-function animate(t) {
-    if (last) phase += Math.min(50, t - last) * 0.00065
-    last = t
-    draw()
-    if (motion.value) request = requestAnimationFrame(animate)
-}
-watch([palette, density, shape], draw)
-watch(motion, (playing) => {
-    cancelAnimationFrame(request)
-    last = undefined
-    if (playing) request = requestAnimationFrame(animate)
-})
-onMounted(() => {
-    draw()
-    motion.value = !matchMedia('(prefers-reduced-motion: reduce)').matches
-})
-onUnmounted(() => cancelAnimationFrame(request))
-function download() {
-    const a = document.createElement('a')
-    a.href = canvas.value.toDataURL()
-    a.download = 'iota-' + shape.value.toLowerCase() + '.png'
-    a.click()
+function move(t, stage) {
+    if (t) t.stage = stage
+    drag.value = over.value = null
 }
 </script>
 <template>
     <UIContainer>
         <div class="home">
-            <h1>Build with Iota</h1>
-            <p>
-                {{ pages.filter((p) => p.component).length }} components for Nuxt and Vue. Explore live examples,
-                customize your theme and check the API as you build.
-            </p>
-            <div class="row">
-                <UIButton color="primary" :to="start" label="Get started" /><UIButton
-                    :to="catalog"
-                    variant="outline"
-                    label="Components"
-                />
+            <div class="intro">
+                <h1>Build with Iota</h1>
+                <p>
+                    {{ pages.filter((p) => p.component).length }} components for Nuxt and Vue. Try them together in a
+                    live release board.
+                </p>
+                <div class="row">
+                    <UIButton label="Get started" color="primary" :to="start" /><UIButton
+                        label="Components"
+                        variant="outline"
+                        :to="catalog"
+                    />
+                </div>
             </div>
-            <section class="studio" aria-label="Interactive poster studio">
-                <canvas
-                    ref="canvas"
-                    width="1200"
-                    height="780"
-                    :aria-label="shape + ' pattern in ' + palette"
-                    role="img"
-                />
-                <UICard title="Poster studio">
-                    <div class="controls">
-                        <UIToggleGroup
-                            v-model="shape"
-                            label="Pattern"
-                            :items="forms.map((value) => ({ label: value, value }))"
-                            attached
-                            mandatory
-                        />
-                        <UIFieldForm label="Palette"
-                            ><UISelect v-model="palette" :items="Object.keys(palettes)" :search="false"
-                        /></UIFieldForm>
-                        <div class="line">
-                            <UITitle title="Density" size="sm" /><UIBadge variant="soft" :label="String(density)" />
-                        </div>
-                        <UISlider v-model="density" aria-label="Density" :min="24" :max="180" />
-                        <UISwitch v-model="motion" label="Animate" />
+            <section class="board">
+                <div class="head">
+                    <div class="row">
+                        <UITitle title="Release board" size="lg" /><UIAvatarGroup
+                            ><UIAvatar v-for="(src, name) in people" :key="name" :src="src" :alt="name"
+                        /></UIAvatarGroup>
                     </div>
-                    <template #footer
-                        ><UIButton block color="primary" icon="download" label="Save PNG" @click="download"
-                    /></template>
-                </UICard>
+                    <div class="row">
+                        <UISelect
+                            v-model="filter"
+                            :items="['Everyone', ...Object.keys(people)]"
+                            aria-label="Filter by owner"
+                            size="sm"
+                            :search="false"
+                        />
+                        <div class="create">
+                            <UIButton icon="plus" label="New task" size="sm" color="primary" @click="edit()" />
+                        </div>
+                    </div>
+                </div>
+                <div class="meter">
+                    <UIProgress :model-value="done" :max="shown.length || 1" color="primary" /><span
+                        >{{ done }} of {{ shown.length }} complete</span
+                    >
+                </div>
+                <div class="columns">
+                    <section
+                        v-for="(stage, i) in stages"
+                        :key="stage"
+                        class="lane"
+                        :class="{ over: over === i }"
+                        @dragover.prevent="over = i"
+                        @drop.prevent="move(drag, i)"
+                    >
+                        <div class="row">
+                            <UIBadge
+                                :color="['neutral', 'primary', 'success'][i]"
+                                variant="soft"
+                                :label="stage"
+                            /><UITitle size="sm" :title="String(shown.filter((t) => t.stage === i).length)" />
+                        </div>
+                        <TransitionGroup name="tasks">
+                            <div
+                                v-for="t in shown.filter((t) => t.stage === i)"
+                                :key="t.id"
+                                draggable="true"
+                                @dragstart="drag = t"
+                                @dragend="over = drag = null"
+                            >
+                                <UICard>
+                                    <div class="task">
+                                        <ReleaseCover v-if="t.scene !== undefined" :scene="t.scene" />
+                                        <div class="taskname">
+                                            <UICheckbox
+                                                :model-value="i === 2"
+                                                :aria-label="'Complete ' + t.name"
+                                                @update:model-value="move(t, i === 2 ? 1 : 2)"
+                                            />
+                                            <button class="edit" @click="edit(t)">{{ t.name }}</button>
+                                        </div>
+                                        <div class="head">
+                                            <UIBadge
+                                                size="sm"
+                                                :color="tags[t.tag]"
+                                                variant="soft"
+                                                :label="t.tag"
+                                            /><UIAvatar
+                                                :alt="t.owner"
+                                                :src="people[t.owner]"
+                                                :tooltip="t.owner"
+                                                size="sm"
+                                            />
+                                        </div></div
+                                ></UICard>
+                            </div>
+                        </TransitionGroup>
+                    </section>
+                </div>
             </section>
+            <UIDialog v-model:open="editing" :title="selected?.id === undefined ? 'New task' : 'Edit task'">
+                <template #body
+                    ><form v-if="selected" class="task" id="edit-task" @submit.prevent="save">
+                        <UIFieldForm label="Task name"
+                            ><UIField v-model="selected.name" autofocus placeholder="What needs doing?"
+                        /></UIFieldForm>
+                        <UIFieldForm label="Assignee"
+                            ><UISelect v-model="selected.owner" :items="Object.keys(people)" :search="false"
+                        /></UIFieldForm>
+                        <UIFieldForm label="Status"
+                            ><UISelect
+                                v-model="selected.stage"
+                                :items="stages.map((label, value) => ({ label, value }))"
+                                value-key="value"
+                                :search="false"
+                        /></UIFieldForm>
+                        <UIFieldForm label="Category"
+                            ><UISelect v-model="selected.tag" :items="Object.keys(tags)" :search="false"
+                        /></UIFieldForm></form
+                ></template>
+                <template #footer
+                    ><div class="row">
+                        <UIButton variant="ghost" label="Cancel" @click="editing = false" /><UIButton
+                            color="primary"
+                            label="Save task"
+                            :disabled="!selected?.name.trim()"
+                            type="submit"
+                            form="edit-task"
+                        /></div
+                ></template>
+            </UIDialog>
         </div>
     </UIContainer>
 </template>
 <style scoped>
 .home {
+    max-width: 1200px;
+    margin: auto;
+    padding: 5vh 0 56px;
+    container-type: inline-size;
+}
+.intro {
     display: grid;
     justify-items: center;
-    gap: 20px;
+    gap: 18px;
     text-align: center;
-    padding: 6vh 0 48px;
-    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 44px;
 }
 h1 {
-    font-size: clamp(44px, 6vw, 80px);
-    line-height: 1.1;
+    font-size: clamp(42px, 7cqw, 78px);
     font-weight: 700;
     letter-spacing: -0.06em;
+    line-height: 1.12;
 }
 p {
-    max-width: 540px;
-    font-size: 19px;
+    max-width: 500px;
+    font-size: 18px;
+    color: var(--ui-text-muted);
 }
-.studio {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 310px;
-    gap: 18px;
-    max-width: 1040px;
-    width: 100%;
-    text-align: left;
-    margin-top: 20px;
-}
-canvas {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: contain;
-    background: #141027;
-    border-radius: var(--ui-radius);
-    align-self: center;
-}
-.controls {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: minmax(0, 1fr);
-}
-.line {
+.head,
+.meter,
+.taskname {
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     align-items: center;
 }
-@media (max-width: 1070px) {
-    .studio {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 700px;
+.head {
+    flex-wrap: wrap;
+}
+.create {
+    flex: none;
+    white-space: nowrap;
+}
+.meter {
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--ui-text-muted);
+    margin: 18px 0 24px;
+}
+.columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.lane,
+.task {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+}
+.lane {
+    border-radius: 12px;
+    min-height: 150px;
+}
+.lane.over {
+    outline: 2px dashed var(--ui-primary);
+    outline-offset: 5px;
+}
+.taskname {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.edit {
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.edit:hover {
+    text-decoration: underline;
+}
+@container (max-width:760px) {
+    .columns {
+        grid-template-columns: 1fr;
+        gap: 28px;
     }
-    canvas {
-        height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tasks-enter-active,
+    .tasks-move {
+        transition:
+            transform 0.3s var(--ease-settle),
+            opacity 0.2s;
+    }
+    .tasks-enter-from {
+        opacity: 0;
+        transform: translateY(10px);
     }
 }
 </style>
