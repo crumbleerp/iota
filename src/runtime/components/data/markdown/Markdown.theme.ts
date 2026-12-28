@@ -6,7 +6,7 @@ export default tv({
         root: 'grid min-w-0 grid-cols-1 gap-4 wrap-anywhere leading-relaxed',
         heading: 'mt-6 font-semibold leading-tight tracking-tight first:mt-0',
         link: 'cursor-pointer outline-hidden transition-opacity interact:opacity-50 motion-reduce:transition-none text-default underline underline-offset-4',
-        inline: 'rounded bg-elevated px-1 py-0.5 font-cousine text-sm',
+        inline: 'box-decoration-clone rounded bg-elevated px-1 py-0.5 font-cousine text-sm',
         block: 'relative min-w-0',
         copy: 'absolute top-2.5 end-2.5',
         pre: 'outline-hidden interact:border-current/40 overflow-x-auto rounded-lg border border-default bg-elevated p-4 pe-14 text-sm leading-relaxed',

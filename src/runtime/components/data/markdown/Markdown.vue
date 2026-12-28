@@ -55,7 +55,10 @@
             }
             if (token.type !== 'codespan') return methods.renderToken(token)
             const signature = h('code', {
-                class: styles.signature(),
+                class: styles.signature({ class: [
+                    !collapsible && styles.inline({ class: props.theme?.inline }),
+                    props.theme?.signature,
+                ] }),
                 innerHTML: MARKDOWN_HIGHLIGHT.highlight(token.text, { language: 'typescript', ignoreIllegals: true }).value,
             })
             if (!collapsible || token.text.length <= 180) return signature
