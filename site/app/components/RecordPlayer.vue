@@ -1,40 +1,51 @@
 <script setup>
-import afterglow from '../media/afterglow.mp3'
-import blueHour from '../media/blue-hour.mp3'
-import softFocus from '../media/soft-focus.mp3'
-const sources = [afterglow, blueHour, softFocus]
+import song0 from '../media/city-nights.mp3'
+import cover0 from '../media/city-nights.jpg'
+import song1 from '../media/night-train.mp3'
+import cover1 from '../media/night-train.jpg'
+import song2 from '../media/above-the-clouds.mp3'
+import cover2 from '../media/above-the-clouds.jpg'
+const sources = [song0, song1, song2]
+const covers = [cover0, cover1, cover2]
 const tracks = [
     {
-        title: 'Afterglow',
-        artist: 'Iota Ensemble',
-        tint: '#ff6739',
-        duration: 63.16,
+        title: 'Crescent Moon',
+        album: 'City Nights',
+        artist: 'Purrple Cat',
+        url: 'https://purrplecat.itch.io/city-nights',
+        tint: '#c27967',
+        duration: 142.92,
         wave: [
-            1, 1, 1, 1, 38, 25, 11, 9, 88, 34, 56, 25, 60, 42, 54, 31, 76, 32, 56, 21, 80, 29, 54, 31, 78, 50, 57, 30,
-            66, 24, 54, 32, 85, 35, 57, 20, 77, 51, 53, 33, 70, 24, 52, 29, 77, 31, 58, 37, 57, 26, 41, 17, 77, 35,
-            52, 34, 88, 34, 59, 32, 60, 42, 54, 31, 76, 31, 55, 20, 80, 28, 53, 32, 78, 51, 57, 30, 35, 12, 5, 1,
+            11, 11, 14, 18, 12, 35, 28, 31, 29, 16, 82, 56, 79, 39, 64, 78, 55, 81, 36, 53, 77, 54, 81, 47, 72, 73,
+            47, 79, 59, 64, 80, 40, 80, 56, 77, 68, 66, 71, 55, 41, 32, 31, 36, 18, 42, 30, 33, 31, 17, 84, 60, 81,
+            44, 55, 86, 58, 84, 42, 68, 71, 54, 81, 38, 75, 68, 56, 83, 57, 34, 37, 26, 40, 22, 34, 35, 23, 39, 20, 8,
+            0,
         ],
     },
     {
-        title: 'Blue Hour',
-        artist: 'Iota Ensemble',
-        tint: '#619aff',
-        duration: 69.57,
+        title: 'Night Train',
+        album: 'Night Train',
+        artist: 'Purrple Cat',
+        url: 'https://purrplecat.itch.io/night-train',
+        tint: '#79958a',
+        duration: 183.2,
         wave: [
-            1, 1, 1, 1, 37, 20, 18, 12, 67, 41, 53, 19, 66, 12, 53, 31, 82, 30, 57, 28, 67, 43, 53, 31, 67, 23, 49,
-            26, 81, 18, 56, 33, 74, 47, 56, 28, 74, 22, 53, 34, 70, 21, 53, 25, 73, 45, 58, 34, 63, 29, 39, 26, 83,
-            25, 57, 35, 68, 43, 56, 26, 66, 12, 53, 31, 82, 29, 57, 29, 66, 43, 53, 33, 67, 23, 49, 27, 33, 7, 6, 2,
+            9, 14, 20, 27, 34, 58, 60, 49, 62, 46, 65, 68, 61, 69, 58, 65, 68, 67, 64, 59, 62, 72, 62, 66, 66, 56, 80,
+            61, 76, 79, 58, 76, 56, 67, 67, 58, 75, 55, 68, 67, 51, 75, 50, 68, 66, 55, 65, 62, 70, 69, 49, 70, 61,
+            74, 69, 57, 70, 68, 67, 86, 54, 57, 73, 63, 76, 48, 65, 73, 65, 76, 44, 34, 27, 21, 12, 9, 6, 4, 2, 1,
         ],
     },
     {
-        title: 'Soft Focus',
-        artist: 'Iota Ensemble',
-        tint: '#73ac92',
-        duration: 57.14,
+        title: 'Flying',
+        album: 'Above the Clouds',
+        artist: 'Purrple Cat',
+        url: 'https://purrplecat.itch.io/above-the-clouds',
+        tint: '#99acc1',
+        duration: 178.94,
         wave: [
-            1, 1, 1, 1, 38, 23, 11, 9, 75, 29, 56, 22, 83, 23, 56, 33, 81, 54, 61, 36, 65, 24, 58, 38, 86, 36, 59, 23,
-            81, 52, 58, 34, 81, 37, 57, 35, 82, 33, 60, 40, 70, 48, 59, 22, 82, 39, 57, 39, 69, 29, 43, 34, 71, 49,
-            61, 40, 76, 35, 58, 24, 83, 22, 56, 33, 81, 54, 60, 35, 64, 26, 58, 39, 86, 36, 59, 23, 32, 12, 5, 1,
+            6, 10, 12, 10, 23, 25, 27, 19, 33, 28, 31, 17, 42, 31, 36, 19, 77, 57, 81, 63, 82, 64, 72, 57, 84, 62, 77,
+            75, 82, 69, 68, 70, 72, 71, 66, 85, 73, 77, 69, 42, 27, 35, 23, 41, 29, 43, 22, 35, 33, 34, 27, 49, 34,
+            41, 20, 83, 61, 86, 65, 84, 67, 79, 59, 84, 61, 77, 74, 85, 69, 70, 45, 40, 25, 41, 27, 37, 33, 29, 16, 0,
         ],
     },
 ]
@@ -67,8 +78,9 @@ function select(next, resume = playing.value) {
     index.value = (next + tracks.length) % tracks.length
     position.value = 0
     failed.value = false
-    audio.value.src = sources[index.value]
-    if (resume) play()
+    nextTick(() => {
+        if (resume && audio.value) play()
+    })
 }
 function seek(value) {
     position.value = value
@@ -92,44 +104,32 @@ onBeforeUnmount(pause)
             <div class="sleeve" :style="{ '--ink': track.tint }">
                 <div class="disc" :class="{ playing }"></div>
                 <UITransition variant="blur">
-                    <div class="art" :key="index" :style="{ '--ink': track.tint }">
-                        <svg viewBox="0 0 300 300" aria-hidden="true">
-                            <defs>
-                                <filter :id="'paper-' + index">
-                                    <feTurbulence baseFrequency=".72" numOctaves="3" />
-                                </filter>
-                            </defs>
-                            <g :transform="'rotate(' + (-32 + index * 30) + ' 150 150)'">
-                                <ellipse
-                                    v-for="n in 30"
-                                    :key="n"
-                                    :cx="140 + Math.sin(n / 9) * 48"
-                                    :cy="n * 8 + 30"
-                                    :rx="138 - 37 * Math.cos(n / 5)"
-                                    ry="49"
-                                    stroke="#19151e"
-                                    stroke-width="4"
-                                    fill="none"
-                                />
-                            </g>
-                            <rect width="300" height="300" :filter="'url(#paper-' + index + ')'" opacity=".32" />
-                        </svg>
-                        <strong>{{ track.title }}</strong><small>IOTA RECORDS　/　0{{ index + 1 }}</small>
-                    </div>
+                    <img
+                        class="art"
+                        :key="index"
+                        :src="covers[index]"
+                        :alt="track.album + ' by ' + track.artist"
+                        width="700"
+                        height="700"
+                    />
                 </UITransition>
             </div>
             <div class="transport">
                 <div class="row">
-                    <UIBadge label="Studio sessions" variant="soft" color="neutral" /><span
-                        >0{{ index + 1 }} / 03</span
-                    >
+                    <UIBadge :label="track.album" variant="soft" color="neutral" /><span>0{{ index + 1 }} / 03</span>
                 </div>
                 <div class="swap">
                     <UITransition variant="blur"
                         ><h2 :key="index">{{ track.title }}</h2></UITransition
                     >
                 </div>
-                <span>{{ failed ? 'Playback unavailable' : track.artist }}</span>
+                <div class="credit">
+                    <a :href="track.url" target="_blank" rel="noopener">{{ track.artist }}</a> ·
+                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"
+                        >CC BY 4.0</a
+                    >
+                </div>
+                <span v-if="failed" role="alert">Playback unavailable</span>
                 <div class="swap">
                     <UITransition variant="blur"
                         ><div class="wave" :key="index" aria-hidden="true">
@@ -209,8 +209,7 @@ onBeforeUnmount(pause)
     aspect-ratio: 1;
 }
 .disc,
-.art,
-.art svg {
+.art {
     position: absolute;
     inset: 0;
 }
@@ -224,25 +223,17 @@ onBeforeUnmount(pause)
         repeating-conic-gradient(#101014, #494951 40deg, #161618 72deg, #101014 120deg);
 }
 .art {
-    background: var(--ink);
-    border-radius: 5px;
-    overflow: hidden;
-    color: white;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
 }
-.art strong,
-.art small {
-    position: absolute;
-    left: 6%;
-    line-height: 1;
+.credit {
+    color: var(--ui-text-muted);
+    font-size: 14px;
 }
-.art strong {
-    top: 6%;
-    font-size: 4.2cqw;
-    letter-spacing: -0.065em;
-}
-.art small {
-    bottom: 6%;
-    font: 600 1cqw monospace;
+.credit a:hover {
+    text-decoration: underline;
 }
 .row {
     justify-content: space-between;
@@ -299,12 +290,6 @@ h2 {
     .sleeve {
         width: 60%;
         margin-left: 9%;
-    }
-    .art strong {
-        font-size: 8cqw;
-    }
-    .art small {
-        font-size: 2cqw;
     }
 }
 
