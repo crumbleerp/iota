@@ -133,8 +133,8 @@ onBeforeUnmount(pause)
             @ended="select(index + 1, true)"
             @timeupdate="position = $event.currentTarget.currentTime"
         />
-        <div class="sleeve" :style="{ '--ink': track.tint }">
-            <div class="disc" :class="{ playing }"></div>
+        <div class="sleeve">
+            <div class="disc" :style="{ color: tracks[visibleCover].tint }" :class="{ playing }"></div>
             <div ref="artwork" class="art">
                 <img
                     v-for="(cover, i) in covers"
@@ -247,7 +247,7 @@ onBeforeUnmount(pause)
     width: 100%;
     border-radius: 50%;
     background:
-        radial-gradient(circle, #222 1%, var(--ink) 1.5% 29%, #141414 29% 31%, transparent 31%),
+        radial-gradient(circle, #222 1%, currentColor 1.5% 29%, #141414 29% 31%, transparent 31%),
         repeating-radial-gradient(circle, #0006 0 1px, transparent 1px 3px),
         repeating-conic-gradient(#101014, #494951 40deg, #161618 72deg, #101014 120deg);
 }
@@ -316,6 +316,7 @@ h2 {
 }
 @media (prefers-reduced-motion: no-preference) {
     .disc {
+        transition: color 280ms linear;
         animation: spin 6s linear infinite paused;
     }
     .playing {
