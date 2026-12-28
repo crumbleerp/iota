@@ -20,7 +20,7 @@ export default tv({
             false: { resize: 'right-0 translate-x-1/2' },
         },
         floating: {
-            true: { panel: 'rounded-2xl border border-current/15 shadow-sm' },
+            true: { panel: 'rounded-2xl border border-current/15 shadow-sm', toolbar: 'mt-3 min-h-15' },
         },
         inset: {
             true: { content: 'rounded-2xl border border-current/15 bg-elevated' },
