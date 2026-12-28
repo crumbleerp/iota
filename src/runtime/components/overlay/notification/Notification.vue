@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="Name extends UI.Icon.Name = UI.Icon.Name">
     import { computed, isVNode, onMounted, onScopeDispose, ref, watch } from 'vue'
+    import global from '../../../ui.theme'
     import UIAlert from '../../element/alert/Alert.vue'
     import UIProgress from '../../element/progress/Progress.vue'
     import Loader from '../../internal/loader/Loader.vue'
@@ -11,7 +12,7 @@
     defineOptions({ inheritAttrs: false })
     const props = withDefaults(defineProps<Notification.Props<Name> & { revision?: number }>(), {
         duration: NOTIFICATION_DURATION, close: true, progress: true, pauseOnInteraction: true,
-        variant: 'outline', color: 'primary', chip: undefined, appear: true,
+        variant: 'outline', color: global.defaultVariants.color, chip: undefined, appear: true,
     })
     const open = defineModel<boolean>('open', { default: true })
     const emit = defineEmits<{ 'after:leave': [], pause: [], resume: [] }>()

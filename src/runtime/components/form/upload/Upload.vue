@@ -8,6 +8,7 @@
     import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, shallowRef, toRef, watch, type VNode } from 'vue'
     import { resolveIconName } from '../../../composables/useControlIcons'
     import { useFieldValue } from '../../../composables/useFormModel'
+    import global from '../../../ui.theme'
     import UIAlert from '../../element/alert/Alert.vue'
     import UIButton from '../../element/button/Button.vue'
     import UIIcon from '../../element/icon/Icon.vue'
@@ -185,7 +186,7 @@
     const styles = computed<ReturnType<typeof recipe>>(() => recipe({
         variant: button.value ? 'button' : 'area', layout: props.layout ?? (props.multiple ? 'grid' : 'list'), size: button.value ? undefined : size.value ?? 'md',
         disabled: !!disabled.value, inside: inside.value, interactive: props.interactive, dragging: isDragging.value, highlight: !!highlight.value,
-        color: color.value ?? 'primary',
+        color: color.value ?? global.defaultVariants.color,
     }))
     watch([() => [...files.value], () => props.preview, inside], ([selection], previous) => {
         methods.reconcile(selection, !!previous?.length)
@@ -263,13 +264,13 @@
             <slot v-bind="scope">
                 <UIButton
                     v-if="interactive && !button" v-bind="ariaAttrs" variant="ghost" :disabled="disabled"
-                    :color="color ?? 'primary'" :theme="{ base: styles.area({ class: theme?.area }) }"
+                    :color="color ?? global.defaultVariants.color" :theme="{ base: styles.area({ class: theme?.area }) }"
                     :aria-label="String($attrs['aria-label'] ?? label ?? 'Choose a file')"
                     @click="methods.open" @focus="emitFormFocus" @blur="emitFormBlur"
                 />
                 <component
                     :is="button && interactive ? UIButton : 'div'"
-                    v-bind="button && interactive ? { variant: 'solid', icon: icon !== false ? icon ?? 'upload' : undefined, disabled, size, color: color ?? 'primary', ...ariaAttrs } : {}"
+                    v-bind="button && interactive ? { variant: 'solid', icon: icon !== false ? icon ?? 'upload' : undefined, disabled, size, color: color ?? global.defaultVariants.color, ...ariaAttrs } : {}"
                     :class="styles.trigger({ class: theme?.trigger })"
                     @click="button && interactive && methods.open()" @focus="emitFormFocus" @blur="emitFormBlur"
                 >

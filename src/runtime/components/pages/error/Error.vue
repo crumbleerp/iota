@@ -62,7 +62,7 @@
             <div v-if="clear || $slots.links" data-slot="links" :class="ui.links({ class: theme?.links })">
                 <slot name="links" :clear="() => clearError({ redirect })">
                     <UIButton
-                        v-if="clear" size="lg" color="primary" variant="solid" loading="auto"
+                        v-if="clear" size="lg" variant="solid" loading="auto"
                         :label="t('error.clear')" v-bind="typeof clear === 'object' ? clear : {}"
                         @click="clearError({ redirect })"
                     />

@@ -1,11 +1,12 @@
 <script setup lang="ts">
     import NuxtChip from '@nuxt/ui/components/Chip.vue'
     import { useMotion } from '../../../composables/useMotion'
+    import global from '../../../ui.theme'
     import { CHIP_DURATION, CHIP_SAMPLES } from './Chip.const'
     import recipe from './Chip.theme'
     import type { ChipProps, ChipSlots } from '@nuxt/ui'
 
-    const props = defineProps<{
+    const props = withDefaults(defineProps<{
         as?: ChipProps['as']
         text?: string | number
         color?: ChipProps['color']
@@ -15,7 +16,7 @@
         inset?: boolean
         standalone?: boolean
         theme?: ChipProps['ui']
-    }>()
+    }>(), { color: global.defaultVariants.color })
     const show = defineModel<boolean>('show', { default: true })
     const slots = defineSlots<ChipSlots>()
     const { reduced } = useMotion()
@@ -75,7 +76,7 @@
     >
         <slot />
         <template v-if="motion" #content>
-            <svg viewBox="-50 -50 100 100" aria-hidden="true" :class="recipe.fill[color ?? 'primary']">
+            <svg viewBox="-50 -50 100 100" aria-hidden="true" :class="recipe.fill[color]">
                 <path ref="path" d="M-50 0a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z" />
             </svg>
         </template>

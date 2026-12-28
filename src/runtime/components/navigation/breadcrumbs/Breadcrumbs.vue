@@ -3,6 +3,7 @@
     import { get } from '@nuxt/ui/utils'
     import { pickLinkProps } from '@nuxt/ui/utils/link'
     import { playIcons, resolveIconName } from '../../../composables/useControlIcons'
+    import global from '../../../ui.theme'
     import UIButton from '../../element/button/Button.vue'
     import UIIcon from '../../element/icon/Icon.vue'
     import recipe from './Breadcrumbs.theme'
@@ -16,7 +17,7 @@
         separatorIcon?: string | UI.Icon.Groups['leading'][number]
         labelKey?: string
         theme?: Breadcrumbs.Theme
-    }>(), { as: 'nav', color: 'primary', labelKey: 'label' })
+    }>(), { as: 'nav', color: global.defaultVariants.color, labelKey: 'label' })
     const slots = defineSlots<Breadcrumbs.Slots>()
     const { dir, t } = useLocale()
     const ui = recipe()

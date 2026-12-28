@@ -9,6 +9,7 @@
     import { useFormModel } from '../../../composables/useFormModel'
     import { useAnchorVisibility, usePopupAnchor } from '../../../composables/useMorph'
     import { prefersReducedMotion } from '../../../composables/useMotion'
+    import global from '../../../ui.theme'
     import UIBadge from '../../element/badge/Badge.vue'
     import UIIcon from '../../element/icon/Icon.vue'
     import ControlContent from '../../internal/control-content/ControlContent.vue'
@@ -58,7 +59,7 @@
         onChange?: (event: Event) => void
         onBlur?: (event: FocusEvent) => void
         onFocus?: (event: FocusEvent) => void
-    }>(), { color: 'neutral', search: true, create: false, trailing: undefined })
+    }>(), { color: global.defaultVariants.color, search: true, create: false, trailing: undefined })
 
     const slots = defineSlots<SelectMenuSlots<T, VK, M> & InputMenuSlots<T, VK, M>>()
     const binding = useFormModel(() => props.name)
@@ -252,7 +253,7 @@
                     </component>
                 </template>
                 <template #item="scope">
-                    <component :is="entry" v-if="candidate && scope.item === candidate" as="span" option :styles="styles" :item="{ icon: 'plus' }">
+                    <component :is="entry" :active-color="color" v-if="candidate && scope.item === candidate" as="span" option :styles="styles" :item="{ icon: 'plus' }">
                         <template #label>
                             <slot name="create-item-label" :item="candidate">{{ t('selectMenu.create', { label: candidate }) }}</slot>
                         </template>

@@ -30,7 +30,7 @@ export default tv({
             class: global.variants.size[size].base,
         })),
     ],
-    defaultVariants: { size: 'md', color: 'primary', variant: 'solid' },
+    defaultVariants: { size: 'md', color: global.defaultVariants.color, variant: 'solid' },
 })
 
 /** Content regions shared by label, icon and avatar examples. */

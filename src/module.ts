@@ -10,6 +10,7 @@ import { defu } from 'defu'
 import defaults from './defaults.ts'
 import { resolveDefinitions } from './runtime/components/element/icon/Icon.utils.ts'
 import * as themes from './runtime/components/index.ts'
+import theme from './runtime/ui.theme.ts'
 import type { IotaOptions } from './module.mjs'
 import type { ModuleDependencies } from 'nuxt/schema'
 
@@ -124,7 +125,9 @@ export default defineNuxtModule<IotaOptions>({
         delete shared.previews
         delete shared.kit
         delete shared.ui
-        const settings = defu(config.iota?.ui, shared, config.ui, { prefix: 'Nuxt', fonts: false })
+        const settings = defu(config.iota?.ui, shared, config.ui, {
+            prefix: 'Nuxt', fonts: false, theme: { defaultVariants: { color: theme.defaultVariants.color } },
+        })
         if ((config.iota?.prefix ?? 'UI') === settings.prefix) throw new Error('Iota and Nuxt UI require different component prefixes.')
         config.ui = settings
         return { '@nuxt/ui': {} }

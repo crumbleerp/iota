@@ -76,7 +76,7 @@ the `UI.Icon` TypeScript namespace and composable names intact.
 | `iota.prefix` | Sets the public component prefix. Defaults to `UI`. |
 | `iota.ui` | Passes options to the underlying Nuxt UI module, including its own prefix. |
 | `iota.kit.components` | Configures Nuxt Kit directory registration with `priority`, `global`, `watch`, `transpile` and `ignore`. Internal components stay private. |
-| `iota.theme.defaultVariants` | Sets shared Iota control defaults for supported sizes and colors. Explicit component values take precedence. |
+| `iota.theme.defaultVariants` | Sets the shared control size and accent color. The default accent is `neutral`. Explicit component values take precedence. |
 | `iota.previews` | Enables GIF rendering for editor links. Defaults to false. Static previews and runtime animation work without it. |
 
 The [options type](src/module.d.mts) extends Nuxt UI’s `ModuleOptions`.

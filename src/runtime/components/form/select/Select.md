@@ -2,7 +2,7 @@
 
 Choose a value from a list. Open the list and type `dashbord` to match Dashboard. Use the arrow keys to move, Enter to select and Escape to close.
 
-The default `color` is `neutral`. Set it on the select to change the field focus and the selected option together.
+The select inherits `iota.theme.defaultVariants.color`, which defaults to `neutral`. Set it on the select to change the field focus and the selected option together.
 
 ## Create an option
 

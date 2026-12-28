@@ -7,6 +7,7 @@
     import { useFieldValue } from '../../../composables/useFormModel'
     import { useIndicator } from '../../../composables/useIndicator'
     import { useMotion } from '../../../composables/useMotion'
+    import global from '../../../ui.theme'
     import UIButton from '../../element/button/Button.vue'
     import UITransition from '../../element/transition/Transition.vue'
     import Indicator from '../../internal/indicator/Indicator.vue'
@@ -43,7 +44,7 @@
         nextYearIcon?: Name
         theme?: Partial<Record<keyof typeof recipe.slots, string>>
     } & /* @vue-ignore */ Omit<CalendarProps<R, M>, 'ui' | 'modelValue' | 'placeholder' | 'prevMonthIcon' | 'nextMonthIcon' | 'prevYearIcon' | 'nextYearIcon'>>(), {
-        size: 'md', type: 'date', variant: 'solid', color: 'primary', monthControls: true, yearControls: true, fixedWeeks: true, viewControl: true,
+        size: 'md', type: 'date', variant: 'solid', color: global.defaultVariants.color, monthControls: true, yearControls: true, fixedWeeks: true, viewControl: true,
     })
     const emit = defineEmits<{
         'update:startValue': CalendarEmits['update:startValue']

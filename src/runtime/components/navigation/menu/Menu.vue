@@ -41,7 +41,7 @@
         content?: NavigationMenuProps['content']
         arrow?: boolean
     }>(), {
-        as: 'nav', loop: true, rovingFocus: true, orientation: 'horizontal', type: 'multiple', labelKey: 'label', valueKey: 'value',
+        as: 'nav', color: global.defaultVariants.color, loop: true, rovingFocus: true, orientation: 'horizontal', type: 'multiple', labelKey: 'label', valueKey: 'value',
         descriptionKey: 'description', externalIcon: true, portal: true, collapsible: true, unmountOnHide: true,
     })
     const emit = defineEmits<{ drag: [event: Navigation.DragEvent], close: [], back: [], enter: [], leave: [] }>()
@@ -215,7 +215,7 @@
         },
         resolveDisclosureColor(item: Navigation.Item) {
             const { color, variant } = methods.isSelected(item)
-                ? { color: props.color ?? 'primary', variant: props.variant ?? 'soft' }
+                ? { color: props.color, variant: props.variant ?? 'soft' }
                 : methods.resolveAppearance(item)
             if (variant === 'outline' || variant === 'link' || variant === 'ghost') return global.foreground[color]
             if (color === 'neutral') return variant === 'solid' ? 'text-ivory dark:text-soot' : global.foreground.neutral
@@ -795,7 +795,7 @@
                                 :branch="methods.hasChildren(item)" :expanded="methods.isOpen(item)"
                                 :custom-trailing="!!slots[(item.slot ?? 'item') + '-trailing']"
                                 :custom="!!slots[item.slot ?? 'item']"
-                                :active-color="item.activeColor ?? color ?? 'primary'"
+                                :active-color="item.activeColor ?? color"
                                 :active-variant="item.activeVariant ?? (variant === 'pill' ? 'soft' : variant ?? 'soft')"
                                 :loading-icon="loadingIcon ? resolveIconName(loadingIcon) : undefined"
                                 @focus="methods.follow(item, $event)"

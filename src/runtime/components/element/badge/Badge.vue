@@ -178,7 +178,7 @@
     >
         <span aria-hidden="true" :class="ui.layer()">
             <span ref="surface" class="absolute inset-0">
-                <span ref="film" :class="ui.curtain({ class: ripple({ color: color ?? 'primary', variant }).ripple() })" />
+                <span ref="film" :class="ui.curtain({ class: ripple({ color, variant }).ripple() })" />
             </span>
         </span>
         <slot name="leading" :ui="ui">

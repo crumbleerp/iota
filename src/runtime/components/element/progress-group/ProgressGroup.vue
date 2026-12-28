@@ -1,13 +1,14 @@
 <script setup lang="ts">
     import NuxtProgressGroup from '@nuxt/ui/components/ProgressGroup.vue'
     import { tv } from '@nuxt/ui/utils/tv'
+    import global from '../../../ui.theme'
     import Tooltip from '../../overlay/tooltip/Tooltip.vue'
     import Icon from '../icon/Icon.vue'
     import type { ProgressGroupItem, ProgressGroupProps, ProgressGroupSlots } from '@nuxt/ui'
     import defaults from '#build/ui/progress-group'
 
     defineOptions({ inheritAttrs: false })
-    const props = defineProps<{
+    const props = withDefaults(defineProps<{
         as?: ProgressGroupProps['as']
         items?: (ProgressGroupItem & { tooltip?: boolean | string })[]
         highlight?: boolean
@@ -18,7 +19,7 @@
         status?: boolean
         orientation?: ProgressGroupProps['orientation']
         theme?: ProgressGroupProps['ui']
-    }>()
+    }>(), { color: global.defaultVariants.color })
     const slots = defineSlots<ProgressGroupSlots>()
     const id = useId()
     const group = useTemplateRef<{ $el: HTMLElement }>('group')
@@ -66,7 +67,7 @@
             state.value.open = !!text || undefined
         },
         resolveMarker(item: ProgressGroupItem) {
-            const color = item.color ?? props.color ?? 'primary'
+            const color = item.color ?? props.color
             const semantic = Object.hasOwn(defaults.variants.color, color)
             const ui = styles({ size: props.size, color: semantic ? color as keyof typeof defaults.variants.color : undefined })
             const slot = item.icon ? 'itemLeadingIcon' : 'itemLeadingDot'

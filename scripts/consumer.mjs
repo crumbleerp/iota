@@ -21,6 +21,7 @@ try {
     run('install', '--prefer-offline')
     write('nuxt.config.ts', "export default defineNuxtConfig({ compatibilityDate: '2025-07-15', modules: ['@crumbleerp/iota'] })")
     run('exec', 'nuxt', 'prepare')
+    assert.match(read('.nuxt/ui/input.ts'), /"defaultVariants": \{[^}]*"color": "neutral"/)
     const components = read('.nuxt/types/components.d.ts')
     assert.match(components, /\bUIButton:/)
     assert.match(components, /\bNuxtApp:/)
@@ -46,6 +47,8 @@ try {
             <ICard title="Iota smoke test">
                 <ISwitch v-model="enabled" label="Alerts" />
                 <IButton icon="check" label="Verify" @click="notify.add('Ready')" />
+                <IBadge data-test="default">Default accent</IBadge>
+                <IBadge data-test="explicit" color="success">Explicit accent</IBadge>
                 <INotificationGroup />
             </ICard>
         </UApp>
@@ -54,6 +57,8 @@ try {
     run('exec', 'nuxt', 'generate')
     const html = read('.output/public/index.html')
     for (const match of ['Iota smoke test', 'role="switch"', 'Verify', 'min-h-13', 'bg-aster']) assert.ok(html.includes(match), match)
+    assert.match(html, /<span (?=[^>]*data-test="default")[^>]*bg-aster/)
+    assert.match(html, /<span (?=[^>]*data-test="explicit")[^>]*bg-jade/)
     assert.doesNotMatch(read('.nuxt/types/components.d.ts'), /\bUIButton:/)
 } finally {
     rmSync(cwd, { recursive: true, force: true })

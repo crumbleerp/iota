@@ -36,7 +36,7 @@
     }
 
     const checked = computed<boolean>(() => (selection.value ?? state.value.initial) === props.value)
-    const color = computed<keyof typeof global.variants.color>(() => field.color.value ?? 'primary')
+    const color = computed<keyof typeof global.variants.color>(() => field.color.value ?? global.defaultVariants.color)
     const ui = computed<ReturnType<typeof recipe>>(() => recipe({
         size: field.size.value, disabled: !!field.disabled.value, checked: checked.value, indicator: props.indicator,
         variant: props.indicator === 'hidden' ? 'card' : props.variant,

@@ -2,6 +2,7 @@
     import { get } from '@nuxt/ui/utils'
     import { injectListboxItemContext } from 'reka-ui'
     import { resolveIconName } from '../../../composables/useControlIcons'
+    import global from '../../../ui.theme'
     import UIButton from '../../element/button/Button.vue'
     import UITitle from '../../element/title/Title.vue'
     import recipe from '../../navigation/menu/Menu.theme'
@@ -37,7 +38,7 @@
         :color="item.color ?? 'neutral'"
         variant="ghost"
         :active="option?.isSelected.value"
-        active-color="primary"
+        :active-color="global.defaultVariants.color"
         active-variant="soft"
         shared-indicator data-slot="item"
         :disabled="item.disabled"

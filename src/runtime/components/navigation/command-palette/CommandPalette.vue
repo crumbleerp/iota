@@ -2,6 +2,7 @@
     import { get } from '@nuxt/ui/utils'
     import { resolveIconName } from '../../../composables/useControlIcons'
     import { createSearchIndex } from '../../../composables/useSearch'
+    import global from '../../../ui.theme'
     import UIScrollArea from '../../data/scroll-area/ScrollArea.vue'
     import UIButton from '../../element/button/Button.vue'
     import UIIcon from '../../element/icon/Icon.vue'
@@ -42,7 +43,7 @@
         virtualize?: boolean | ScrollAreaVirtualizeOptions
         theme?: Partial<Record<keyof typeof recipe.slots, string>>
     }>(), {
-        icon: undefined, autofocus: true, back: true, placeholder: 'Search commands…', size: 'sm', color: 'primary',
+        icon: undefined, autofocus: true, back: true, placeholder: 'Search commands…', size: 'sm', color: global.defaultVariants.color,
         labelKey: 'label', descriptionKey: 'description', closeIcon: 'x', backIcon: 'arrow-left', childrenIcon: 'chevron-right',
     })
     const emit = defineEmits<{ select: [item: Palette.Item], close: [], back: [] }>()

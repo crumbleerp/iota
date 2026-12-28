@@ -6,6 +6,7 @@
     import { resolveIconName } from '../../../composables/useControlIcons'
     import { useIndicator } from '../../../composables/useIndicator'
     import { useMotion } from '../../../composables/useMotion'
+    import global from '../../../ui.theme'
     import UIButton from '../../element/button/Button.vue'
     import UIIcon from '../../element/icon/Icon.vue'
     import { BLUR } from '../../element/transition/Transition.const'
@@ -39,7 +40,7 @@
         theme?: PaginationProps['ui']
     }>(), {
         as: 'nav', defaultPage: 1, total: 0, itemsPerPage: 10, showControls: true,
-        color: 'neutral', variant: 'ghost', activeColor: 'primary', activeVariant: 'soft', size: 'sm',
+        color: 'neutral', variant: 'ghost', activeColor: global.defaultVariants.color, activeVariant: 'soft', size: 'sm',
         ellipsisIcon: 'ellipsis',
     })
     const page = defineModel<number>('page')

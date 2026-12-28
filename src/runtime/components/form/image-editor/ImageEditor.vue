@@ -400,7 +400,7 @@
                                                 v-if="crop && !round && 'max' in output"
                                                 :items="[{ icon: { name: 'ratio-original', size: 20 }, tooltip: { text: text.ratios.image, location: 'top' }, 'aria-label': text.ratios.image, value: 'image' }, ...EDITOR_RATIOS.map(item => ({ ...item, tooltip: { text: item.tooltip, location: 'top' as const }, icon: { name: item.icon, size: 20 }, value: item.key }))]"
                                                 :theme="{ list: styles.strip({ class: theme?.strip }) }"
-                                                :label="text.ratio" size="sm" color="primary" variant="soft" :content="false"
+                                                :label="text.ratio" size="sm" variant="soft" :content="false"
                                                 :model-value="state.edit.ratio ?? 'image'" @update:model-value="methods.crop"
                                             />
                                             <div v-if="tools.includes('rotate')" role="group" :aria-label="text.rotate" :class="styles.transforms({ class: theme?.transforms })">
@@ -427,7 +427,7 @@
                                                 tooltip: { text: text.adjustments[item.key], location: 'top' as const },
                                             }))"
                                             :theme="toolbar"
-                                            :label="text.tabs.adjust" size="sm" color="primary" variant="soft" :content="false"
+                                            :label="text.tabs.adjust" size="sm" variant="soft" :content="false"
                                             :model-value="adjustment.key" @update:model-value="methods.selectAdjustment"
                                         />
                                         <UIFieldForm :label="text.adjustments[adjustment.key]" :hint="String(state.edit[adjustment.key])">
@@ -442,7 +442,7 @@
                                             }))"
                                             :theme="toolbar"
                                             @wheel="methods.scrollPresets" @pointerover="methods.previewPreset" @pointerleave="state.preview = undefined" @pointercancel="state.preview = undefined"
-                                            :label="text.tabs.filters" size="sm" color="primary" variant="soft" :content="false"
+                                            :label="text.tabs.filters" size="sm" variant="soft" :content="false"
                                             :model-value="state.edit.preset" @update:model-value="methods.preset"
                                         >
                                             <template #default="{ item }">

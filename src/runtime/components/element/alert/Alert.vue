@@ -2,6 +2,7 @@
     import { useLocale } from '@nuxt/ui/composables/useLocale'
     import { computed } from 'vue'
     import { useControlIcons } from '../../../composables/useControlIcons'
+    import global from '../../../ui.theme'
     import Actions from '../../internal/actions/Actions.vue'
     import ControlContent from '../../internal/control-content/ControlContent.vue'
     import UIButton from '../button/Button.vue'
@@ -13,7 +14,7 @@
     import type { Alert } from './Alert.types'
 
     defineOptions({ inheritAttrs: false })
-    const props = withDefaults(defineProps<Alert.Props<Name>>(), { color: 'primary', variant: 'solid', orientation: 'vertical', chip: undefined })
+    const props = withDefaults(defineProps<Alert.Props<Name>>(), { color: global.defaultVariants.color, variant: 'solid', orientation: 'vertical', chip: undefined })
     const open = defineModel<boolean>('open', { default: true })
     const emit = defineEmits<{ 'after:leave': [] }>()
     defineSlots<Alert.Slots>()
