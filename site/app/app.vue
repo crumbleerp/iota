@@ -93,7 +93,7 @@ watch(
                 <template #header>
                     <div class="row identity">
                         <NuxtLink to="/" aria-label="Iota home" @click="drawer = false">
-                            <img class="brandmark" src="/assets/logo-light.svg" alt="Iota" />
+                            <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
                         </NuxtLink>
                         <UIBadge color="neutral" size="xs" :label="'v' + version" variant="soft" />
                         <div v-if="drawer" class="dismiss">
@@ -129,7 +129,7 @@ watch(
                         <div class="desktop"><UIMenu color="neutral" :items="top" aria-label="Documentation sections" /></div>
                         <div class="compact">
                             <NuxtLink to="/"
-                                ><img class="brandmark" :src="'/assets/logo-light.svg'" alt="Iota"
+                                ><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota"
                             /></NuxtLink>
                         </div>
                         <div class="row">
