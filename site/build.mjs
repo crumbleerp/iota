@@ -92,11 +92,15 @@ for (const [key, items] of Object.entries(grouped)) {
                 return snippet ? [{ label: slug(section.split('\n')[0]), code: snippet[1].trim() }] : []
             })
             const sample = samples.find((s) => s.label === slug(name))
-            const source = !sample
-                ? node.getText(tree)
-                : sample.code.includes('<template>')
-                ? sample.code
-                : '<template>\n' + sample.code.replace(/^/gm, '    ') + '\n</template>'
+            const initializer = node.declarationList.declarations.find((d) => d.name.getText() === exportName)?.initializer
+            const inherited = initializer && ts.isObjectLiteralExpression(initializer) && !initializer.properties.length
+            const context = inherited ? declarations.get('meta')?.getText(tree) : undefined
+            let source = [context, node.getText(tree)].filter(Boolean).join('\n\n')
+            if (sample) {
+                source = sample.code.includes('<template>')
+                    ? sample.code
+                    : '<template>\n' + sample.code.replace(/^/gm, '    ') + '\n</template>'
+            }
             return {
                 value: id,
                 exportName,
