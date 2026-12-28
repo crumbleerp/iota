@@ -73,7 +73,7 @@ export default {
                 }
             },
             template: new URLSearchParams(location.search).has('embed')
-                ? '<UIProvider><div class="story-demo"><Story /></div></UIProvider>'
+                ? '<UIProvider><div class="story-demo story-embed"><Story /></div></UIProvider>'
                 : `
                 <UIProvider>
                     <UITabs
