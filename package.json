@@ -1,9 +1,12 @@
 {
   "name": "@crumbleerp/iota",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0",
   "description": "UI components, motion and themes for Nuxt and Vue",
   "type": "module",
-  "repository": "github:crumbleerp/iota",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crumbleerp/iota.git"
+  },
   "packageManager": "pnpm@11.8.0",
   "engines": {
     "node": ">=24.16.0"
@@ -77,5 +80,20 @@
     "vue-tsc": "^3.4.1",
     "esbuild": "0.28.2",
     "nitro": "3.0.261103-rc"
+  },
+  "homepage": "https://github.com/crumbleerp/iota#readme",
+  "bugs": {
+    "url": "https://github.com/crumbleerp/iota/issues"
+  },
+  "keywords": [
+    "nuxt",
+    "vue",
+    "ui",
+    "components",
+    "tailwindcss"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
