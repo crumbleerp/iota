@@ -57,10 +57,10 @@ const commands = groups.map(([label, entries]) => ({
     id: label,
     items: entries.map((p) => ({ label: p.title, value: p.url, keywords: p.keywords })),
 }))
-const top = [
-    { label: 'Get started', to: start },
-    { label: 'Components', to: catalog },
-]
+const top = computed(() => [
+    { label: 'Get started', to: start, active: route.path.startsWith('/docs/getting-started/') },
+    { label: 'Components', to: catalog, active: route.path.startsWith(catalog) },
+])
 function shortcuts(e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
