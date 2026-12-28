@@ -34,8 +34,10 @@ const tabs = [
     <UIContainer>
         <div class="home">
             <div class="intro">
-                <h1>UI you can feel</h1>
-                <p>{{ description }}</p>
+                <div>
+                    <h1>UI you can feel</h1>
+                    <p>{{ description }}</p>
+                </div>
                 <div class="row">
                     <UIButton label="Get started" color="neutral" :to="start" /><UIButton
                         label="Components"
@@ -45,26 +47,32 @@ const tabs = [
                     />
                 </div>
             </div>
-            <div class="choices">
-                <UITabs
-                    color="neutral"
-                    variant="solid"
-                    v-model="tab"
-                    :items="tabs"
-                    :content="false"
-                    label="Interactive examples"
-                />
-            </div>
             <div ref="stage">
-                <div class="panels">
-                    <UITransition>
-                        <KeepAlive>
-                            <RecordPlayer v-if="tab === 'player'" />
-                            <FlightPass v-else-if="tab === 'flights'" />
-                            <PhotoStudio v-else />
-                        </KeepAlive>
-                    </UITransition>
-                </div>
+                <UICard variant="soft" separator :theme="{ header: 'py-3 sm:py-3' }">
+                    <template #header>
+                        <div class="choices">
+                            <UITitle title="Examples" />
+                            <UITabs
+                                color="neutral"
+                                size="sm"
+                                variant="solid"
+                                v-model="tab"
+                                :items="tabs"
+                                :content="false"
+                                label="Interactive examples"
+                            />
+                        </div>
+                    </template>
+                    <div class="panels">
+                        <UITransition>
+                            <KeepAlive>
+                                <RecordPlayer v-if="tab === 'player'" />
+                                <FlightPass v-else-if="tab === 'flights'" />
+                                <PhotoStudio v-else />
+                            </KeepAlive>
+                        </UITransition>
+                    </div>
+                </UICard>
             </div>
         </div>
     </UIContainer>
@@ -77,10 +85,10 @@ const tabs = [
     container-type: inline-size;
 }
 .intro {
-    display: grid;
-    justify-items: center;
-    gap: 18px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     margin-bottom: 32px;
 }
 h1 {
@@ -90,9 +98,10 @@ h1 {
     line-height: 1.12;
 }
 p {
-    max-width: 620px;
+    margin-top: 12px;
+    max-width: 560px;
     text-wrap: balance;
-    font-size: 18px;
+    font-size: 16px;
     color: var(--ui-text-muted);
 }
 .panels {
@@ -105,7 +114,27 @@ p {
 }
 .choices {
     display: flex;
-    justify-content: center;
-    margin: 0 auto 18px;
+    align-items: center;
+    justify-content: space-between;
+}
+.intro .row {
+    flex-shrink: 0;
+}
+@container (max-width: 740px) {
+    .intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+@container (max-width: 410px) {
+    .choices > :first-child {
+        display: none;
+    }
+    .choices {
+        justify-content: center;
+    }
+    .intro .row {
+        flex-wrap: wrap;
+    }
 }
 </style>

@@ -123,7 +123,7 @@ onDeactivated(pause)
 onBeforeUnmount(pause)
 </script>
 <template>
-    <UICard variant="soft">
+    <div class="player">
         <audio
             ref="audio"
             :src="sources[index]"
@@ -133,95 +133,91 @@ onBeforeUnmount(pause)
             @ended="select(index + 1, true)"
             @timeupdate="position = $event.currentTarget.currentTime"
         />
-        <div class="player">
-            <div class="sleeve" :style="{ '--ink': track.tint }">
-                <div class="disc" :class="{ playing }"></div>
-                <div ref="artwork" class="art">
-                    <img
-                        v-for="(cover, i) in covers"
-                        :key="cover"
-                        :src="cover"
-                        :alt="i === visibleCover ? tracks[i].album + ' by ' + tracks[i].artist : ''"
-                        :class="{ current: i === visibleCover, previous: i === previousCover }"
-                        width="700"
-                        height="700"
+        <div class="sleeve" :style="{ '--ink': track.tint }">
+            <div class="disc" :class="{ playing }"></div>
+            <div ref="artwork" class="art">
+                <img
+                    v-for="(cover, i) in covers"
+                    :key="cover"
+                    :src="cover"
+                    :alt="i === visibleCover ? tracks[i].album + ' by ' + tracks[i].artist : ''"
+                    :class="{ current: i === visibleCover, previous: i === previousCover }"
+                    width="700"
+                    height="700"
+                />
+            </div>
+        </div>
+        <div class="transport">
+            <div class="row">
+                <UIBadge :label="track.album" variant="soft" color="neutral" /><span>0{{ index + 1 }} / 03</span>
+            </div>
+            <div class="swap">
+                <UITransition variant="blur"
+                    ><h2 :key="index">{{ track.title }}</h2></UITransition
+                >
+            </div>
+            <div class="credit">
+                <a :href="track.url" target="_blank" rel="noopener">{{ track.artist }}</a> ·
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+            </div>
+            <span v-if="failed" role="alert">Playback unavailable</span>
+            <div class="swap">
+                <UITransition variant="blur"
+                    ><div class="wave" :key="index" aria-hidden="true">
+                        <i
+                            v-for="n in 80"
+                            :key="n"
+                            :style="{
+                                height: Math.min(100, 10 + track.wave[n - 1]) + '%',
+                                opacity: n <= (position * 80) / duration ? 1 : 0.35,
+                            }"
+                        /></div
+                ></UITransition>
+            </div>
+            <UISlider
+                color="neutral"
+                :model-value="position"
+                :max="duration"
+                :step="0.1"
+                aria-label="Playback position"
+                @update:model-value="seek"
+            />
+            <div class="row">
+                <span>{{ clock(position) }}</span><span>{{ clock(duration) }}</span>
+            </div>
+            <div class="row playback">
+                <div class="controls">
+                    <UIButton
+                        icon="skip-back"
+                        aria-label="Previous track"
+                        variant="ghost"
+                        @click="select(index - 1)"
+                    />
+                    <UIButton
+                        color="neutral"
+                        size="xl"
+                        :aria-label="playing ? 'Pause' : 'Play'"
+                        @click="playing ? pause() : play()"
+                        ><UIIcon name="play-pause" :active="playing" :size="24"
+                    /></UIButton>
+                    <UIButton
+                        icon="skip-forward"
+                        aria-label="Next track"
+                        variant="ghost"
+                        @click="select(index + 1)"
+                    />
+                </div>
+                <div class="volume">
+                    <UIIcon name="volume-2" /><UISlider
+                        color="neutral"
+                        v-model="volume"
+                        aria-label="Volume"
+                        size="sm"
                     />
                 </div>
             </div>
-            <div class="transport">
-                <div class="row">
-                    <UIBadge :label="track.album" variant="soft" color="neutral" /><span>0{{ index + 1 }} / 03</span>
-                </div>
-                <div class="swap">
-                    <UITransition variant="blur"
-                        ><h2 :key="index">{{ track.title }}</h2></UITransition
-                    >
-                </div>
-                <div class="credit">
-                    <a :href="track.url" target="_blank" rel="noopener">{{ track.artist }}</a> ·
-                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"
-                        >CC BY 4.0</a
-                    >
-                </div>
-                <span v-if="failed" role="alert">Playback unavailable</span>
-                <div class="swap">
-                    <UITransition variant="blur"
-                        ><div class="wave" :key="index" aria-hidden="true">
-                            <i
-                                v-for="n in 80"
-                                :key="n"
-                                :style="{
-                                    height: Math.min(100, 10 + track.wave[n - 1]) + '%',
-                                    opacity: n <= (position * 80) / duration ? 1 : 0.35,
-                                }"
-                            /></div
-                    ></UITransition>
-                </div>
-                <UISlider
-                    color="neutral"
-                    :model-value="position"
-                    :max="duration"
-                    :step="0.1"
-                    aria-label="Playback position"
-                    @update:model-value="seek"
-                />
-                <div class="row">
-                    <span>{{ clock(position) }}</span><span>{{ clock(duration) }}</span>
-                </div>
-                <div class="row playback">
-                    <div class="controls">
-                        <UIButton
-                            icon="skip-back"
-                            aria-label="Previous track"
-                            variant="ghost"
-                            @click="select(index - 1)"
-                        />
-                        <UIButton
-                            color="neutral"
-                            size="xl"
-                            :aria-label="playing ? 'Pause' : 'Play'"
-                            @click="playing ? pause() : play()"
-                            ><UIIcon name="play-pause" :active="playing" :size="24"
-                        /></UIButton>
-                        <UIButton
-                            icon="skip-forward"
-                            aria-label="Next track"
-                            variant="ghost"
-                            @click="select(index + 1)"
-                        />
-                    </div>
-                    <div class="volume">
-                        <UIIcon name="volume-2" /><UISlider
-                            color="neutral"
-                            v-model="volume"
-                            aria-label="Volume"
-                            size="sm"
-                        />
-                    </div>
-                </div>
-            </div>
         </div>
-    </UICard>
+    </div>
 </template>
 <style scoped>
 .swap {
@@ -235,7 +231,6 @@ onBeforeUnmount(pause)
     grid-template-columns: 1fr 1.06fr;
     align-items: center;
     gap: 5%;
-    padding: 1cqw;
 }
 .sleeve {
     position: relative;
