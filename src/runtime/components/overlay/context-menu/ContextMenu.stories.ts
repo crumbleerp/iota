@@ -105,6 +105,6 @@ export const ExtractShortcuts: StoryObj<typeof meta> = {
 /** Right-click near each corner, then open the nested menu. */
 export const Edges: StoryObj<typeof meta> = {
     render: args => () => h(ContextMenu, args, () => h('div', {
-        class: 'fixed inset-0 grid place-items-center text-sm outline-hidden focus-visible:bg-inverted/5',
+        class: 'h-48 w-full grid place-items-center text-sm outline-hidden focus-visible:bg-inverted/5',
     }, 'Right-click near any edge')),
 }
