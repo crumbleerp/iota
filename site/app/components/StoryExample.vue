@@ -16,21 +16,24 @@ async function loadStory() {
         const args = reactive({ ...meta.args, ...story.args })
         const render = story.render ?? meta.render
         const context = { parameters: { ...meta.parameters, ...story.parameters }, args }
-        const view = render ? render(args, context) : () => h(meta.component, args)
-        if (typeof view === 'function') {
-            demo.value = () => {
-                const node = view()
-                sample.value ??= () =>
-                    example(
-                        node,
-                        meta.component,
-                        'UI' + props.file.split('/').pop(),
-                        props.story.source,
-                        props.story.exportName,
-                    )
-                return node
-            }
-        } else demo.value = view
+        demo.value = defineComponent({
+            setup() {
+                const view = render ? render(args, context) : () => h(meta.component, args)
+                if (typeof view !== 'function') return () => h(view)
+                return () => {
+                    const node = view()
+                    sample.value ??= () =>
+                        example(
+                            node,
+                            meta.component,
+                            'UI' + props.file.split('/').pop(),
+                            props.story.source,
+                            props.story.exportName,
+                        )
+                    return node
+                }
+            },
+        })
     } catch {
         isolated.value = true
     }
