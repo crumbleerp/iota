@@ -31,6 +31,7 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "storybook": "STORYBOOK=true storybook dev -p 6006 --disable-telemetry",
+    "docs:build": "pnpm storybook:build && node site/build.mjs",
     "storybook:build": "STORYBOOK=true storybook build -o dist/storybook --disable-telemetry"
   },
   "peerDependencies": {
