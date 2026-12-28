@@ -28,14 +28,7 @@ const icons = {
     Pages: 'files',
     'Design system': 'palette',
 }
-const expanded = ref()
-watch(
-    () => route.path,
-    (path) => {
-        expanded.value = pages.find((page) => page.url === path)?.group ?? 'Getting started'
-    },
-    { immediate: true },
-)
+const expanded = ref(groups.filter(([, entries]) => entries.length > 1).map(([label]) => label))
 const menu = groups.map(([label, entries]) => {
     const links = entries.map((p) => ({
         label: p.title,
@@ -54,7 +47,9 @@ const menu = groups.map(([label, entries]) => {
         children: links,
         onSelect(event) {
             event.preventDefault()
-            expanded.value = expanded.value === label ? undefined : label
+            expanded.value = expanded.value.includes(label)
+                ? expanded.value.filter((key) => key !== label)
+                : [...expanded.value, label]
         },
     }
 })
@@ -121,7 +116,7 @@ watch(
                             :selected="route.path"
                             :collapsed="collapsed"
                             orientation="vertical"
-                            type="single"
+                            type="multiple"
                             variant="soft"
                             size="sm"
                             tooltip
