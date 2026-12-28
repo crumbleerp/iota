@@ -3,6 +3,11 @@ import { preloadGuide } from './guides'
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
 const { pages, repo, version, start, catalog } = data
+const resources = [
+    { label: 'Releases', to: repo + '/releases' },
+    { label: 'Report an issue', to: repo + '/issues/new/choose' },
+    { label: 'GitHub', to: repo },
+]
 const mode = useColorMode()
 const route = useRoute()
 const drawer = ref(false)
@@ -186,7 +191,31 @@ watch(
                         </div>
                     </div>
                 </template>
-                <NuxtPage :page-key="(r) => r.path" />
+                <div class="site-layout">
+                    <NuxtPage :page-key="(r) => r.path" />
+                    <footer class="site-footer">
+                        <UISeparator decorative />
+                        <div class="row footer-links">
+                            <div class="row">
+                                <UIButton to="/" aria-label="Iota home" color="neutral" variant="ghost" size="sm">
+                                    <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
+                                </UIButton>
+                                <span class="text-sm text-muted">v{{ version }}</span>
+                            </div>
+                            <nav class="row" aria-label="Project links">
+                                <UIButton
+                                    v-for="link in resources"
+                                    :key="link.label"
+                                    v-bind="link"
+                                    color="neutral"
+                                    variant="ghost"
+                                    size="sm"
+                                    target="_blank"
+                                />
+                            </nav>
+                        </div>
+                    </footer>
+                </div>
             </UISidebar>
         </div>
         <UIDialog v-model:open="searching" title="Search documentation">
@@ -215,6 +244,26 @@ watch(
 .toolbar {
     flex: 1;
     justify-content: space-between;
+}
+.site-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+.site-layout > * {
+    flex-shrink: 0;
+}
+.site-footer {
+    margin-top: auto;
+    padding: 0 16px;
+}
+.footer-links {
+    justify-content: space-between;
+    padding: 16px 0;
+}
+.footer-links,
+.footer-links nav {
+    flex-wrap: wrap;
 }
 .navigation {
     padding: 0 6px 12px;
