@@ -21,7 +21,13 @@ async function loadStory() {
             demo.value = () => {
                 const node = view()
                 sample.value ??= () =>
-                    example(node, meta.component, 'UI' + props.file.split('/').pop(), props.story.source)
+                    example(
+                        node,
+                        meta.component,
+                        'UI' + props.file.split('/').pop(),
+                        props.story.source,
+                        props.story.exportName,
+                    )
                 return node
             }
         } else demo.value = view
@@ -110,14 +116,20 @@ onBeforeUnmount(() => {
                 <pre v-else><code>{{story.source}}</code></pre>
             </div>
         </div>
-        <UIAlert v-if="file.endsWith('/Calendar') && story.exportName==='Default'" color="neutral" variant="soft" icon="globe" description="Calendar uses @internationalized/date. The browser locale sets weekday names and the start of the week. Pass locale to use the same language on the server and client." />
+        <UIAlert
+            v-if="file.endsWith('/Calendar') && story.exportName === 'Default'"
+            color="neutral"
+            variant="soft"
+            icon="globe"
+            description="Calendar uses @internationalized/date. The browser locale sets weekday names and the start of the week. Pass locale to use the same language on the server and client."
+        />
     </section>
 </template>
 <style scoped>
 .example {
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    gap:16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     min-width: 0;
     scroll-margin-top: 1rem;
 }
@@ -125,7 +137,12 @@ onBeforeUnmount(() => {
     border-top: 1px solid var(--ui-border);
     min-width: 0;
 }
-.snippet > pre { padding:1rem; overflow:auto; font-size:.875rem; line-height:1.625; }
+.snippet > pre {
+    padding: 1rem;
+    overflow: auto;
+    font-size: 0.875rem;
+    line-height: 1.625;
+}
 .snippet :deep(pre) {
     border: 0;
     border-radius: 0;

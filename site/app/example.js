@@ -1,6 +1,45 @@
 // Convert rendered Vue nodes to a usage example without exposing the story harness.
-export function example(root, component, name, fallback) {
+export function example(root, component, name, fallback, variant) {
+    if (name === 'UIProgressGroup' && variant === 'Size')
+        return `<script setup lang="ts">
+const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
+const items = [
+    { value: 42, color: 'primary' },
+    { value: 18, color: 'info' },
+    { value: 9, color: 'warning' },
+]
+</script>
+
+<template>
+    <div class="grid w-96 max-w-full gap-4">
+        <div v-for="size in sizes" :key="size" class="grid gap-2 text-sm">
+            {{ size }}
+            <UIProgressGroup :items="items" :size="size" :max="128" />
+        </div>
+    </div>
+</template>`
     const declarations = []
+    const imports = new Set()
+    const variables = new Map()
+    function serialize(value) {
+        if (value?.calendar && typeof value.toDate === 'function') {
+            if (value.calendar.identifier !== 'gregory' || 'hour' in value) throw Error('Use the date example')
+            imports.add("import { CalendarDate } from '@internationalized/date'")
+            return 'new CalendarDate(' + [value.year, value.month, value.day].join(', ') + ')'
+        }
+        if (Array.isArray(value)) return '[\n    ' + value.map(serialize).join(',\n    ') + '\n]'
+        if (value && typeof value === 'object')
+            return (
+                '{ ' +
+                Object.entries(value)
+                    .filter(([, v]) => v !== undefined && typeof v !== 'function')
+                    .map(([k, v]) => (/^[a-zA-Z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)) + ': ' + serialize(v))
+                    .join(', ') +
+                ' }'
+            )
+        return JSON.stringify(value)?.replaceAll('<', '\\u003c')
+    }
+
     const escape = (text) => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
     function format(node, depth) {
         const indent = '    '.repeat(depth)
@@ -34,11 +73,26 @@ export function example(root, component, name, fallback) {
                 continue
             const attr = key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())
             if (!/^[a-z][a-z0-9-]*$/.test(attr)) continue
-            if (typeof value === 'string') attrs.push(attr + '="' + escape(value) + '"')
+            if (key === 'modelValue' && props['onUpdate:modelValue']) {
+                imports.add("import { shallowRef } from 'vue'")
+                const id = 'value' + (declarations.length || '')
+                declarations.push('const ' + id + ' = shallowRef(' + serialize(value) + ')')
+                attrs.push('v-model="' + id + '"')
+            } else if (typeof value === 'string') attrs.push(attr + '="' + escape(value) + '"')
             else if (value === true) attrs.push(attr)
             else if (typeof value === 'object') {
-                const id = 'data' + declarations.length
-                declarations.push('const ' + id + ' = ' + JSON.stringify(value, null, 2))
+                const expression = serialize(value)
+                let id = variables.get(expression)
+                if (!id) {
+                    const base = ['items', 'groups', 'options', 'theme', 'error', 'defaultValue'].includes(key)
+                        ? key
+                        : 'data'
+                    id =
+                        base +
+                        (declarations.some((d) => d.startsWith('const ' + base + ' =')) ? declarations.length : '')
+                    variables.set(expression, id)
+                    declarations.push('const ' + id + ' = ' + expression)
+                }
                 attrs.push(':' + attr + '="' + id + '"')
             } else attrs.push(':' + attr + '="' + value + '"')
         }
@@ -49,7 +103,12 @@ export function example(root, component, name, fallback) {
     try {
         const template = format(root, 1)
         if (!template.includes('<' + name)) return fallback
-        const script = declarations.length ? '<script setup>\n' + declarations.join('\n') + '\n</script>\n\n' : ''
+        const script = declarations.length
+            ? '<script setup>\n' +
+              (imports.size ? [...imports].join('\n') + '\n\n' : '') +
+              declarations.join('\n') +
+              '\n</script>\n\n'
+            : ''
         return script + '<template>\n' + template + '\n</template>'
     } catch {
         return fallback
