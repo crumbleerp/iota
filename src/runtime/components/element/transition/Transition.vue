@@ -92,7 +92,7 @@
         },
     }
 
-    const Render = () => {
+    const Render = ({ render }: { render: () => VNode[] }) => {
         const bubble = props.variant === 'bubble'
         const blur = props.group ? { onBeforeLeave: methods.float } : {}
         const hooks = bubble ? {
@@ -104,7 +104,7 @@
             onEnterCancelled: methods.release, onLeaveCancelled: methods.release,
         } : blur
         const options = mergeProps(attrs, { name: bubble ? 'collapse' : 'blur', appear: props.appear, css: !motion.reduced.value }, hooks)
-        const content = bubble ? methods.panels : slots.default
+        const content = bubble ? methods.panels : render
         return props.group
             ? h(TransitionGroup, { ...options, tag: props.tag }, content)
             : h(VueTransition, { ...options, mode: props.mode }, content)
@@ -112,5 +112,5 @@
 </script>
 
 <template>
-    <Render />
+    <Render :render="slots.default" />
 </template>
