@@ -1,0 +1,31 @@
+import { tv } from '@nuxt/ui/utils/tv'
+
+/** Prose inherits the surrounding text color and uses elevated code surfaces. */
+export default tv({
+    slots: {
+        root: 'min-w-0 wrap-anywhere leading-relaxed space-y-3',
+        heading: 'font-medium leading-tight mt-6 first:mt-0',
+        link: 'cursor-pointer outline-hidden transition-opacity interact:opacity-50 motion-reduce:transition-none text-violet-800 dark:text-veil',
+        inline: 'rounded bg-elevated px-1 py-0.5 font-cousine text-sm',
+        pre: 'outline-hidden interact:border-current/40 overflow-x-auto rounded-lg border border-default bg-elevated p-4 text-sm leading-relaxed',
+        code: 'markdown-code font-cousine',
+        quote: '',
+        mark: '',
+        list: 'ps-5 space-y-1',
+        image: 'max-w-full rounded-lg',
+        viewport: 'outline-hidden interact:border-current/40 overflow-x-auto rounded-xl border border-default bg-default',
+        table: 'w-full border-collapse text-start text-sm leading-5 tabular-nums',
+        header: 'bg-elevated text-default',
+        row: 'border-t border-default',
+        cell: 'px-4 py-3 text-start sm:px-5',
+        rule: '',
+    },
+    variants: {
+        header: { true: { cell: 'py-2.5 font-medium' } },
+        depth: {
+            1: { heading: 'text-3xl' }, 2: { heading: 'text-xl' }, 3: { heading: 'text-lg' },
+            4: { heading: 'text-base' }, 5: { heading: 'text-sm' }, 6: { heading: 'text-xs' },
+        },
+        ordered: { true: { list: 'list-decimal' }, false: { list: 'list-disc' } },
+    },
+})
