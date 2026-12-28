@@ -86,9 +86,15 @@ const audio = ref()
 const playing = ref(false)
 const failed = ref(false)
 const clock = (value) => Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2, '0')
-watch(volume, (value) => {
-    if (audio.value) audio.value.volume = value / 100
-})
+let context
+let gain
+function setVolume() {
+    const level = volume.value / 100
+    if (gain) gain.gain.setTargetAtTime(level, context.currentTime, 0.01)
+    else if (audio.value) audio.value.volume = level
+}
+watch(volume, setVolume)
+onBeforeUnmount(() => context?.close())
 function pause() {
     audio.value?.pause()
     playing.value = false
@@ -97,8 +103,18 @@ async function play() {
     const player = audio.value
     if (!player) return
     failed.value = false
-    player.volume = volume.value / 100
     try {
+        // iOS can ignore HTMLMediaElement.volume. Create the audio graph only on a play gesture.
+        if (!context) {
+            player.volume = 0.5
+            if (player.volume !== 0.5 && window.AudioContext) {
+                context = new AudioContext()
+                gain = context.createGain()
+                context.createMediaElementSource(player).connect(gain).connect(context.destination)
+            }
+        }
+        setVolume()
+        if (context?.state === 'suspended') await context.resume()
         await player.play()
     } catch (error) {
         if (error.name !== 'AbortError') failed.value = true
