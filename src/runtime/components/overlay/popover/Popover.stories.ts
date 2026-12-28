@@ -46,7 +46,7 @@ export const Positions: StoryObj<typeof meta> = {
             ...args,
             location,
             modal: false,
-            content: { avoidCollisions: false, onOpenAutoFocus: (event: Event) => event.preventDefault() },
+            content: { onOpenAutoFocus: (event: Event) => event.preventDefault() },
         }, {
             default: createTrigger,
             content: () => h('p', { class: 'px-3 py-2 text-xs' }, location),
