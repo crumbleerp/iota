@@ -13,6 +13,13 @@ useHead(() => ({
     link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: systemDark.value ? '/assets/symbol.svg' : '/assets/symbol-light.svg' }],
 }))
 const mode = useColorMode()
+watch(systemDark, () => {
+    mode.preference = 'system'
+})
+function toggleMode() {
+    const next = mode.value === 'dark' ? 'light' : 'dark'
+    mode.preference = next === (systemDark.value ? 'dark' : 'light') ? 'system' : next
+}
 const route = useRoute()
 const drawer = ref(false)
 const touch = useMediaQuery('(pointer: coarse) and (hover: none)')
@@ -189,7 +196,7 @@ watch(
                                 variant="ghost"
                                 aria-label="Toggle color mode"
                                 icon="sun"
-                                @click="mode.preference = mode.value === 'dark' ? 'light' : 'dark'"
+                                @click="toggleMode"
                             />
                             <UIButton size="sm" variant="ghost" label="GitHub" :to="repo" target="_blank" />
                         </div>
