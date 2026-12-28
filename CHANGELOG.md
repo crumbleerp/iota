@@ -1,8 +1,16 @@
 # Changelog
 
+## Documentation after 0.2.8
+
+- Link control instructions directly to Storybook and correct example destinations.
+- Keep the button theme comparison independent of the page theme.
+- Restore dismissed notifications, reserve space for grouped messages and keep popovers in view.
+- Keep chip targets readable and allow copying from icon and field examples on HTTP.
+
 ## 0.2.8
 
 - Markdown tables now preserve whole words on narrow screens and scroll inside their own viewport.
+- Documentation now shows matching example source and renders Tree and AvatarGroup demos. Context menu targets stay inside their examples and Upload uses the singular file count.
 
 ## 0.2.7
 
