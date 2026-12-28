@@ -1,6 +1,7 @@
 <script setup lang="ts">
     import { cloneVNode } from 'vue'
-    import { movePopup, useHoverExit } from '../../../composables/useMorph'
+    import { movePopup, useAnchorVisibility, useHoverExit } from '../../../composables/useMorph'
+    import { useMotion } from '../../../composables/useMotion'
     import { resolveTrigger } from '../../internal/trigger/Trigger.utils'
     import recipe from './Anchored.theme'
     import type { Popover } from '../../overlay/popover/Popover.types'
@@ -52,6 +53,8 @@
         placement?: ReturnType<typeof methods.placePanel>
     }>({})
     let observer: ResizeObserver | undefined
+    let flip: Animation | undefined
+    const motion = useMotion()
 
     const methods = {
         placePanel(anchor: Omit<DOMRect, 'toJSON'>, panel: HTMLElement, options: PopoverProps['content'], rtl: boolean, arrow: number): {
@@ -143,7 +146,7 @@
         },
         bind(node: import('vue').VNode | Event) {
             const anchor = 'currentTarget' in node ? node.currentTarget : node.el
-            if (anchor instanceof HTMLElement) state.value.anchor = anchor
+            if (anchor instanceof HTMLElement && anchor !== panel.value) state.value.anchor = anchor
         },
         focus(event: FocusEvent) {
             methods.bind(event)
@@ -256,12 +259,33 @@
             if (!props.dismissible) return emit('close:prevent')
             methods.toggle(false)
         },
+        scroll(event: Event) {
+            if (!opened.value || !panel.value) return
+            const scroller = event.target
+            if (scroller instanceof Node && panel.value.contains(scroller)) return
+            if (props.mode === 'context' && props.dismissible) {
+                if (!(scroller instanceof Element) || scroller.contains(state.value.anchor ?? null)) methods.toggle(false)
+                return
+            }
+            methods.position()
+        },
         position() {
             const target = props.reference ?? props.content?.reference ?? state.value.target ?? state.value.anchor
             if (!panel.value || !target || !opened.value) return
             const rect = props.mode === 'context' && state.value.point ? state.value.point : target.getBoundingClientRect()
             const rtl = getComputedStyle(panel.value).direction === 'rtl'
-            state.value.placement = methods.placePanel(rect, panel.value, props.content, rtl, props.arrow ? 6 : 0)
+            const shell = panel.value
+            const previous = state.value.placement
+            const next = methods.placePanel(rect, shell, props.content, rtl, props.arrow ? 6 : 0)
+            state.value.placement = next
+            // Track scrolling directly. Only animate the displacement when collision handling flips sides.
+            if (previous && previous.side !== next.side && !motion.reduced.value) {
+                const from = shell.getBoundingClientRect()
+                flip?.cancel()
+                const x = from.left - parseFloat(next.style.left!)
+                const y = from.top - parseFloat(next.style.top!)
+                flip = motion.animate(shell, [{ translate: `${x}px ${y}px` }, { translate: '0px 0px' }])
+            }
         },
         observe() {
             observer?.disconnect()
@@ -302,6 +326,7 @@
         },
         async display(value: boolean, _previous?: boolean, onCleanup?: (cancel: () => void) => void) {
             observer?.disconnect()
+            flip?.cancel()
             if (!value) {
                 state.value.keyboard = undefined
                 state.value.last = undefined
@@ -340,6 +365,9 @@
     }
     const opened = computed<boolean>(() => !props.disabled && (props.open ?? !!state.value.open))
     if (props.defaultOpen) state.value.open = true
+    useAnchorVisibility(() => opened.value && props.dismissible
+        ? props.reference ?? props.content?.reference ?? state.value.target ?? state.value.anchor
+        : undefined, () => methods.toggle(false))
     watch(opened, methods.display)
     watch(() => props.reference ?? props.content?.reference, methods.move)
     watch(() => [props.placement, props.content, props.arrow], methods.position, { flush: 'post' })
@@ -348,7 +376,7 @@
         if (opened.value) void methods.display(true)
         document.addEventListener('keydown', methods.escape)
         document.addEventListener('pointerdown', methods.outside, true)
-        window.addEventListener('scroll', methods.position, true)
+        window.addEventListener('scroll', methods.scroll, true)
         window.addEventListener('resize', methods.position)
         window.visualViewport?.addEventListener('resize', methods.position)
         window.visualViewport?.addEventListener('scroll', methods.position)
@@ -359,7 +387,7 @@
         if (!import.meta.client) return
         document.removeEventListener('keydown', methods.escape)
         document.removeEventListener('pointerdown', methods.outside, true)
-        window.removeEventListener('scroll', methods.position, true)
+        window.removeEventListener('scroll', methods.scroll, true)
         window.removeEventListener('resize', methods.position)
         window.visualViewport?.removeEventListener('resize', methods.position)
         window.visualViewport?.removeEventListener('scroll', methods.position)

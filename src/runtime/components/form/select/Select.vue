@@ -7,7 +7,7 @@
     import { ComboboxInput, ComboboxItemIndicator, TagsInputItemDelete } from 'reka-ui'
     import { useControlIcons } from '../../../composables/useControlIcons'
     import { useFormModel } from '../../../composables/useFormModel'
-    import { usePopupAnchor } from '../../../composables/useMorph'
+    import { useAnchorVisibility, usePopupAnchor } from '../../../composables/useMorph'
     import { prefersReducedMotion } from '../../../composables/useMotion'
     import UIBadge from '../../element/badge/Badge.vue'
     import UIIcon from '../../element/icon/Icon.vue'
@@ -128,6 +128,9 @@
         if (!candidate.value) return matches.value
         return [...matches.value.flat(), candidate.value]
     })
+    useAnchorVisibility(() => open.value
+        ? props.content?.reference ?? control.value?.triggerRef ?? control.value?.inputRef
+        : undefined, () => methods.toggle(false))
     usePopupAnchor(() => control.value?.viewportRef, () => results.value)
     watch(matches, () => {
         const side = control.value?.viewportRef?.closest('[data-side]')?.getAttribute('data-side')
@@ -160,6 +163,7 @@
                 @change="methods.change"
                 @highlight="highlight"
                 :content="{
+                    hideWhenDetached: true,
                     ...(editable && { reference: control?.inputRef?.closest('.field-edge') ?? undefined }),
                     ...content,
                     side: state.side ?? content?.side,

@@ -209,8 +209,21 @@ export function useMorph(kind: 'dropdown' | 'popover' | 'tooltip'): string {
     return kind
 }
 
+/** Dismiss once the trigger leaves the viewport or a clipping scroll container. */
+export function useAnchorVisibility(anchor: () => unknown, dismiss: () => void): void {
+    watch(anchor, (target, _, cleanup) => {
+        if (!(target instanceof Element)) return
+        const visibility = new IntersectionObserver(entries => {
+            const entry = entries.at(-1)
+            if (entry && !entry.isIntersecting && anchor() === target) dismiss()
+        })
+        visibility.observe(target)
+        cleanup(() => visibility.disconnect())
+    }, { flush: 'post' })
+}
+
 /**
- * Follow a resized popper anchor without delaying scroll or initial placement.
+ * Animate anchor resizing and side changes without delaying scroll or initial placement.
  * @param viewport Mounted content inside the positioning wrapper.
  * @param items Options that determine the panel height.
  */
@@ -236,21 +249,32 @@ export function usePopupAnchor(viewport: () => HTMLElement | undefined, items: (
         })
         let height = wrapper.style.getPropertyValue('--reka-popper-anchor-height')
         let width = wrapper.style.getPropertyValue('--reka-popper-anchor-width')
+        let side = panel.dataset.side
         let transform = wrapper.style.transform
         let travel: Animation | undefined
         const observer = new MutationObserver(() => {
             const before = transform
             transform = wrapper.style.transform
+            const flipped = side && side !== panel.dataset.side
+            side = panel.dataset.side
             if (before === transform) return
             const nextHeight = wrapper.style.getPropertyValue('--reka-popper-anchor-height')
             const nextWidth = wrapper.style.getPropertyValue('--reka-popper-anchor-width')
             const resized = height && width && (height !== nextHeight || width !== nextWidth)
             height = nextHeight
             width = nextWidth
-            if (!resized || !before || prefersReducedMotion()) return
-            const from = travel?.playState === 'running' ? getComputedStyle(wrapper).transform : before
+            if ((!resized && !flipped) || !before || !transform || before.includes('%') || transform.includes('%') || prefersReducedMotion()) return
+            const offset = travel?.playState === 'running' ? getComputedStyle(wrapper).translate.split(' ') : []
             travel?.cancel()
-            travel = wrapper.animate([{ transform: from }, { transform }], { duration: MOTION_SETTLE, easing: resolveEasing(wrapper) })
+            // Animate the offset only, leaving the popper transform free to follow further scrolling.
+            const start = new DOMMatrixReadOnly(before)
+            const end = new DOMMatrixReadOnly(transform)
+            const dx = start.e - end.e + (parseFloat(offset[0] ?? '') || 0)
+            const dy = start.f - end.f + (parseFloat(offset[1] ?? '') || 0)
+            travel = wrapper.animate([
+                { translate: `${dx}px ${dy}px` },
+                { translate: '0px 0px' },
+            ], { duration: MOTION_SETTLE, easing: resolveEasing(wrapper) })
         })
         observer.observe(wrapper, { attributeFilter: ['style'] })
         cleanup(() => {
