@@ -129,7 +129,7 @@ export const Disabled: StoryObj<typeof meta> = {
 }
 
 /** Render a native link with the same interaction feedback. */
-export const Link: StoryObj<typeof meta> = { args: { href: '#storybook-root', label: 'Back to top' } }
+export const Link: StoryObj<typeof meta> = { args: { href: '#', label: 'Back to top' } }
 
 /** Compare every combination in the selected theme. */
 export const Matrix: StoryObj<typeof meta> = {
@@ -168,9 +168,9 @@ export const Avatar: StoryObj<typeof meta> = {
 
 /** Compare current and inactive navigation links. */
 export const ActiveLink: StoryObj<typeof meta> = {
-    render: args => () => h('nav', { class: 'flex gap-2', 'aria-label': 'Project' }, [
-        h(Button, { ...args, href: '#overview', label: 'Overview', active: true, activeColor: 'neutral', activeVariant: 'soft', 'aria-current': 'page' }),
-        h(Button, { ...args, href: '#revisions', label: 'Revisions', active: false, variant: 'ghost' }),
+    render: args => () => h('nav', { class: 'flex gap-2', 'aria-label': 'Button examples' }, [
+        h(Button, { ...args, href: '#element-button--default', label: 'Default', active: true, activeColor: 'neutral', activeVariant: 'soft', 'aria-current': 'page' }),
+        h(Button, { ...args, href: '#element-button--colors', label: 'Colors', active: false, variant: 'ghost' }),
     ]),
 }
 
