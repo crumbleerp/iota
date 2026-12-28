@@ -47,7 +47,7 @@ onErrorCaptured(() => {
 const host = ref()
 const mounted = ref(false)
 const ready = ref(false)
-const height = ref(props.file.endsWith('/Error') ? 400 : 210)
+const height = ref(props.file.endsWith('/NotificationGroup') ? 440 : 210)
 const source = computed(() => sample.value?.() ?? props.story.source)
 const isStory = computed(() => props.story.language === 'ts' && source.value === props.story.source)
 const code = computed(() => '```' + (isStory.value ? 'ts' : 'vue') + '\n' + source.value + '\n```')
