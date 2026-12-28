@@ -10,7 +10,7 @@ const Message = Alert<UI.Icon.Name>
 const meta = {
     title: 'Element/Alert',
     component: Message,
-    args: { title: 'Deployment complete', color: 'primary', variant: 'solid', orientation: 'vertical' },
+    args: { title: 'Deployment complete', variant: 'solid', orientation: 'vertical' },
     argTypes: {
         color: { control: 'select', options: UI_COLORS },
         variant: { control: 'inline-radio', options: CARD_VARIANTS },
@@ -37,7 +37,7 @@ const methods = {
             actions: state.value.result
                 ? [{ label: 'Reset', variant: 'outline', onClick: () => { state.value.result = undefined } }]
                 : [
-                    { label: 'Deploy', variant: 'solid', color: 'primary', onClick: () => { state.value.result = 'Revision 42 is live' } },
+                    { label: 'Deploy', variant: 'solid', color: 'neutral', onClick: () => { state.value.result = 'Revision 42 is live' } },
                     { label: 'Later', onClick: () => { state.value.result = 'Deployment postponed' } },
                 ],
         })

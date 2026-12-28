@@ -6,7 +6,7 @@ import AvatarGroup from './AvatarGroup.vue'
 import type { Meta, StoryObj } from '@storybook-vue/nuxt'
 
 const members = [
-    { alt: 'Sam Lee', color: 'primary', status: 'success', label: 'Online' },
+    { alt: 'Sam Lee', color: 'neutral', status: 'success', label: 'Online' },
     { alt: 'Mira Chen', color: 'info', status: 'warning', label: 'Away' },
     { alt: 'Alex Kim', color: 'warning', status: 'error', label: 'Busy' },
 ] as const
@@ -60,7 +60,7 @@ export const Size: StoryObj<typeof meta> = {
 
 /** Change max to reveal more members or show the remaining count. */
 export const Max: StoryObj<typeof meta> = {
-    args: { max: 2, color: 'primary' },
+    args: { max: 2, color: 'neutral' },
     render: args => ({
         components: { AvatarGroup, UIAvatar },
         setup: () => ({ args, members }),
@@ -91,7 +91,7 @@ export const LoopSingle: StoryObj<typeof meta> = {
 
 /** Apply a single color to every fallback in the group. */
 export const Color: StoryObj<typeof meta> = {
-    args: { color: 'primary' },
+    args: { color: 'neutral' },
     render: args => () => h(AvatarGroup, args, methods.createInitials),
 }
 

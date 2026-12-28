@@ -15,7 +15,7 @@ The avatar owns its presence indicator. Pair the color with a readable status. A
 <UIUser
     name="Mira Chen"
     description="Available"
-    :avatar="{ color: 'primary' }"
+    :avatar="{ color: 'neutral' }"
     :chip="{ color: 'success', position: 'bottom-right', animated: true }"
     :badge="{ label: 'Owner', variant: 'soft' }"
     tooltip="mira@example.com"
@@ -40,7 +40,7 @@ An array uses the shared avatar group. Use vertical orientation for a centered p
 Pass `to` for navigation or attach a click handler for a button. Interactive profiles accept the same `variant` and `color` as Button and default to `ghost`. A displayed key sequence does not register a shortcut.
 
 ```vue
-<UIUser name="xlsft" variant="soft" color="primary" to="https://github.com/xlsft" target="_blank" trailing-icon="arrow-right" />
+<UIUser name="xlsft" variant="soft" color="neutral" to="https://github.com/xlsft" target="_blank" trailing-icon="arrow-right" />
 <UIUser name="Mira Chen" :kbds="['meta', 'K']" @click="openProfile" />
 ```
 

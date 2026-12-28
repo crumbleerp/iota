@@ -15,7 +15,7 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt'
 const meta = {
     title: 'Navigation/Tabs',
     component: Tabs,
-    args: { items: TABS_ITEMS, label: 'Project', variant: 'soft', size: 'md', color: 'primary', orientation: 'horizontal' },
+    args: { items: TABS_ITEMS, label: 'Project', variant: 'soft', size: 'md', orientation: 'horizontal' },
     argTypes: {
         variant: { control: 'select', options: BUTTON_VARIANTS },
         color: { control: 'select', options: UI_COLORS },

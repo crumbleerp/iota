@@ -21,7 +21,7 @@ const methods = {
     },
     renderProject() {
         return h('div', { key: 'project', class: 'flex items-center gap-4' }, [
-            h('div', { class: 'grid size-12 shrink-0 place-items-center rounded-full bg-veil text-soot' }, [
+            h('div', { class: 'grid size-12 shrink-0 place-items-center rounded-full bg-inverted text-inverted' }, [
                 h(Icon, { name: 'layers', size: 24 }),
             ]),
             h('div', { class: 'grid gap-1' }, [

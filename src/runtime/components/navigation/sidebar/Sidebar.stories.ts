@@ -21,7 +21,7 @@ const meta = {
     component: Sidebar,
     args: {
         title: 'iota', description: 'Workspace', items,
-        user: { name: 'Mira Chen', description: 'Administrator', avatar: { color: 'primary' }, chip: { color: 'success' } },
+        user: { name: 'Mira Chen', description: 'Administrator', avatar: { color: 'neutral' }, chip: { color: 'success' } },
     },
     argTypes: {
         variant: { control: 'inline-radio', options: ['sidebar', 'floating', 'mobile'] },

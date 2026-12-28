@@ -9,7 +9,7 @@ const Message = Notification<UI.Icon.Name>
 const meta = {
     title: 'Overlay/Notification',
     component: Message,
-    args: { title: 'Deployment complete', description: 'Revision 42 is live in Frankfurt.', icon: 'check', color: 'primary', variant: 'outline', duration: 0, close: true },
+    args: { title: 'Deployment complete', description: 'Revision 42 is live in Frankfurt.', icon: 'check', variant: 'outline', duration: 0, close: true },
     argTypes: {
         color: { control: 'select', options: UI_COLORS },
         variant: { control: 'inline-radio', options: CARD_VARIANTS },
@@ -53,7 +53,7 @@ export const Close: StoryObj<typeof meta> = { args: { close: false, duration: 50
 /** Replace the close icon. */
 export const CloseIcon: StoryObj<typeof meta> = { args: { closeIcon: 'minus' } }
 /** Acknowledge a notification with an action. */
-export const Actions: StoryObj<typeof meta> = { render: args => () => h(Message, { ...args, class: 'mx-auto w-full max-w-sm', actions: [{ label: 'Got it', color: 'primary' }] }) }
+export const Actions: StoryObj<typeof meta> = { render: args => () => h(Message, { ...args, class: 'mx-auto w-full max-w-sm', actions: [{ label: 'Got it', color: 'neutral' }] }) }
 /** Hover or focus the close button to pause the timer. */
 export const Duration: StoryObj<typeof meta> = { args: { duration: 7000 } }
 /** Customize the countdown independently of the message. */

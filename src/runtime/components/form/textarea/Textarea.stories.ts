@@ -111,7 +111,7 @@ export const Error: StoryObj<typeof meta> = {
 
 /** Render a local avatar without loading a remote image. */
 export const Avatar: StoryObj<typeof meta> = {
-    args: { avatar: { alt: 'Sam Lee', color: 'primary' }, placeholder: 'Write to Sam Lee' },
+    args: { avatar: { alt: 'Sam Lee', color: 'neutral' }, placeholder: 'Write to Sam Lee' },
 }
 
 /** Compare fixed row counts. */

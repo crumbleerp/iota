@@ -33,7 +33,6 @@ export const Default: StoryObj<typeof meta> = {
 /** Override individual slots while keeping the selected color and size. */
 export const Overrides: StoryObj<typeof meta> = {
     args: {
-        color: 'primary',
         theme: { base: 'rounded-full', label: 'font-semibold', ripple: 'bg-mist' },
     },
 }
@@ -47,7 +46,7 @@ export const Colors: StoryObj<typeof meta> = {
 
 /** Click each button to change its color or pressed state. Click again mid-transition to reverse it. */
 export const ColorTransition: StoryObj<typeof meta> = {
-    args: { color: 'primary', activeColor: 'success', activeVariant: 'soft' },
+    args: { color: 'neutral', activeColor: 'success', activeVariant: 'soft' },
     render: args => {
         const state = ref<{ color?: boolean, outline?: boolean, active?: boolean }>({})
         return () => h('div', { class: 'flex flex-wrap items-center justify-center gap-3' }, [
@@ -156,7 +155,7 @@ export const Sizes: StoryObj<typeof meta> = {
 export const States: StoryObj<typeof meta> = {
     render: args => () => h('div', { class: 'grid gap-4 p-5 sm:grid-cols-2' }, [
         h(Button, { ...args, label: 'Default', block: true }),
-        h(Button, { ...args, label: 'Active', active: true, activeColor: 'primary', activeVariant: 'soft', 'aria-pressed': true }),
+        h(Button, { ...args, label: 'Active', active: true, activeColor: 'neutral', activeVariant: 'soft', 'aria-pressed': true }),
         h(Button, { ...args, label: 'Loading', loading: true, loadingIcon: 'refresh' }),
         h(Button, { ...args, label: 'Disabled', disabled: true }),
     ]),
@@ -164,13 +163,13 @@ export const States: StoryObj<typeof meta> = {
 
 /** Show an account avatar before the button label. */
 export const Avatar: StoryObj<typeof meta> = {
-    args: { avatar: { alt: 'Sam Lee', color: 'primary' }, label: 'Account', trailingIcon: 'chevron-down', variant: 'outline' },
+    args: { avatar: { alt: 'Sam Lee', color: 'neutral' }, label: 'Account', trailingIcon: 'chevron-down', variant: 'outline' },
 }
 
 /** Compare current and inactive navigation links. */
 export const ActiveLink: StoryObj<typeof meta> = {
     render: args => () => h('nav', { class: 'flex gap-2', 'aria-label': 'Project' }, [
-        h(Button, { ...args, href: '#overview', label: 'Overview', active: true, activeColor: 'primary', activeVariant: 'soft', 'aria-current': 'page' }),
+        h(Button, { ...args, href: '#overview', label: 'Overview', active: true, activeColor: 'neutral', activeVariant: 'soft', 'aria-current': 'page' }),
         h(Button, { ...args, href: '#revisions', label: 'Revisions', active: false, variant: 'ghost' }),
     ]),
 }
@@ -199,7 +198,7 @@ export const LoadingIcon: StoryObj<typeof meta> = {
 
 /** Select a project independently from its main action. */
 export const Checkbox: StoryObj<typeof meta> = {
-    args: { label: 'Project files', checkbox: true, icon: 'folder', variant: 'soft', color: 'primary' },
+    args: { label: 'Project files', checkbox: true, icon: 'folder', variant: 'soft', color: 'neutral' },
 }
 
 /** Show accessories supplied entirely through props. */

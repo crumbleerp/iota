@@ -8,7 +8,7 @@ import ColorPicker from './ColorPicker.vue'
 import type { Meta, StoryObj } from '@storybook-vue/nuxt'
 
 /** Initial sRGB swatch for picker examples. */
-const COLOR_PICKER_INITIAL = '#A78BFA'
+const COLOR_PICKER_INITIAL = '#78716C'
 
 const meta = {
     title: 'Form/ColorPicker',

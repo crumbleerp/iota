@@ -12,7 +12,7 @@ const Checkbox = UICheckbox<boolean, 'heart' | 'plus' | 'check' | 'minus'>
 const meta = {
     title: 'Form/Checkbox',
     component: Checkbox,
-    args: { label: 'Deployment notifications', color: 'primary', size: 'md', variant: 'list', indicator: 'start' },
+    args: { label: 'Deployment notifications', size: 'md', variant: 'list', indicator: 'start' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         variant: { control: 'inline-radio', options: CHECKBOX_VARIANTS },

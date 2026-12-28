@@ -17,7 +17,7 @@ const frame = 'grid w-full max-w-sm grid-cols-1 gap-3'
 const meta = {
     title: 'Form/Upload',
     component: Control,
-    args: { label: 'Choose a file', description: 'Or drop it here', size: 'md', color: 'primary' },
+    args: { label: 'Choose a file', description: 'Or drop it here', size: 'md' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         color: { control: 'select', options: UI_COLORS },

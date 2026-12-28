@@ -15,7 +15,7 @@ const Datetime = UIDatetime<UI.Icon.Name>
 const meta = {
     title: 'Form/Datetime',
     component: Datetime,
-    args: { label: 'Release', size: 'md', color: 'primary', variant: 'outline', orientation: 'horizontal' },
+    args: { label: 'Release', size: 'md', variant: 'outline', orientation: 'horizontal' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         color: { control: 'select', options: FIELD_COLORS },
@@ -103,7 +103,7 @@ export const Variant: StoryObj<typeof meta> = {
 export const Icon: StoryObj<typeof meta> = { args: { icon: 'calendar', time: { icon: 'clock' } } }
 
 /** Identify the person who owns the release. */
-export const Avatar: StoryObj<typeof meta> = { args: { avatar: { alt: 'Mira Chen', color: 'primary' } } }
+export const Avatar: StoryObj<typeof meta> = { args: { avatar: { alt: 'Mira Chen', color: 'neutral' } } }
 
 /** Prevent editing during maintenance. */
 export const Disabled: StoryObj<typeof meta> = { args: { disabled: true } }

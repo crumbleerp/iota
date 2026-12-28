@@ -26,7 +26,7 @@ export const Default: StoryObj<typeof meta> = {}
 /** Compare the same title and description on surfaces with different foreground colors. */
 export const Context: StoryObj<typeof meta> = {
     render: args => () => h('div', { class: 'grid gap-3' }, (['outline', 'soft', 'solid'] as const).map(variant =>
-        h(Card, { variant, color: 'primary' }, { default: () => h(Title, args) }),
+        h(Card, { variant, color: 'neutral' }, { default: () => h(Title, args) }),
     )),
 }
 

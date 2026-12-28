@@ -43,7 +43,7 @@ export const Position: StoryObj<Separator.Props> = {
 export const Icon: StoryObj<Separator.Props> = { args: { icon: { name: 'folder', state: 'open' } } }
 
 /** Mark a change of author with a portrait. */
-export const Avatar: StoryObj<Separator.Props> = { args: { avatar: { alt: 'Mira Chen', color: 'primary' } } }
+export const Avatar: StoryObj<Separator.Props> = { args: { avatar: { alt: 'Mira Chen', color: 'neutral' } } }
 
 /** Compare all semantic colors in either theme. */
 export const Color: StoryObj<Separator.Props> = {
@@ -53,14 +53,14 @@ export const Color: StoryObj<Separator.Props> = {
 
 /** Compare solid, dashed and dotted rules. */
 export const Type: StoryObj<Separator.Props> = {
-    args: { size: 'sm', color: 'primary' },
+    args: { size: 'sm', color: 'neutral' },
     render: args => () => h('div', { class: 'grid w-96 max-w-full gap-6' },
         SEPARATOR_TYPES.map(type => h(Rule, { ...args, type, label: type }))),
 }
 
 /** Compare all five line weights. */
 export const Size: StoryObj<Separator.Props> = {
-    args: { color: 'primary' },
+    args: { color: 'neutral' },
     render: args => () => h('div', { class: 'grid w-96 max-w-full gap-5' },
         UI_SIZES.map(size => h(Rule, { ...args, label: size.toUpperCase(), size }))),
 }

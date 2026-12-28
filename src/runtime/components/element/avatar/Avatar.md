@@ -6,7 +6,7 @@ Use `UIAvatar` for an image, a short name or a fallback icon. The default size i
 
 ```vue
 <UIAvatar :src="profile.photo" :alt="profile.name" loading="lazy" />
-<UIAvatar alt="Sam Lee" color="primary" />
+<UIAvatar alt="Sam Lee" color="neutral" />
 <UIAvatar icon="user" />
 <UIAvatar text="+1" />
 ```
@@ -28,7 +28,7 @@ Pass Chip options to position a status indicator. Include the status in an acces
 ## Controls
 
 ```vue
-<UIButton label="Account" :avatar="{ alt: 'Sam Lee', color: 'primary' }" />
+<UIButton label="Account" :avatar="{ alt: 'Sam Lee', color: 'neutral' }" />
 <UIField placeholder="Message" :avatar="{ alt: 'Sam Lee' }" />
 <UIAvatar alt="Sam Lee" :theme="{ root: 'rounded-lg' }" />
 ```

@@ -21,7 +21,7 @@ const methods = {
         return h(Button, { icon: 'mail', color: 'neutral', variant: 'subtle', 'aria-label': label })
     },
     createAvatar() {
-        return createVNode(Avatar<'user'>, { alt: 'Sam Lee', size: '3xl', color: 'primary' })
+        return createVNode(Avatar<'user'>, { alt: 'Sam Lee', size: '3xl', color: 'neutral' })
     },
     createRow(args: ChipProps, options: ChipProps[]) {
         return h('div', { class: 'flex flex-wrap justify-center gap-6 p-4' }, options.map(option =>
@@ -32,7 +32,7 @@ const methods = {
 const meta = {
     title: 'Element/Chip',
     component: Chip,
-    args: { color: 'primary', size: 'md', position: 'top-right', show: true },
+    args: { size: 'md', position: 'top-right', show: true },
     argTypes: {
         color: { control: 'select', options: UI_COLORS },
         size: { control: 'select', options: CHIP_SIZES },

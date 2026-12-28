@@ -29,7 +29,7 @@ const Field = UIField<UI.Icon.Name, string, ModelModifiers>
 const meta = {
     title: 'Form/Field',
     component: Field,
-    args: { placeholder: 'Search projects', icon: 'search', variant: 'outline', color: 'primary', size: 'md' },
+    args: { placeholder: 'Search projects', icon: 'search', variant: 'outline', size: 'md' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         variant: { control: 'inline-radio', options: FIELD_VARIANTS },
@@ -116,7 +116,7 @@ export const Error: StoryObj<typeof meta> = {
 
 /** Render a local avatar without loading a remote image. */
 export const Avatar: StoryObj<typeof meta> = {
-    args: { avatar: { alt: 'Sam Lee', color: 'primary' }, placeholder: 'Write to Sam Lee', icon: undefined },
+    args: { avatar: { alt: 'Sam Lee', color: 'neutral' }, placeholder: 'Write to Sam Lee', icon: undefined },
 }
 
 /** Compare all supported single-line text editors. */

@@ -14,7 +14,7 @@ const Calendar = UICalendar<boolean, boolean>
 const meta = {
     title: 'Form/Calendar',
     component: Calendar,
-    args: { color: 'primary', variant: 'solid', size: 'md', type: 'date' },
+    args: { variant: 'solid', size: 'md', type: 'date' },
     argTypes: {
         color: { control: 'select', options: UI_COLORS },
         size: { control: 'inline-radio', options: UI_SIZES },
@@ -109,13 +109,13 @@ export const MonthButtons: StoryObj<typeof meta> = {
 export const YearControls: StoryObj<typeof meta> = { args: { yearControls: false } }
 
 /** Customize both year controls. */
-export const YearButtons: StoryObj<typeof meta> = { args: { prevYear: { color: 'primary' }, nextYear: { color: 'primary' } } }
+export const YearButtons: StoryObj<typeof meta> = { args: { prevYear: { color: 'neutral' }, nextYear: { color: 'neutral' } } }
 
 /** Keep the calendar in the day view. */
 export const ViewControl: StoryObj<typeof meta> = { args: { viewControl: false } }
 
 /** Style the interactive month and year heading. */
-export const HeadingButton: StoryObj<typeof meta> = { args: { viewControl: { variant: 'soft', color: 'primary' } } }
+export const HeadingButton: StoryObj<typeof meta> = { args: { viewControl: { variant: 'soft', color: 'neutral' } } }
 
 /** Show twenty years on each page. */
 export const YearsPerPage: StoryObj<typeof meta> = { args: { type: 'year', yearsPerPage: 20 } }

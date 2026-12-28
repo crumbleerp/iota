@@ -12,7 +12,7 @@ const Switch = UISwitch<boolean, 'check' | 'x' | 'refresh'>
 const meta = {
     title: 'Form/Switch',
     component: Switch,
-    args: { label: 'Deployment alerts', size: 'md', color: 'primary' },
+    args: { label: 'Deployment alerts', size: 'md' },
     argTypes: {
         color: { control: 'select', options: UI_COLORS },
         size: { control: 'inline-radio', options: UI_SIZES },

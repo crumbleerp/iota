@@ -38,7 +38,7 @@ export const Size: StoryObj<Avatar.Props<'user'>> = {
 }
 
 /** Use a Vadivam glyph when a photo is unavailable. */
-export const Icon: StoryObj<Avatar.Props<'user'>> = { args: { icon: 'user', color: 'primary' } }
+export const Icon: StoryObj<Avatar.Props<'user'>> = { args: { icon: 'user', color: 'neutral' } }
 
 /** Supply a short label instead of initials. */
 export const Text: StoryObj<Avatar.Props<'user'>> = { args: { text: '+1' } }
@@ -54,7 +54,7 @@ export const Color: StoryObj<Avatar.Props<'user'>> = {
 
 /** Attach an animated presence indicator to the avatar. */
 export const Chip: StoryObj<Avatar.Props<'user'>> = {
-    args: { alt: 'Sam Lee', color: 'primary', chip: { inset: true, animated: true, color: 'success', size: 'xl' } },
+    args: { alt: 'Sam Lee', color: 'neutral', chip: { inset: true, animated: true, color: 'success', size: 'xl' } },
 }
 
 /** Hover or focus the avatar to read the full name. */

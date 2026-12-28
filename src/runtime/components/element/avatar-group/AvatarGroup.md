@@ -3,7 +3,7 @@
 Stack `UIAvatar` components in the default slot. The first member appears on top. Set a shared size and fallback color on the group. An explicit size or color on a member takes precedence.
 
 ```vue
-<UIAvatarGroup size="xl" color="primary" :max="2" aria-label="Reviewers">
+<UIAvatarGroup size="xl" color="neutral" :max="2" aria-label="Reviewers">
   <UIAvatar v-for="person in reviewers" :key="person.id"
     :src="person.photo" :alt="person.name" />
 </UIAvatarGroup>

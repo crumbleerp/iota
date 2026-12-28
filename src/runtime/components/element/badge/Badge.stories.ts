@@ -50,7 +50,7 @@ export const Size: StoryObj<Badge.Props> = {
 export const Icon: StoryObj<Badge.Props> = { args: { label: 'Syncing', icon: { name: 'refresh', state: 'refreshing' }, color: 'info' } }
 
 /** Place the icon after the label. */
-export const TrailingIcon: StoryObj<Badge.Props> = { args: { label: 'Preview', icon: 'arrow-right', trailing: true, color: 'primary' } }
+export const TrailingIcon: StoryObj<Badge.Props> = { args: { label: 'Preview', icon: 'arrow-right', trailing: true, color: 'neutral' } }
 
 /** Set both icon positions independently. */
 export const LeadingIcon: StoryObj<Badge.Props> = { args: { label: 'Catalog', leadingIcon: 'folder', trailingIcon: 'check' } }
@@ -62,7 +62,7 @@ export const Square: StoryObj<Badge.Props> = { args: { label: undefined, icon: {
 export const Avatar: StoryObj<Badge.Props> = { args: { label: 'Mira Chen', avatar: { alt: 'Mira Chen' }, color: 'neutral', variant: 'outline' } }
 
 /** Compose a team label from multiple avatars. */
-export const AvatarGroup: StoryObj<Badge.Props> = { args: { label: 'Design', avatar: [{ alt: 'Mira Chen' }, { alt: 'Alex Kim' }], color: 'primary', size: 'lg' } }
+export const AvatarGroup: StoryObj<Badge.Props> = { args: { label: 'Design', avatar: [{ alt: 'Mira Chen' }, { alt: 'Alex Kim' }], color: 'neutral', size: 'lg' } }
 
 /** Pair an animated dot with a status. */
 export const Chip: StoryObj<Badge.Props> = { args: { label: 'Live', chip: { color: 'success', animated: true }, variant: 'outline' } }

@@ -139,5 +139,5 @@ export const Actions: StoryObj<CardActions> = {
 
 /** Share a custom separator between the header, body and footer. */
 export const Separator: StoryObj<typeof meta> = {
-    args: { separator: { type: 'dashed', color: 'primary' } },
+    args: { separator: { type: 'dashed', color: 'neutral' } },
 }

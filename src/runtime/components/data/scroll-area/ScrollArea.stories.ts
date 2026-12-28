@@ -13,7 +13,7 @@ const methods = {
     renderRow({ item }: { item: number }) {
         return h('div', { class: 'flex h-14 items-center justify-between gap-4 px-4' }, [
             h('span', { class: 'text-sm font-medium tabular-nums' }, `Revision ${ item}`),
-            h(UIBadge, { label: item % 3 ? 'Ready' : 'Preview', color: item % 3 ? 'success' : 'primary', variant: 'soft', size: 'sm' }),
+            h(UIBadge, { label: item % 3 ? 'Ready' : 'Preview', color: item % 3 ? 'success' : 'neutral', variant: 'soft', size: 'sm' }),
         ])
     },
     renderCard({ item }: { item: number }) {

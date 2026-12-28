@@ -13,7 +13,7 @@ Pair a heading with supporting context. Choose the semantic level with `as` and 
 The heading inherits the surrounding text color. Its description uses the same color at 70% opacity, so both follow changes to the active surface and theme.
 
 ```vue
-<UICard color="primary" variant="soft">
+<UICard color="neutral" variant="soft">
     <UITitle title="Dashboard" description="Preview" />
 </UICard>
 ```

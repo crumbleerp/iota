@@ -13,7 +13,7 @@ const saved = ref(false)
         aria-label="Bookmark"
         :icon="{ name: 'bookmark', state: 'unsaved' }"
         :active-icon="{ name: 'bookmark', state: 'saved' }"
-        active-color="primary"
+        active-color="neutral"
         active-variant="soft"
     />
 </template>

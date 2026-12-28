@@ -14,7 +14,7 @@ const Pincode = UIPincode<'text' | 'number'>
 const meta = {
     title: 'Form/Pincode',
     component: Pincode,
-    args: { length: 5, size: 'md', type: 'text', color: 'primary', variant: 'outline' },
+    args: { length: 5, size: 'md', type: 'text', variant: 'outline' },
     argTypes: {
         length: { control: { type: 'range', min: 1, max: 10 } },
         type: { control: 'inline-radio', options: ['text', 'number'] },
@@ -141,7 +141,7 @@ export const Validation: StoryObj<typeof meta> = {
                         separator: 3,
                         otp: true,
                         loading,
-                        color: state.value.verified ? 'success' : 'primary',
+                        color: state.value.verified ? 'success' : 'neutral',
                         highlight: state.value.verified,
                         modelValue: data.value.code,
                         'onUpdate:modelValue': methods.update,

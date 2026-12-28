@@ -33,7 +33,7 @@ Provide a destination for each page to allow opening it in a new tab.
 The controls and current page use Button colors, variants and sizes. Replace individual controls through the first, prev, item, ellipsis, next and last slots.
 
 ```vue
-<UIPagination :total="100" size="sm" variant="ghost" active-color="primary" active-variant="solid">
+<UIPagination :total="100" size="sm" variant="ghost" active-color="neutral" active-variant="solid">
     <template #next><UIButton label="Next" variant="ghost" size="sm" /></template>
 </UIPagination>
 ```

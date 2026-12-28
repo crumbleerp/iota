@@ -13,7 +13,7 @@ const Field = UITime<UI.Icon.Name, boolean>
 const meta = {
     title: 'Form/Time',
     component: Field,
-    args: { size: 'md', color: 'primary', variant: 'outline', 'aria-label': 'Release time' },
+    args: { size: 'md', variant: 'outline', 'aria-label': 'Release time' },
     argTypes: {
         hourCycle: { control: 'inline-radio', options: [12, 24] },
         granularity: { control: 'inline-radio', options: ['hour', 'minute', 'second'] },
@@ -101,7 +101,7 @@ export const Icon: StoryObj<typeof meta> = { args: { icon: 'clock' } }
 export const SeparatorIcon: StoryObj<typeof meta> = { args: { range: true, separatorIcon: 'arrow-right' } }
 
 /** Identify the owner of a scheduled task. */
-export const Avatar: StoryObj<typeof meta> = { args: { avatar: { alt: 'Mira Chen', color: 'primary' } } }
+export const Avatar: StoryObj<typeof meta> = { args: { avatar: { alt: 'Mira Chen', color: 'neutral' } } }
 
 /** Prevent editing and keyboard focus. */
 export const Disabled: StoryObj<typeof meta> = { args: { disabled: true, icon: 'clock' } }

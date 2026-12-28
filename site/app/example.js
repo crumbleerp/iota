@@ -4,7 +4,7 @@ export function example(root, component, name, fallback, variant) {
         return `<script setup lang="ts">
 const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
 const items = [
-    { value: 42, color: 'primary' },
+    { value: 42, color: 'neutral' },
     { value: 18, color: 'info' },
     { value: 9, color: 'warning' },
 ]

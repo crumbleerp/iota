@@ -7,7 +7,7 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt'
 const meta = {
     title: 'Element/Progress',
     component: Progress,
-    args: { label: 'Deployment', modelValue: 60, max: 100, size: 'md', color: 'primary', orientation: 'horizontal' },
+    args: { label: 'Deployment', modelValue: 60, max: 100, size: 'md', orientation: 'horizontal' },
     argTypes: {
         modelValue: { control: { type: 'range', min: 0, max: 100 } },
         size: { control: 'select', options: PROGRESS_SIZES },

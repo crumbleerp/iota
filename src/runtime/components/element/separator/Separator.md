@@ -5,7 +5,7 @@ Divide sections with a horizontal rule or separate columns inside a container wi
 ```vue
 <UISeparator />
 <UISeparator orientation="vertical" class="h-12" />
-<UISeparator label="Today" position="start" type="dashed" color="primary" />
+<UISeparator label="Today" position="start" type="dashed" color="neutral" />
 ```
 
 ## Content
@@ -26,7 +26,7 @@ The five sizes from `xs` to `xl` set line thickness. Choose `solid`, `dashed` or
 
 ```vue
 <UISeparator label="rev-042" :theme="{ label: 'font-mono text-xs' }" />
-<UICard title="Catalog" :separator="{ color: 'primary', type: 'dotted' }">
+<UICard title="Catalog" :separator="{ color: 'neutral', type: 'dotted' }">
     Revision 42
 </UICard>
 ```

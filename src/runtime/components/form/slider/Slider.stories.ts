@@ -9,7 +9,7 @@ const Control = Slider<number | number[]>
 const meta = {
     title: 'Form/Slider',
     component: Control,
-    args: { min: 0, max: 100, step: 1, defaultValue: 60, size: 'md', color: 'primary', orientation: 'horizontal' },
+    args: { min: 0, max: 100, step: 1, defaultValue: 60, size: 'md', orientation: 'horizontal' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         color: { control: 'select', options: UI_COLORS },

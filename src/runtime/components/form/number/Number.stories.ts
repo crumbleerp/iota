@@ -11,7 +11,7 @@ const Numeric = UINumber<UI.Icon.Name>
 const meta = {
     title: 'Form/Number',
     component: Numeric,
-    args: { size: 'md', variant: 'outline', color: 'primary', orientation: 'horizontal' },
+    args: { size: 'md', variant: 'outline', orientation: 'horizontal' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         color: { control: 'select', options: FIELD_COLORS },

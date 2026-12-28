@@ -9,7 +9,7 @@ import type { Meta, StoryObj } from '@storybook-vue/nuxt'
  * @returns The element used as the context trigger.
  */
 function createZone(label = 'Right-click or press Shift + F10') {
-    return h('div', { class: 'grid h-40 w-64 max-w-full place-items-center rounded-xl border border-default bg-elevated p-4 text-center text-sm outline-hidden hover:border-primary focus-visible:border-primary' }, label)
+    return h('div', { class: 'grid h-40 w-64 max-w-full place-items-center rounded-xl border border-default bg-elevated p-4 text-center text-sm outline-hidden hover:border-current/40 focus-visible:border-current' }, label)
 }
 
 const meta = {
@@ -105,6 +105,6 @@ export const ExtractShortcuts: StoryObj<typeof meta> = {
 /** Right-click near each corner, then open the nested menu. */
 export const Edges: StoryObj<typeof meta> = {
     render: args => () => h(ContextMenu, args, () => h('div', {
-        class: 'fixed inset-0 grid place-items-center text-sm outline-hidden focus-visible:bg-primary/5',
+        class: 'fixed inset-0 grid place-items-center text-sm outline-hidden focus-visible:bg-inverted/5',
     }, 'Right-click near any edge')),
 }

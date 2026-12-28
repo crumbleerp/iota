@@ -12,14 +12,14 @@ const storage = [
     { label: 'Media', value: 42, color: 'success', icon: 'image' },
 ]
 const resources = [
-    { label: 'Compute', value: 42, color: 'primary' },
+    { label: 'Compute', value: 42, color: 'neutral' },
     { label: 'Storage', value: 18, color: 'info' },
     { label: 'Bandwidth', value: 9, color: 'warning' },
 ]
 const meta = {
     title: 'Element/ProgressGroup',
     component: ProgressGroup,
-    args: { items: storage, max: 128, size: 'md', orientation: 'horizontal', color: 'primary' },
+    args: { items: storage, max: 128, size: 'md', orientation: 'horizontal' },
     argTypes: {
         color: { control: 'select', options: UI_COLORS },
         size: { control: 'select', options: PROGRESS_SIZES },
@@ -86,7 +86,7 @@ export const ItemSlots: StoryObj<typeof meta> = {
 /** Use CSS colors directly for segments and legend markers. */
 export const CustomColors: StoryObj<typeof meta> = {
     args: { status: true, items: [
-        { label: 'Design', value: 36, color: 'var(--color-aster)', icon: 'layers' },
+        { label: 'Design', value: 36, color: 'var(--ui-bg-inverted)', icon: 'layers' },
         { label: 'Engineering', value: 56, color: 'oklch(70.7% 0.165 254.624)' },
         { label: 'Research', value: 16, color: '#fbbf24' },
     ] },

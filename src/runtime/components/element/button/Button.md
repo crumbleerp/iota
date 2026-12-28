@@ -6,7 +6,7 @@ Use a verb for an action and a destination for a link. A button defaults to a ne
 
 ```vue
 <UIButton to="/projects" label="Projects" icon="folder" variant="ghost" />
-<UIButton type="submit" label="Save changes" color="primary" />
+<UIButton type="submit" label="Save changes" color="neutral" />
 ```
 
 ## Color transitions

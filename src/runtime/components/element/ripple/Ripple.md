@@ -16,8 +16,8 @@ Add press feedback to a custom interactive surface. Position the parent with `re
 </script>
 
 <template>
-    <button type="button" class="relative cursor-pointer rounded-lg bg-aster p-3 text-soot hover:opacity-90 active:opacity-80" @click="increment">
-        <UIRipple ref="wave" color="primary" />
+    <button type="button" class="relative cursor-pointer rounded-lg bg-inverted p-3 text-inverted hover:opacity-90 active:opacity-80" @click="increment">
+        <UIRipple ref="wave" color="neutral" />
         <span class="relative">Count {{ state.count }}</span>
     </button>
 </template>
@@ -28,8 +28,8 @@ Add press feedback to a custom interactive surface. Position the parent with `re
 Use `loop` for a persistent effect behind a visible loading label. Use `UISkeletonGroup` when a single wave should cross separate placeholders.
 
 ```vue
-<div role="status" class="relative rounded-lg bg-aster p-4 text-soot">
-    <UIRipple loop color="primary" />
+<div role="status" class="relative rounded-lg bg-inverted p-4 text-inverted">
+    <UIRipple loop color="neutral" />
     <span class="relative">Preparing preview</span>
 </div>
 ```

@@ -23,7 +23,7 @@ const items = [
             v-model:expanded="expanded"
             v-model:collapsed="collapsed"
             title="iota" description="Workspace"
-            :items="items" :user="{ name: 'Mira Chen', avatar: { color: 'primary' } }"
+            :items="items" :user="{ name: 'Mira Chen', avatar: { color: 'neutral' } }"
             inset
         >
             <template #toolbar><UITitle :title="selected" /></template>

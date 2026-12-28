@@ -13,7 +13,7 @@ const meta = {
     title: 'Data/User',
     component: UIUser,
     args: {
-        name: 'Mira Chen', description: 'Product designer', avatar: { color: 'primary' }, size: 'md', orientation: 'horizontal',
+        name: 'Mira Chen', description: 'Product designer', avatar: { color: 'neutral' }, size: 'md', orientation: 'horizontal',
     },
     argTypes: {
         variant: { control: 'inline-radio', options: BUTTON_VARIANTS },
@@ -81,14 +81,14 @@ export const Action: StoryObj<User.Props> = {
 
 /** Combine a role badge, shortcut and tooltip. */
 export const Accessories: StoryObj<User.Props> = {
-    args: { badge: { label: 'Owner', color: 'primary' }, kbds: ['meta', 'K'], tooltip: 'mira@example.com', chip: { color: 'success' } },
+    args: { badge: { label: 'Owner', color: 'neutral' }, kbds: ['meta', 'K'], tooltip: 'mira@example.com', chip: { color: 'success' } },
 }
 
 /** Pass several portraits to identify a team. */
 export const AvatarGroup: StoryObj<User.Props> = {
     args: {
         name: 'Design team', description: 'Three members', size: 'lg',
-        avatar: [{ alt: 'Mira Chen', color: 'primary' }, { alt: 'Sam Lee', color: 'info' }, { alt: 'Ada Kim', color: 'success' }],
+        avatar: [{ alt: 'Mira Chen', color: 'neutral' }, { alt: 'Sam Lee', color: 'info' }, { alt: 'Ada Kim', color: 'success' }],
     },
 }
 
@@ -113,5 +113,5 @@ export const LongName: StoryObj<User.Props> = {
 
 /** Customize name and description typography independently. */
 export const Theme: StoryObj<User.Props> = {
-    args: { theme: { name: 'font-mono', description: 'text-violet-800 dark:text-violet-200' }, name: '@mira' },
+    args: { theme: { name: 'font-mono', description: 'text-muted' }, name: '@mira' },
 }

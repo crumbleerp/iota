@@ -66,7 +66,7 @@ Drag the heading with a mouse. On touchscreens, hold a vertical item for 180 ms 
 
 ## Nested drops
 
-When a branch hides an active item, its nearest visible parent uses the secondary soft variant. Expanding it reveals the selected item without changing its selection.
+When a branch hides an active item, its nearest visible parent uses the soft variant in its own color or the menu color. Expanding it reveals the selected item without changing its selection.
 
 The component's `drag.move` applies to the top level. Each item can override it. A stationary item can still accept children with `drag.into`. Drop on a receiving heading to insert the first child, including in a closed branch. The branch opens on drop. The outer 20% of a heading and the gaps between rows place the item before or after a branch. The middle 60% accepts children. To return a child to the top level, drag it to the edge of a top-level heading.
 

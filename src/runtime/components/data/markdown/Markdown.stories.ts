@@ -32,7 +32,7 @@ const meta = {
             MARKDOWN_LIST,
             '---',
             '## Deployment action',
-            '```vue\n<UIButton label="Deploy" color="primary" loading="auto" />\n```',
+            '```vue\n<UIButton label="Deploy" color="neutral" loading="auto" />\n```',
             MARKDOWN_IMAGE,
             '### Rollback',
             '> **On-call engineer**\n>\n> If the error rate rises, switch back to `rev-041`.\n>\n> > Keep the logs for the incident review.',

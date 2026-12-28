@@ -40,7 +40,7 @@ Keep the status in text so it is clear in either theme. The title and descriptio
 Adjacent sections share one decorative `UISeparator`. The soft variant hides it by default. Pass `true` to show it, `false` to hide it or an object to configure both lines.
 
 ```vue
-<UICard title="Catalog" :separator="{ type: 'dashed', color: 'primary' }">
+<UICard title="Catalog" :separator="{ type: 'dashed', color: 'neutral' }">
     Revision 42
     <template #footer>Production</template>
 </UICard>

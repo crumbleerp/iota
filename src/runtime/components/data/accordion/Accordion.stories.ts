@@ -111,7 +111,7 @@ export const Theme: StoryObj<typeof meta> = {
         defaultValue: 'project',
         theme: {
             trigger: 'min-h-9 py-1.5 text-sm',
-            leadingIcon: 'text-violet-700 dark:text-aster',
+            leadingIcon: 'text-default',
             content: 'rounded-xl',
             body: 'my-1 rounded-xl bg-elevated p-4 text-default',
         },
