@@ -9,6 +9,7 @@
     import UIMenu from '../menu/Menu.vue'
     import { SIDEBAR_ICONS, SIDEBAR_SIZE } from './Sidebar.const'
     import recipe from './Sidebar.theme'
+    import { sidebarLimit } from './Sidebar.utils'
     import type { User } from '../../data/user/User.types'
     import type { Menu } from '../menu/Menu.types'
     import type { Slot } from 'vue'
@@ -49,6 +50,14 @@
     const root = useTemplateRef<HTMLElement>('root')
     const { width: available } = useElementSize(root)
     const saved = props.storageKey ? useStorage(props.storageKey, { width: width.value, collapsed: collapsed.value }, undefined, { initOnMounted: true }) : undefined
+    const ready = ref(false)
+    let frame: number
+    onMounted(() => {
+        frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => { ready.value = true })
+        })
+    })
+    onBeforeUnmount(() => cancelAnimationFrame(frame))
     const state = ref<{ drag?: { x: number, width: number } }>({})
     const methods = {
         close() {
@@ -82,14 +91,14 @@
     const direction = computed<number>(() => props.side === 'left' ? 1 : -1)
     const mobile = computed<boolean>(() => props.variant === 'mobile' || (available.value > 0 && available.value < props.breakpoint))
     const narrow = computed<boolean>(() => !mobile.value && collapsed.value)
-    const limit = computed<number>(() => Math.max(props.minWidth, Math.min(props.maxWidth, available.value - SIDEBAR_SIZE.min)))
+    const limit = computed<number>(() => sidebarLimit(available.value, props.minWidth, props.maxWidth))
     const size = computed<number>(() => narrow.value ? SIDEBAR_SIZE.rail : methods.clamp(width.value))
     const icon = computed<UI.Icon.Item<'panel-left' | 'panel-right'>>(() => ({
         name: SIDEBAR_ICONS[props.side], state: narrow.value || (mobile.value && !open.value) ? 'narrow' : 'wide',
     }))
     const ui = computed<ReturnType<typeof recipe>>(() => recipe({
         right: props.side === 'right', inset: props.inset, floating: props.variant === 'floating',
-        collapsed: narrow.value, resizing: !!state.value.drag,
+        collapsed: narrow.value, resizing: !!state.value.drag, ready: ready.value,
     }))
 
     if (saved) {

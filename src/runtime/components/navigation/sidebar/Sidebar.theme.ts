@@ -31,10 +31,13 @@ export default tv({
         },
         resizing: {
             true: { root: 'cursor-ew-resize select-none' },
-            false: { panel: 'motion-safe:transition-[width] motion-safe:duration-[280ms] motion-safe:ease-settle' },
+        },
+        ready: {
+            true: {},
         },
     },
     compoundVariants: [
+        { ready: true, resizing: false, class: { panel: 'motion-safe:transition-[width] motion-safe:duration-[280ms] motion-safe:ease-settle' } },
         { floating: true, right: false, class: { panel: 'my-3 ml-3' } },
         { floating: true, right: true, class: { panel: 'my-3 mr-3' } },
         { floating: false, inset: true, class: { panel: 'bg-transparent' } },
