@@ -45,8 +45,8 @@ export const Clear: StoryObj<typeof meta> = { args: { clear: { label: 'Back to d
 /** Hide the recovery action on a standalone message. */
 export const WithoutClear: StoryObj<typeof meta> = { args: { clear: false } }
 
-/** Clear the Nuxt error and redirect to the projects list. */
-export const Redirect: StoryObj<typeof meta> = { args: { redirect: '/projects', clear: { label: 'View projects', icon: 'folder' } } }
+/** Clear the Nuxt error and redirect to the component catalog. */
+export const Redirect: StoryObj<typeof meta> = { args: { redirect: '/docs/components/', clear: { label: 'View components', icon: 'folder' } } }
 
 /** Render the application error page with a safe public message. */
 export const WithinErrorPage: StoryObj<typeof meta> = {
