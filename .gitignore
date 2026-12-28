@@ -9,3 +9,4 @@ dist/
 .eslintcache
 .stylelintcache
 *.tsbuildinfo
+/site/dist
