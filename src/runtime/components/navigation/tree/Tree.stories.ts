@@ -25,14 +25,13 @@ export const Items: StoryObj<typeof meta> = { args: { defaultValue: { label: 'in
 
 /** Follow the selection through three levels every 1.5 seconds, then pause for one interval. */
 export const Cycle: StoryObj<typeof meta> = {
-    render: args => ({
-        components: { Tree },
-        setup() {
-            const selected = useCycle(['app', 'pages', 'index.vue'])
-            return { args, selected }
-        },
-        template: '<Tree v-bind="args" :model-value="selected ? { label: selected } : undefined" @update:model-value="selected = $event?.label" />',
-    }),
+    render: args => {
+        const selected = useCycle<string>(['app', 'pages', 'index.vue'])
+        return () => h(Tree, {
+            ...args, modelValue: selected.value ? { label: selected.value } : undefined,
+            'onUpdate:modelValue': next => { selected.value = Array.isArray(next) ? undefined : next?.label },
+        })
+    },
 }
 
 /** Select several files and press Space to include a folder. */
@@ -58,20 +57,14 @@ export const Disabled: StoryObj<typeof meta> = { args: { ...Items.args, disabled
 
 /** Select a file from outside the tree or click a file to update the path. */
 export const Selection: StoryObj<typeof meta> = {
-    render: args => ({
-        components: { Tree, UIButton },
-        setup() {
-            const file = shallowRef<Hierarchy.Item>()
-            return { args, file, readme: items.at(-1) }
-        },
-        template: `
-            <div class="grid gap-3">
-                <UIButton label="Select README.md" @click="file = readme" />
-                <Tree v-bind="args" v-model="file" />
-                <output class="text-sm text-muted">{{ file?.label ?? 'No file selected' }}</output>
-            </div>
-        `,
-    }),
+    render: args => {
+        const file = shallowRef<Hierarchy.Item>()
+        return () => h('div', { class: 'grid gap-3' }, [
+            h(UIButton, { label: 'Select README.md', onClick: () => { file.value = items.at(-1) } }),
+            h(Tree, { ...args, modelValue: file.value, 'onUpdate:modelValue': next => { file.value = Array.isArray(next) ? next[0] : next } }),
+            h('output', { class: 'text-sm text-muted' }, file.value?.label ?? 'No file selected'),
+        ])
+    },
 }
 
 /** Expand or collapse all folders without changing the selection. */
@@ -96,14 +89,10 @@ export const Checkbox: StoryObj<typeof meta> = { args: { checkbox: true, multipl
 /** Drag a file into a folder or reorder siblings with Alt and the arrow keys. */
 export const DragAndDrop: StoryObj<typeof meta> = {
     args: { drag: { move: true, into: true } },
-    render: args => ({
-        components: { Tree },
-        setup() {
-            const files = shallowRef<Hierarchy.Item[]>(items)
-            return { args, files }
-        },
-        template: '<Tree v-bind="args" v-model:items="files" />',
-    }),
+    render: args => {
+        const files = shallowRef<Hierarchy.Item[]>(items)
+        return () => h(Tree, { ...args, items: files.value, 'onUpdate:items': next => { files.value = next } })
+    },
 }
 
 /** Show accessories supplied entirely through props. */
