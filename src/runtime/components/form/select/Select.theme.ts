@@ -20,8 +20,8 @@ export default {
     slots: {
         ...slots,
         base: [field.slots.root, 'cursor-pointer'],
-        placeholder: 'text-default/65',
-        value: 'text-default',
+        placeholder: 'min-w-0 flex-1 text-default/65',
+        value: 'min-w-0 flex-1 text-default',
     },
     variants: { fieldGroup: global.join },
     compoundVariants: [
