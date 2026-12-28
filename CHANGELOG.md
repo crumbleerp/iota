@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9
+
+- Modal popovers prevent background scrolling, including inside nested page layouts. Closing the last panel restores scrolling.
+
 ## Documentation after 0.2.8
 
 - Link control instructions directly to Storybook and correct example destinations.
