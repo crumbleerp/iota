@@ -22,5 +22,6 @@ The background uses Clarity’s BackgroundGlow GLSL shader at 92 seconds,
 rendered at 2240 × 1560 and cropped from (100, 440). The color grade follows
 Flow. Keep the original Crumble and xlsft credit at (48, 593).
 
-Render the panels with `UICard` and the active theme’s elevated surface.
+Use `UICard` for the panels and `UIContainer` for the theme switch and
+pagination. Place a `UISeparator` between those controls.
 See [composition](identity/06-composition.md) for layout and timing.

@@ -3,7 +3,7 @@
 ![Iota components in dark mode](../assets/header.png)
 
 Keep the [wordmark](03-spacing.md) and description centered above the
-notifications card. Arrange nine cards in five columns. Step the outer
+notifications card. Arrange eight cards and one container in five columns. Step the outer
 columns up to leave room for the credit below the workspace controls.
 
 | Column | Top at 1400 × 490 | Contents |

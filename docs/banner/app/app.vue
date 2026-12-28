@@ -148,7 +148,7 @@ onMounted(() => {
                         </div>
                     </div>
                 </UICard>
-                <UICard>
+                <UIContainer class="bg-elevated text-default rounded-xl py-5">
                     <div class="stack">
                         <UISwitch :model-value="light" label="Light mode" />
                         <UISeparator />
@@ -161,7 +161,7 @@ onMounted(() => {
                             size="sm"
                         />
                     </div>
-                </UICard>
+                </UIContainer>
             </section>
         </main>
     </NuxtApp>
