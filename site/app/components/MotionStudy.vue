@@ -99,7 +99,7 @@ async function copy() {
     grid-template-columns: 1.2fr 1fr;
     gap: 8%;
     align-items: center;
-    padding: 2cqw;
+    padding: 1cqw;
 }
 .settings {
     display: grid;
