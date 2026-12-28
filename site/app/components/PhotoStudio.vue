@@ -3,6 +3,7 @@ import lake from '../media/lake.jpg'
 
 const editing = ref(false)
 const photo = ref(lake)
+const filename = computed(() => (photo.value === lake ? 'lake.jpg' : 'lake.png'))
 const dimensions = ref('')
 function measure(event) {
     const image = event.currentTarget
@@ -18,74 +19,51 @@ onBeforeUnmount(() => replace())
 
 <template>
     <div class="studio">
-        <img :src="photo" alt="Boathouse by a mountain lake" @load="measure" />
-        <div class="details">
-            <div>
-                <h2>Mountain lake</h2>
-                <p>{{ photo === lake ? 'JPEG' : 'PNG' }} · {{ dimensions }}</p>
-            </div>
-            <UISeparator />
+        <UIPreview :src="photo" :title="filename" alt="Boathouse by a mountain lake">
+            <img
+                :src="photo"
+                alt="Boathouse by a mountain lake"
+                class="w-full rounded-lg"
+                :class="photo === lake ? 'object-cover object-[center_72%]' : 'object-contain bg-default'"
+                @load="measure"
+            />
+        </UIPreview>
+        <div class="row details">
+            <UITitle as="h2" size="sm" compact :title="filename" :description="dimensions" />
             <div class="row actions">
-                <UIButton color="neutral" label="Edit image" icon="crop" @click="editing = true" />
                 <template v-if="photo !== lake">
+                    <UIButton size="sm" color="neutral" variant="ghost" label="Reset" @click="replace()" />
                     <UIButton
+                        size="sm"
                         color="neutral"
                         variant="soft"
                         icon="download"
                         label="Save PNG"
                         :href="photo"
-                        download="lake.png"
+                        :download="filename"
                     />
-                    <UIButton color="neutral" variant="ghost" label="Reset" @click="replace()" />
                 </template>
+                <UIButton size="sm" color="neutral" label="Edit image" icon="crop" @click="editing = true" />
             </div>
         </div>
-        <UIImageEditor
-            v-model:open="editing"
-            :src="photo"
-            name="lake"
-            format="image/png"
-            @submit="replace"
-        />
+        <UIImageEditor v-model:open="editing" :src="photo" name="lake" format="image/png" @submit="replace" />
     </div>
 </template>
 
 <style scoped>
 .studio {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    align-items: center;
-    gap: 5cqw;
+    gap: 16px;
+    min-width: 0;
 }
 img {
-    width: 100%;
-    aspect-ratio: 3/2;
-    object-fit: contain;
-    background: var(--ui-bg);
-    border-radius: 12px;
+    height: clamp(180px, 32cqw, 300px);
 }
 .details {
-    display: grid;
-    gap: 20px;
+    justify-content: space-between;
 }
-h2 {
-    font-size: clamp(24px, 4cqw, 36px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-}
-p {
-    color: var(--ui-text-muted);
-    font-size: 14px;
-}
+.details,
 .actions {
     flex-wrap: wrap;
-}
-@container (max-width: 640px) {
-    .studio {
-        grid-template-columns: 1fr;
-    }
-    .details {
-        gap: 12px;
-    }
 }
 </style>
