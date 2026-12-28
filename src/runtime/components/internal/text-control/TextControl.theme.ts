@@ -9,7 +9,7 @@ export default {
         {
             class: {
                 base: 'gap-0 rounded-none p-0 bg-transparent dark:bg-transparent ring-0 has-focus-visible:ring-0 has-focus-visible:outline-none',
-                segment: 'not-data-[segment=literal]:w-auto data-[segment=day]:w-auto data-[segment=month]:w-auto data-[segment=year]:w-auto px-1 data-[segment=literal]:px-0 -my-px focus:bg-veil focus:text-soot group-hover:focus:bg-veil',
+                segment: 'not-data-[segment=literal]:w-auto data-[segment=day]:w-auto data-[segment=month]:w-auto data-[segment=year]:w-auto px-1 data-[segment=literal]:px-0 -my-px focus:bg-inverted focus:text-inverted group-hover:focus:bg-inverted',
             },
         },
     ],

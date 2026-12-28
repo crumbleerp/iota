@@ -12,7 +12,7 @@ export default tv({
         content: 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden',
         toolbar: 'flex shrink-0 items-center gap-2 p-3',
         page: 'min-h-0 flex-1 overflow-auto',
-        resize: 'absolute inset-y-3 z-10 flex w-3 touch-none cursor-ew-resize items-center justify-center rounded-full text-transparent interact:text-primary active:text-primary',
+        resize: 'absolute inset-y-3 z-10 flex w-3 touch-none cursor-ew-resize items-center justify-center rounded-full text-transparent interact:text-default active:text-default',
     },
     variants: {
         right: {

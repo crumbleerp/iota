@@ -187,7 +187,7 @@
         },
         resolveAppearance(item: Navigation.Item) {
             if (!methods.isSelected(item) && !methods.isOpen(item) && methods.hasActiveChild(item)) {
-                return { color: props.color === 'neutral' ? 'neutral' : 'secondary', variant: 'soft', 'data-secondary-active': true } as const
+                return { color: item.color ?? props.color, variant: 'soft', 'data-secondary-active': true } as const
             }
             return { color: item.color ?? 'neutral', variant: item.variant ?? (props.variant === 'link' ? 'link' : 'ghost') } as const
         },
