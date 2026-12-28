@@ -78,8 +78,14 @@ for (const [key, items] of Object.entries(grouped)) {
         items: items.map(({ id, name, exportName }) => {
             const node = declarations.get(exportName)
             if (!node) throw Error('Missing source for ' + id)
-            const meta = declarations.get('meta')
-            const source = [meta?.getText(), node.getText()].filter(Boolean).join('\n\n')
+            const samples = md.split(/^## /m).flatMap((section) => {
+                const snippet = section.match(/```vue\n([\s\S]*?)```/)
+                return snippet ? [{ label: slug(section.split('\n')[0]), code: snippet[1].trim() }] : []
+            })
+            const sample = samples.find((s) => s.label === slug(name)) ?? samples[0]
+            const source = sample.code.includes('<template>')
+                ? sample.code
+                : '<template>\n' + sample.code.replace(/^/gm, '    ') + '\n</template>'
             return {
                 value: id,
                 exportName,

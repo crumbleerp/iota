@@ -1,8 +1,14 @@
 <script setup>
+import { example } from '../example'
+const sample = shallowRef()
 const props = defineProps({ story: Object, file: String })
 const mode = useColorMode()
 const stories = import.meta.glob('../../../src/runtime/components/*/*/*.stories.ts')
-const isolated = ref(/\/(Error|Sidebar|Drawer|Dialog|NotificationGroup|Notification|Dropdown|ContextMenu|CommandPalette)$/.test(props.file))
+const isolated = ref(
+    /\/(Error|Sidebar|Drawer|Dialog|NotificationGroup|Notification|Dropdown|ContextMenu|CommandPalette)$/.test(
+        props.file,
+    ),
+)
 const demo = shallowRef()
 async function loadStory() {
     if (isolated.value) return
@@ -13,7 +19,15 @@ async function loadStory() {
         const args = reactive({ ...meta.args, ...story.args })
         const render = story.render ?? meta.render
         const context = { parameters: { ...meta.parameters, ...story.parameters }, args }
-        demo.value = render ? render(args, context) : () => h(meta.component, args)
+        const view = render ? render(args, context) : () => h(meta.component, args)
+        if (typeof view === 'function') {
+            demo.value = () => {
+                const node = view()
+                sample.value ??= () =>
+                    example(node, meta.component, 'UI' + props.file.split('/').pop(), props.story.source)
+                return node
+            }
+        } else demo.value = view
     } catch {
         isolated.value = true
     }
@@ -23,16 +37,11 @@ onErrorCaptured(() => {
     isolated.value = true
     return false
 })
-const tab = ref('preview')
-const tabs = [
-    { value: 'preview', label: 'Preview' },
-    { value: 'code', label: 'Code' },
-]
 const host = ref()
 const mounted = ref(false)
 const ready = ref(false)
 const height = ref(props.file.endsWith('/Error') ? 400 : 210)
-const code = computed(() => '```vue\n' + props.story.source + '\n```')
+const code = computed(() => '```vue\n' + (sample.value?.() ?? props.story.source) + '\n```')
 let viewport, observer
 onMounted(() => {
     viewport = new IntersectionObserver(
@@ -81,10 +90,7 @@ onBeforeUnmount(() => {
     <section ref="host" :id="story.value" class="example">
         <UITitle as="h2" :title="story.label" :description="story.description" size="md" />
         <div class="surface">
-            <div class="tabs">
-                <UITabs v-model="tab" :items="tabs" :content="false" :label="story.label + ' view'" size="sm" />
-            </div>
-            <div v-show="tab === 'preview'" class="canvas">
+            <div class="canvas">
                 <component :is="demo" v-if="demo && !isolated" />
                 <iframe
                     v-else-if="mounted && isolated"
@@ -100,7 +106,7 @@ onBeforeUnmount(() => {
                     @load="measure"
                 />
             </div>
-            <div v-if="tab === 'code'" class="snippet"><UIMarkdown :value="code" /></div>
+            <div class="snippet"><UIMarkdown :value="code" /></div>
         </div>
     </section>
 </template>
@@ -110,14 +116,13 @@ onBeforeUnmount(() => {
     scroll-margin-top: 1rem;
 }
 .snippet {
-    background: var(--ui-bg-elevated);
+    border-top: 1px solid var(--ui-border);
+    min-width: 0;
 }
-.snippet :deep(pre) {border:0; padding-top: 3.75rem}
-.tabs {
-    position: absolute;
-    z-index: 1;
-    top: 8px;
-    right: 8px;
+.snippet :deep(pre) {
+    border: 0;
+    border-radius: 0;
+    max-height: 26rem;
 }
 .surface {
     position: relative;
@@ -131,12 +136,17 @@ onBeforeUnmount(() => {
     grid-template-columns: minmax(0, 1fr);
     place-items: center;
     min-height: 210px;
-    padding: 64px clamp(12px, 4%, 32px) 36px;
+    padding: 28px clamp(12px, 4%, 32px);
     overflow: auto;
-    background: var(--ui-bg-elevated);
+    background: var(--ui-bg);
 }
-.canvas:has(iframe) {padding:60px 0 0}
-.canvas :deep(.story-viewport) { height: 420px; width: 100% }
+.canvas:has(iframe) {
+    padding: 0;
+}
+.canvas :deep(.story-viewport) {
+    height: 420px;
+    width: 100%;
+}
 iframe {
     opacity: 0;
     display: block;
