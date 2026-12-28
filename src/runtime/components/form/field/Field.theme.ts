@@ -38,7 +38,7 @@ export default {
         },
         ...theme.fields.flatMap(({ color, tone }) => [
             { color, class: { root: [tone, 'field-engaged:border-current field-engaged:text-(color:--field-focus)'] } },
-            { color, highlight: true, class: { root: 'border-current text-(color:--field-focus)' } },
+            { color, highlight: true, class: { root: 'border-(color:--field-focus) text-(color:--field-focus) dark:text-(color:--field-focus)' } },
         ]),
     ],
 }
