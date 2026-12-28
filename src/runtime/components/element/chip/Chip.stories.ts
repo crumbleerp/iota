@@ -18,7 +18,7 @@ const CHIP_STATUSES = [
 
 const methods = {
     createInbox(label = 'Inbox with unread mail') {
-        return h(Button, { icon: 'mail', color: 'neutral', variant: 'subtle', 'aria-label': label })
+        return h(Button, { icon: 'mail', class: 'size-11', color: 'neutral', variant: 'subtle', 'aria-label': label })
     },
     createAvatar() {
         return createVNode(Avatar<'user'>, { alt: 'Sam Lee', size: '3xl', color: 'neutral' })
