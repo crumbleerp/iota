@@ -3,7 +3,9 @@ import { pages, start, catalog } from '../../.cache/content/index.json'
 import ava from '../../../docs/banner/app/avatars/1494790108377-be9c29b29330.jpg?inline'
 import jo from '../../../docs/banner/app/avatars/1507003211169-0a1dd7228f2d.jpg?inline'
 import max from '../../../docs/banner/app/avatars/1531123897727-8f129e1688ce.jpg?inline'
-useHead({ title: 'Iota · UI components for Nuxt and Vue' })
+const count = pages.filter((page) => page.component).length
+const description = `Buttons ripple where you press. Dialogs settle into place. Iota gives you ${count} components for Nuxt and Vue with a shared motion system, so your whole app moves in sync.`
+useSeoMeta({ title: 'Iota · UI you can feel', description, ogDescription: description })
 const people = { 'Ava Lee': ava, 'Jo Wu': jo, 'Max Day': max }
 const stages = ['Backlog', 'In progress', 'Done']
 const tags = { Design: 'primary', Engineering: 'info', Content: 'warning', Research: 'success' }
@@ -51,11 +53,8 @@ function move(t, stage) {
     <UIContainer>
         <div class="home">
             <div class="intro">
-                <h1>Build with Iota</h1>
-                <p>
-                    {{ pages.filter((p) => p.component).length }} components for Nuxt and Vue. Try them together in a
-                    live release board.
-                </p>
+                <h1>UI you can feel</h1>
+                <p>{{ description }}</p>
                 <div class="row">
                     <UIButton label="Get started" color="primary" :to="start" /><UIButton
                         label="Components"
@@ -198,7 +197,8 @@ h1 {
     line-height: 1.12;
 }
 p {
-    max-width: 500px;
+    max-width: 620px;
+    text-wrap: balance;
     font-size: 18px;
     color: var(--ui-text-muted);
 }
