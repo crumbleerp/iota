@@ -1,12 +1,14 @@
 <script setup lang="ts" generic="Name extends UI.Icon.Name, T extends string | number | null, Mod extends ModelModifiers">
     import Textarea from '@nuxt/ui/components/Textarea.vue'
+    import { useFieldValue } from '../../../composables/useFormModel'
     import UIIcon from '../../element/icon/Icon.vue'
     import TextControl from '../../internal/text-control/TextControl.vue'
     import type { Control } from '../../internal/control-content/ControlContent.types'
     import type { TextareaEmits, TextareaProps, TextareaSlots, ModelModifiers } from '@nuxt/ui'
 
-    defineProps<Control.Icons<Name> & Control.Accessories & Control.Affixes & {
+    const props = defineProps<Control.Icons<Name> & Control.Accessories & Control.Affixes & {
         name?: string
+        defaultValue?: T
         autoresize?: boolean
         size?: TextareaProps['size']
         theme?: TextareaProps['ui']
@@ -15,6 +17,8 @@
     }>()
 
     defineSlots<TextareaSlots>()
+    const model = defineModel<TextareaEmits<T, Mod>['update:modelValue'][0]>({ default: options => options.defaultValue! })
+    const value = useFieldValue(() => props.name, model)
     const field = useTemplateRef<{ control?: { textareaRef?: HTMLTextAreaElement, autoResize: () => void } }>('field')
 
     defineExpose({
@@ -25,7 +29,7 @@
 
 <template>
     <TextControl :name="name" :prefix="prefix" :suffix="suffix" multiline
-                 ref="field"
+                 ref="field" v-model="value"
                  :control="Textarea"
                  :size="size"
                  :class="['textarea-grid items-start', !autoresize && 'pe-0 pb-0']"
