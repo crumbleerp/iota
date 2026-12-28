@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Datetime distributes space using the natural widths of the date and time, keeping the year visible in compact layouts.
+
 ## 0.2.3
 
 - Pagination follows the selected page URL even when the range of visible links shifts during a click.
