@@ -7,31 +7,24 @@
 
 <h1 align="center">Iota</h1>
 
-<p align="center">A UI kit for Nuxt and Vue.</p>
+<p align="center">
+  63 components for Nuxt and Vue with light and dark themes and animated icons.
+</p>
 
-<p align="center"><a href="docs/brand.md">Brand assets</a> · <a href="docs/identity/">Visual identity</a> · <a href="docs/identity/08-motion.md">Motion</a> · <a href="docs/identity/09-iconography.md">Icons</a></p>
+<p align="center">
+  <a href="src/runtime/components">Components</a> ·
+  <a href="#configure-nuxt">Configuration</a> ·
+  <a href="app/app.vue">Example</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://www.npmjs.com/package/@crumbleerp/iota">npm</a> ·
+  <a href="https://github.com/crumbleerp/iota/releases">Releases</a>
+</p>
 
 ## Install
 
 ```sh
 pnpm add @crumbleerp/iota
 ```
-
-## Try Iota
-
-The [catalog](src/runtime/components) contains 63 components. Each directory
-includes a Vue source file, a guide and interactive Storybook examples.
-
-Use Node 24.16 or later with pnpm 11.8.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm storybook
-```
-
-Run `pnpm dev` for the [Nuxt playground](app/app.vue). Run `pnpm pack` to build
-the package locally. In a Nuxt application, install that archive with
-`pnpm add /path/to/crumbleerp-iota-0.1.0.tgz`.
 
 ## Configure Nuxt
 
@@ -93,8 +86,23 @@ settings take precedence over shared settings, followed by the application's
 `ui` configuration. Nuxt UI theme generation settings apply to its primitives.
 Iota also ships its own CSS, animation recipes and local Onest and Cousine fonts.
 
-### Checks
+## Try Iota
 
-Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm storybook:build`.
-Run `node scripts/consumer.mjs` to install the packed module in a clean Nuxt
-application, check both prefix configurations and prerender the example.
+The [catalog](src/runtime/components) contains 63 components. Each directory
+includes a Vue source file, a guide and interactive Storybook examples.
+
+Use Node 24.16 or later with pnpm 11.8.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm storybook
+```
+
+Run `pnpm dev` for the [Nuxt playground](app/app.vue). Run `pnpm pack` to build
+the package locally. In a Nuxt application, install that archive with
+`pnpm add /path/to/crumbleerp-iota-0.1.0.tgz`.
+
+## Visual identity
+
+Explore the [visual identity](docs/identity/), [motion guidelines](docs/identity/08-motion.md),
+[iconography](docs/identity/09-iconography.md) and [brand assets](docs/brand.md).
