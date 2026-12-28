@@ -1,0 +1,47 @@
+name: Verify npm tarball
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published Iota version
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      sha512:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.16.0
+      - name: Download from npm and verify the published archive
+        env:
+          VERSION: ${{ inputs.version }}
+          EXPECTED: ${{ inputs.sha512 }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for attempt in {1..24}; do
+            if npm pack "@crumbleerp/iota@$VERSION" --ignore-scripts --prefer-online --fetch-retries=0 --fetch-timeout=10000 --loglevel=warn; then
+              file="crumbleerp-iota-$VERSION.tgz"
+              sha512sum "$file"
+              if [[ -n "$EXPECTED" ]]; then
+                echo "$EXPECTED  $file" | sha512sum --check
+              fi
+              exit 0
+            fi
+            sleep 25
+          done
+          echo "::error::The npm archive is unavailable. Check the registry before retrying."
+          exit 1
