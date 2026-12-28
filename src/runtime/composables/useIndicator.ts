@@ -52,6 +52,20 @@ export function useIndicator(trackLayout = false): {
                 { ...appearance, translate: '0px 0px', width: `${rect.width}px`, height: `${rect.height}px` },
             ])
         },
+        bounds(target: HTMLElement) {
+            const rect = target.getBoundingClientRect()
+            // Measure the destination of a reordering row, independent of its FLIP translation.
+            const row = target.closest('[data-menu-transition] > *')
+            if (row) {
+                const transform = getComputedStyle(row).transform
+                if (transform !== 'none') {
+                    const offset = new DOMMatrixReadOnly(transform)
+                    rect.x -= offset.m41
+                    rect.y -= offset.m42
+                }
+            }
+            return rect
+        },
         align(surface: HTMLElement, rect: DOMRect) {
             const container = surface.parentElement
             if (!container) return
@@ -131,7 +145,7 @@ export function useIndicator(trackLayout = false): {
         },
         follow(surface, target, horizontal, event) {
             if (!surface?.parentElement) return
-            const rect = target.getBoundingClientRect()
+            const rect = methods.bounds(target)
             const same = hovered && (hovered.contains(target) || target.contains(hovered))
             if (same && surface.style.opacity === '1') return
             const { opacity, filter, borderRadius } = getComputedStyle(surface)
@@ -146,7 +160,7 @@ export function useIndicator(trackLayout = false): {
             if (target !== surface.parentElement) methods.align(surface, rect)
             if (trackLayout) {
                 observer?.disconnect()
-                observer = new ResizeObserver(() => methods.align(surface, target.getBoundingClientRect()))
+                observer = new ResizeObserver(() => methods.align(surface, methods.bounds(target)))
                 for (const item of surface.parentElement.children) {
                     if (item !== surface) observer.observe(item)
                 }
