@@ -9,6 +9,20 @@ const resources = [
     { label: 'Report an issue', to: repo + '/issues/new/choose' },
     { label: 'GitHub', to: repo },
 ]
+const socialImage = 'https://raw.githubusercontent.com/crumbleerp/iota/main/docs/assets/og.png'
+const socialImageAlt = 'Iota — UI you can feel. A music player built with Iota components for Nuxt and Vue.'
+useSeoMeta({
+    ogSiteName: 'Iota',
+    ogType: 'website',
+    ogImage: socialImage,
+    ogImageType: 'image/png',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: socialImageAlt,
+    twitterCard: 'summary_large_image',
+    twitterImage: socialImage,
+    twitterImageAlt: socialImageAlt,
+})
 const systemDark = useMediaQuery('(prefers-color-scheme: dark)')
 useHead(() => ({
     link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: systemDark.value ? '/assets/symbol.svg' : '/assets/symbol-light.svg' }],

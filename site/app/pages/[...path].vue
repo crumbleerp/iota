@@ -22,8 +22,9 @@ const toc = [
     ...(guide.value.theme ? [{ label: 'Theme', to: '#component-theme' }] : []),
     ...(guide.value.changes?.length ? [{ label: 'Changelog', to: '#changelog' }] : []),
 ]
-useSeoMeta({ description: page.description })
-useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
+const title = page.title + ' · Iota'
+useSeoMeta({ title, description: page.description, ogTitle: title, ogDescription: page.description })
+useHead({ link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
 const outline = ref()
 const active = ref(toc[0]?.to)
 const viewport = computed(() => article.value?.closest('[data-slot="workspace"]'))
