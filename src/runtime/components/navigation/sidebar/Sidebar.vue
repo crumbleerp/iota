@@ -4,6 +4,7 @@
     import UIButton from '../../element/button/Button.vue'
     import UISeparator from '../../element/separator/Separator.vue'
     import UITitle from '../../element/title/Title.vue'
+    import UITransition from '../../element/transition/Transition.vue'
     import UIDrawer from '../../overlay/drawer/Drawer.vue'
     import UITooltip from '../../overlay/tooltip/Tooltip.vue'
     import UIMenu from '../menu/Menu.vue'
@@ -16,6 +17,7 @@
 
     const props = withDefaults(defineProps<{
         variant?: 'sidebar' | 'floating' | 'mobile'
+        mobileMode?: 'drawer' | 'inline'
         side?: 'left' | 'right'
         inset?: boolean
         title?: string
@@ -90,6 +92,13 @@
     }
     const direction = computed<number>(() => props.side === 'left' ? 1 : -1)
     const mobile = computed<boolean>(() => props.variant === 'mobile' || (available.value > 0 && available.value < props.breakpoint))
+    const inline = computed(() => mobile.value && props.mobileMode === 'inline')
+    const navigationId = useId()
+    function closeInline() {
+        if (!inline.value || !open.value) return
+        methods.close()
+        root.value?.querySelector<HTMLElement>(`[aria-controls="${navigationId}"]`)?.focus()
+    }
     const narrow = computed<boolean>(() => !mobile.value && collapsed.value)
     const limit = computed<number>(() => sidebarLimit(available.value, props.minWidth, props.maxWidth))
     const size = computed<number>(() => narrow.value ? SIDEBAR_SIZE.rail : methods.clamp(width.value))
@@ -97,7 +106,7 @@
         name: SIDEBAR_ICONS[props.side], state: narrow.value || (mobile.value && !open.value) ? 'narrow' : 'wide',
     }))
     const ui = computed<ReturnType<typeof recipe>>(() => recipe({
-        right: props.side === 'right', inset: props.inset, floating: props.variant === 'floating',
+        inline: inline.value, right: props.side === 'right', inset: props.inset, floating: props.variant === 'floating',
         collapsed: narrow.value, resizing: !!state.value.drag, ready: ready.value,
     }))
 
@@ -117,7 +126,7 @@
 <template>
     <div ref="root" data-slot="sidebar" :class="ui.root({ class: theme?.root })">
         <DefinePanel>
-            <div v-if="!mobile || title || description || $slots.header" data-slot="header" :class="ui.header({ class: theme?.header })">
+            <div v-if="!inline && (!mobile || title || description || $slots.header)" data-slot="header" :class="ui.header({ class: theme?.header })">
                 <div class="min-w-0 flex-1 overflow-hidden" :inert="narrow">
                     <div :class="ui.caption({ class: theme?.caption })">
                         <slot name="header"><UITitle :title="title" :description="description" size="sm" compact /></slot>
@@ -168,8 +177,13 @@
         <UISeparator v-if="!mobile && !inset && variant === 'sidebar'" decorative orientation="vertical" />
         <div data-slot="workspace" :class="ui.content({ class: theme?.content })">
             <div v-if="mobile || $slots.toolbar" :class="ui.toolbar({ class: theme?.toolbar })">
+                <UIButton
+                    v-if="inline" :icon="icon" square size="sm" color="neutral" variant="ghost"
+                    :aria-controls="navigationId" :aria-expanded="open" :aria-label="open ? 'Close sidebar' : 'Open sidebar'"
+                    @click="open = !open" @keydown.esc="closeInline"
+                />
                 <UIDrawer
-                    v-if="mobile" v-model:open="open" :inset="variant === 'floating'" :direction="side" :title="title || 'Navigation'"
+                    v-else-if="mobile" v-model:open="open" :inset="variant === 'floating'" :direction="side" :title="title || 'Navigation'"
                     :theme="{ content: 'w-80 max-w-11/12', container: 'h-full p-0', body: 'flex min-h-0 flex-col' }"
                 >
                     <UIButton :icon="icon" square size="sm" color="neutral" variant="ghost" aria-label="Open sidebar" />
@@ -177,7 +191,17 @@
                 </UIDrawer>
                 <slot name="toolbar" />
             </div>
-            <div data-slot="page" :class="ui.page({ class: theme?.page })"><slot /></div>
+            <UITransition>
+                <aside
+                    v-if="inline && open" :id="navigationId" :aria-label="title || 'Navigation'"
+                    class="col-start-1 row-start-2 flex min-h-0 flex-col" @keydown.esc="closeInline"
+                >
+                    <Panel />
+                </aside>
+            </UITransition>
+            <UITransition>
+                <div v-show="!inline || !open" data-slot="page" :class="ui.page({ class: theme?.page })"><slot /></div>
+            </UITransition>
         </div>
     </div>
 </template>

@@ -64,6 +64,9 @@ export const Floating: StoryObj<typeof meta> = { args: { variant: 'floating' } }
 /** Open navigation in a drawer and select a destination or drag the handle to dismiss. */
 export const Mobile: StoryObj<typeof meta> = { args: { variant: 'mobile' } }
 
+/** Switch between the page and navigation below the toolbar. */
+export const Inline: StoryObj<typeof meta> = { args: { variant: 'mobile', mobileMode: 'inline' } }
+
 /** Frame the entire workspace, including the toolbar, inside one rounded surface. */
 export const Inset: StoryObj<typeof meta> = { args: { inset: true } }
 

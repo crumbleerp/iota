@@ -15,6 +15,9 @@ export default tv({
         resize: 'absolute inset-y-3 z-10 flex w-3 touch-none cursor-ew-resize items-center justify-center rounded-full text-transparent interact:text-default active:text-default',
     },
     variants: {
+        inline: {
+            true: { content: 'grid grid-rows-[auto_minmax(0,1fr)] grid-cols-1', page: 'col-start-1 row-start-2' },
+        },
         right: {
             true: { root: 'flex-row-reverse', resize: 'left-0 -translate-x-1/2', toolbar: 'flex-row-reverse' },
             false: { resize: 'right-0 translate-x-1/2' },

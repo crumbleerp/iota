@@ -35,7 +35,7 @@ const items = [
 
 ## Layout
 
-The default `sidebar` variant shares an edge with the workspace. Use `floating` for a detached panel or `mobile` to always use Drawer. Below the container breakpoint (640 px by default) both desktop variants switch to Drawer. Bind `v-model:open` for the drawer and `v-model:collapsed` for the desktop rail.
+The default `sidebar` variant shares an edge with the workspace. Use `floating` for a detached panel or `mobile` to always use Drawer. Below the container breakpoint (640 px by default) both desktop variants switch to Drawer. Set `mobile-mode="inline"` to show navigation in place of the page below the toolbar. Bind `v-model:open` for mobile navigation and `v-model:collapsed` for the desktop rail.
 
 `inset` frames the toolbar and the entire page together. It works independently of the sidebar variant and side.
 
