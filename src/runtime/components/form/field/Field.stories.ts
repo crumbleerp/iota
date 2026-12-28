@@ -1,3 +1,4 @@
+import { useClipboard } from '@vueuse/core'
 import Form from '@nuxt/ui/components/Form.vue'
 import { computed, h, onScopeDispose, ref } from 'vue'
 import { FIELD_COLORS, FIELD_VARIANTS } from '../../../storybook/const'
@@ -161,6 +162,7 @@ export const Copy: StoryObj<typeof meta> = {
             const messages = { idle: 'Copy URL', copied: 'Copied', failed: 'Copy failed' }
             const state = ref<{ result?: UI.Icon.State<'copy'>, open?: boolean, settled?: boolean }>({})
             let timer: number | undefined
+            const { copy } = useClipboard({ legacy: true })
             const methods = {
                 reset() {
                     state.value.result = undefined
@@ -172,7 +174,7 @@ export const Copy: StoryObj<typeof meta> = {
                 },
                 async copy() {
                     try {
-                        await navigator.clipboard.writeText(url)
+                        await copy(url)
                         state.value.result = 'copied'
                     } catch {
                         state.value.result = 'failed'

@@ -1,3 +1,4 @@
+import { useClipboard } from '@vueuse/core'
 import { h, ref } from 'vue'
 import { ICON_STATES } from './Icon.const'
 import Icon from './Icon.vue'
@@ -36,10 +37,11 @@ export const Clickable: StoryObj<typeof Icon<'copy'>> = {
     render: args => ({
         setup() {
             const state = ref<{ result?: 'copied' | 'failed' }>({})
+            const { copy } = useClipboard({ legacy: true })
             const methods = {
                 async copy() {
                     try {
-                        await navigator.clipboard.writeText('catalog')
+                        await copy('catalog')
                         state.value.result = 'copied'
                     } catch {
                         state.value.result = 'failed'
