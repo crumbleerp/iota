@@ -21,7 +21,7 @@
         setup(input) {
             const { copy, copied } = useClipboard({ legacy: true })
             return () => h(UIButton, {
-                size: 'xs', variant: 'outline', square: true,
+                size: 'xs', variant: 'ghost', square: true,
                 icon: copied.value ? 'check' : 'copy',
                 'aria-label': copied.value ? 'Copied' : 'Copy code',
                 onClick: () => copy(input.source),
