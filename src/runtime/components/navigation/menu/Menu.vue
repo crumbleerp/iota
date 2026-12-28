@@ -542,7 +542,9 @@
         if (cancelled) return
         const natural = menu.offsetWidth > rail ? menu.offsetWidth : expandedWidth
         const width = closed ? rail : natural
-        const resize = motion.animate(menu, [{ width: `${start}px` }, { width: width ? `${width}px` : '100%' }], { fill: 'both' })
+        const timing = BLUR.resolveTiming(menu)
+        const geometry = { delay: closed && !from ? timing.duration * 0.65 : 0, fill: 'both' } as const
+        const resize = motion.animate(menu, [{ width: `${start}px` }, { width: width ? `${width}px` : '100%' }], geometry)
         if (resize) animations.push(resize)
         for (const glyph of menu.querySelectorAll<HTMLElement>('[data-slot="leadingIcon"], [data-slot="leadingAvatar"]')) {
             if (glyph.closest('[data-menu]') !== menu) continue
@@ -553,10 +555,9 @@
             const center = dir.value === 'rtl' ? bounds.right - square / 2 : bounds.left + square / 2
             const shift = { translate: `${center - rect.left - rect.width / 2}px` }
             const rest = { translate: '0px' }
-            const move = motion.animate(glyph, closed ? [rest, shift] : [shift, rest], { fill: 'both' })
+            const move = motion.animate(glyph, closed ? [rest, shift] : [shift, rest], geometry)
             if (move) animations.push(move)
         }
-        const timing = BLUR.resolveTiming(menu)
         for (const { branch, backgroundColor } of parents) {
             const row = Array.from(menu.querySelectorAll<HTMLElement>('[data-branch]'))
                 .find(item => item.dataset.branch === branch && item.closest('[data-menu]') === menu)
@@ -568,7 +569,7 @@
         for (const part of menu.querySelectorAll<HTMLElement>('.menu-caption, [data-disclosure], [data-slot="badge"], .menu-accessory')) {
             if (part.closest('[data-menu]') !== menu) continue
             const animation = motion.animate(part, [from ? { opacity: from.opacity, filter: from.filter } : initial, closed ? BLUR.leave : BLUR.visible], {
-                ...timing, delay: closed || from ? 0 : 65, fill: 'both',
+                ...timing, delay: closed || from ? 0 : motion.duration - timing.duration, fill: 'both',
             })
             if (animation) animations.push(animation)
         }

@@ -26,7 +26,7 @@ export default tv({
             true: { content: 'rounded-2xl border border-current/15 bg-elevated' },
         },
         collapsed: {
-            true: { caption: 'pointer-events-none opacity-0 filter-(--motion-blur-out)' },
+            true: { panel: 'motion-safe:delay-[calc(var(--motion-blur-duration)*0.65)]', header: 'px-3.5', caption: 'pointer-events-none opacity-0 filter-(--motion-blur-out)' },
             false: { caption: 'motion-safe:delay-[110ms]' },
         },
         resizing: {

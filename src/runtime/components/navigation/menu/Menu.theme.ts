@@ -6,7 +6,7 @@ export default tv({
     slots: {
         content: 'flex min-w-32 max-w-popup flex-col',
         root: 'outline-hidden relative flex min-h-0 min-w-0 flex-col text-default',
-        viewport: 'relative flex min-h-0 scroll-py-1 flex-col overflow-y-auto',
+        viewport: 'relative flex min-h-0 scroll-py-1 flex-col overflow-x-hidden overflow-y-auto',
         group: 'menu-group flex min-w-0 flex-col gap-0.5 p-1',
         link: 'menu-entry min-w-0 w-full justify-start text-start transition-[color]',
         disclosure: 'absolute inset-y-0 z-10 m-auto size-7',
@@ -47,7 +47,7 @@ export default tv({
             true: { separator: 'mx-1 my-0 h-4', viewport: 'flex-row justify-between overflow-visible', group: 'menu-horizontal flex-row items-center gap-1', link: 'w-auto' },
         },
         collapsed: {
-            true: { root: 'w-fit', link: 'justify-center', itemWrapper: 'contents', itemLabel: 'hidden', itemDescription: 'hidden', itemTrailing: 'hidden', buttonLabel: 'flex-col justify-center' },
+            true: { root: 'mx-auto w-fit', link: 'justify-center', itemWrapper: 'contents', itemLabel: 'hidden', itemDescription: 'hidden', itemTrailing: 'hidden', buttonLabel: 'flex-col justify-center' },
         },
         expanded: { true: { itemTrailingIcon: 'rotate-180' } },
     },

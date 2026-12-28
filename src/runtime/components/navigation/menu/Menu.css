@@ -34,6 +34,7 @@
 
 [data-menu][data-folding] {
     max-width: 100%;
+    margin-inline: auto;
 
     & .menu-caption {
         flex-shrink: 0;
