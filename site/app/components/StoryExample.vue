@@ -7,7 +7,8 @@ const tabs = [
     { value: 'code', label: 'Code' },
 ]
 const host = ref()
-const visible = ref(false)
+const mounted = ref(false)
+const ready = ref(false)
 const height = ref(props.file.endsWith('/Error') ? 400 : 210)
 const code = computed(() => '```ts\n' + props.story.source + '\n```')
 const copied = ref(false)
@@ -20,9 +21,11 @@ let viewport, observer
 onMounted(() => {
     viewport = new IntersectionObserver(
         ([entry]) => {
-            visible.value = entry.isIntersecting
+            if (!entry.isIntersecting) return
+            mounted.value = true
+            viewport.disconnect()
         },
-        { rootMargin: '480px 0px' },
+        { rootMargin: '1450px 0px' },
     )
     viewport.observe(host.value)
 })
@@ -32,10 +35,24 @@ function measure(event) {
     if (!body) return
     const resize = () => {
         const demo = body.querySelector('.story-demo')
+        if (demo && !ready.value) {
+            body.ownerDocument.fonts.ready.then(() => {
+                ready.value = true
+            })
+        }
         if (demo && demo.scrollHeight) height.value = Math.min(720, Math.max(height.value, demo.scrollHeight))
     }
     observer = new ResizeObserver(resize)
     observer.observe(body)
+    if (!body.querySelector('.story-demo')) {
+        const pending = new MutationObserver(() => {
+            if (body.querySelector('.story-demo')) {
+                pending.disconnect()
+                resize()
+            }
+        })
+        pending.observe(body, { childList: true, subtree: true })
+    }
     resize()
 }
 onBeforeUnmount(() => {
@@ -52,7 +69,8 @@ onBeforeUnmount(() => {
             </div>
             <div v-show="tab === 'preview'" :style="{ minHeight: height + 'px' }">
                 <iframe
-                    v-if="visible"
+                    v-if="mounted"
+                    :class="{ ready }"
                     :title="story.label + ' preview'"
                     :height="height"
                     :src="
@@ -107,8 +125,17 @@ onBeforeUnmount(() => {
     border: 1px solid var(--ui-border);
 }
 iframe {
+    opacity: 0;
     display: block;
     width: 100%;
     border: 0;
+}
+iframe.ready {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+    iframe {
+        transition: opacity 140ms ease-out;
+    }
 }
 </style>
