@@ -57,7 +57,7 @@ add(
         .replace('(src/runtime/components)', `(${catalog})`)
         .replace('(app/app.vue)', `(${repo}/blob/main/app/app.vue)`),
 )
-add('Components', 'Overview', catalog, 'Find a component, try its examples and inspect its public API.')
+add('Components', 'Components', catalog, `Explore ${new Set(stories.map(s=>s.title)).size} components for Nuxt and Vue. Open a component to try it and copy the Vue example.`)
 const grouped = Object.groupBy(stories, (s) => s.title)
 for (const [key, items] of Object.entries(grouped)) {
     const [group, title] = key.split('/')
@@ -122,6 +122,12 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
         group,
         title,
         url,
+        description: ({
+            Installation:'Add Iota to a Nuxt application.',
+            Configuration:'Configure component prefixes, icons and fonts.',
+            Development:'Run the kit locally and test your changes.',
+            Components:'Browse the component library.',
+        })[title] || (intro || items?.[0]?.description || title).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[`*]/g,'').split(/(?<=\.)\s/)[0],
         keywords: [...headings.map((h) => h.label), ...(items || []).map((s) => s.label)],
         component: !!items,
     }
