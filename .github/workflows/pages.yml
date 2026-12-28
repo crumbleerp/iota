@@ -2,6 +2,9 @@ name: Publish documentation
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: [Publish Iota]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +16,12 @@ concurrency:
 
 jobs:
   build:
+    # Release pushes wait for npm publication and tarball verification.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'chore(release):')) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_sha == github.sha)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
