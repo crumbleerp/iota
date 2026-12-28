@@ -25,5 +25,5 @@ b{color:var(--ui-info);font-size:12px}
 footer{display:flex;justify-content:center;padding:12px;background:var(--ui-bg-elevated)}
 .collapsed+footer{margin-top:-3rem;position:relative;background:transparent}
 a{border-style:dashed;justify-content:space-between}
-a:hover{border-color:var(--ui-primary)}
+a:hover{border-color:var(--ui-text)}
 </style>

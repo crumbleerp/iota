@@ -23,5 +23,5 @@ header{display:flex;align-items:center;justify-content:space-between}
 time{font-size:12px;color:var(--ui-text-muted)}
 p{margin-top:6px;font-size:14px;line-height:1.65;color:var(--ui-text-toned);overflow-wrap:anywhere}
 code{padding:2px 6px;background:var(--ui-bg-elevated);border:1px dashed var(--ui-border);border-radius:6px;font-size:12px}
-a:hover{color:var(--ui-primary)}
+a:hover{color:var(--ui-text)}
 </style>

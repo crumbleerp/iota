@@ -109,7 +109,7 @@ watch(
                 </template>
                 <template #body="{ collapsed }">
                     <div class="navigation" @pointerover="preloadGuide" @focusin="preloadGuide">
-                        <UIMenu
+                        <UIMenu color="neutral"
                             v-model="expanded"
                             :items="menu"
                             :selected="route.path"
@@ -168,7 +168,7 @@ watch(
         </div>
         <UIDialog v-model:open="searching" title="Search documentation">
             <template #body
-                ><UICommandPalette
+                ><UICommandPalette color="neutral"
                     :groups="commands"
                     value-key="value"
                     @update:model-value="(url) => url && navigateTo(url)"

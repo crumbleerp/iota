@@ -14,8 +14,8 @@ const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5
     <UICard>
         <div class="flight">
             <div class="ticket">
-                <div class="row"><UIBadge color="primary" :label="route[3]" /><span>Seoul · Economy</span></div>
-                <UISelect
+                <div class="row"><UIBadge color="neutral" :label="route[3]" /><span>Seoul · Economy</span></div>
+                <UISelect color="neutral"
                     v-model="destination"
                     :items="Object.keys(routes)"
                     aria-label="Destination"
@@ -146,7 +146,7 @@ const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5
                     <span>Available</span><span class="selected">Selected</span><span class="taken">Taken</span>
                 </div>
                 <UIButton
-                    :color="confirmed ? 'success' : 'primary'"
+                    :color="'neutral'"
                     :icon="confirmed ? 'check' : undefined"
                     :label="confirmed ? 'Change seat' : 'Confirm seat'"
                     @click="confirmed = !confirmed"
@@ -182,7 +182,7 @@ const occupied = ['1A', '1B', '1D', '2F', '2E', '3C', '4B', '4D', '4F', '5A', '5
 }
 .path {
     width: 36%;
-    color: var(--ui-primary);
+    color: var(--ui-text);
 }
 small,
 .seats span,
@@ -236,7 +236,7 @@ small,
 }
 .seat[aria-pressed='true'],
 .seat:enabled:hover {
-    color: var(--ui-primary);
+    color: var(--ui-text);
 }
 .seat[aria-pressed='true'] rect {
     fill-opacity: 0.45;
@@ -260,7 +260,7 @@ small,
     margin-right: 6px;
 }
 .key .selected {
-    color: var(--ui-primary);
+    color: var(--ui-text);
 }
 .key .taken {
     color: inherit;

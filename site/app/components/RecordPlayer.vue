@@ -2,7 +2,7 @@
 const tracks = [
     { title: 'Afterglow', artist: 'Iota Ensemble', tint: '#ff6739', notes: [57, 64, 69, 72, 76, 71, 64, 67] },
     { title: 'Blue Hour', artist: 'Iota Ensemble', tint: '#619aff', notes: [50, 57, 65, 69, 72, 64, 62, 57] },
-    { title: 'Soft Focus', artist: 'Iota Ensemble', tint: '#b089ff', notes: [53, 60, 67, 69, 72, 77, 76, 67] },
+    { title: 'Soft Focus', artist: 'Iota Ensemble', tint: '#72706d', notes: [53, 60, 67, 69, 72, 77, 76, 67] },
 ]
 const index = ref(0)
 const track = computed(() => tracks[index.value])
@@ -144,7 +144,7 @@ onBeforeUnmount(() => {
                             }"
                         /></div
                 ></UITransition>
-                <UISlider
+                <UISlider color="neutral"
                     :model-value="position"
                     :max="duration"
                     :step="0.1"
@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
                             @click="select(index - 1)"
                         />
                         <UIButton
-                            color="primary"
+                            color="neutral"
                             size="xl"
                             :aria-label="playing ? 'Pause' : 'Play'"
                             @click="playing ? pause() : play()"
@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
                         />
                     </div>
                     <div class="volume">
-                        <UIIcon name="volume-2" /><UISlider v-model="volume" aria-label="Volume" size="sm" />
+                        <UIIcon name="volume-2" /><UISlider color="neutral" v-model="volume" aria-label="Volume" size="sm" />
                     </div>
                 </div>
             </div>

@@ -48,7 +48,7 @@ onMounted(() => {
                 <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" />
                 <div v-if="page.url === catalog" class="catalog">
                     <UICard v-for="[name, entries] of groups" :key="name" :title="name"
-                        ><UIMenu orientation="vertical" :items="entries.map((p) => ({ label: p.title, to: p.url }))"
+                        ><UIMenu color="neutral" orientation="vertical" :items="entries.map((p) => ({ label: p.title, to: p.url }))"
                     /></UICard>
                 </div>
                 <div v-if="guide.content" class="guide"><UIMarkdown preview :value="guide.content" /></div>
@@ -73,7 +73,7 @@ onMounted(() => {
             </article>
             <aside>
                 <UITitle v-if="toc.length" title="On this page" size="sm" />
-                <UIMenu v-if="toc.length" orientation="vertical" :items="toc" aria-label="On this page" />
+                <UIMenu color="neutral" v-if="toc.length" orientation="vertical" :items="toc" aria-label="On this page" />
                 <UISeparator v-if="toc.length" />
                 <UIButton
                     variant="ghost"

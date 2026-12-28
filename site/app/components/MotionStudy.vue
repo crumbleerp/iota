@@ -61,7 +61,7 @@ async function copy() {
                         opacity=".2"
                     />
                     <path d="M30 220L390 40" stroke="currentColor" stroke-dasharray="5 6" opacity=".35" />
-                    <path :d="path" fill="none" stroke="var(--ui-primary)" stroke-width="4" />
+                    <path :d="path" fill="none" stroke="var(--ui-text)" stroke-width="4" />
                     <circle ref="dot" cx="30" cy="220" r="10" fill="currentColor" />
                 </svg>
                 <div class="track">
@@ -78,12 +78,12 @@ async function copy() {
                     size="sm"
                 />
                 <div>
-                    <div class="row"><span>Duration</span><UIBadge :label="duration + ' ms'" color="primary" /></div>
-                    <UISlider v-model="duration" aria-label="Duration" :min="100" :max="1800" :step="50" />
+                    <div class="row"><span>Duration</span><UIBadge :label="duration + ' ms'" color="neutral" /></div>
+                    <UISlider color="neutral" v-model="duration" aria-label="Duration" :min="100" :max="1800" :step="50" />
                 </div>
                 <code>{{ manual ? css : easing }}</code>
                 <div class="row">
-                    <UIButton label="Replay" icon="rotate-ccw" color="primary" @click="run" /><UIButton
+                    <UIButton label="Replay" icon="rotate-ccw" color="neutral" @click="run" /><UIButton
                         :label="copied ? 'Copied' : 'Copy CSS'"
                         variant="soft" color="neutral"
                         @click="copy"
@@ -119,7 +119,7 @@ i {
     display: block;
     width: 36px;
     height: 36px;
-    border: 9px solid var(--ui-primary);
+    border: 9px solid var(--ui-text);
     border-radius: 10px;
 }
 code {
