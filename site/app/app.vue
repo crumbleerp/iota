@@ -116,7 +116,7 @@ watch(
                             size="sm"
                             @click="drawer = false"
                         >
-                            <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
+                            <span class="wordmark"><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" /></span>
                         </UIButton>
                         <UIBadge color="neutral" size="xs" :label="'v' + version" variant="soft" />
                         <div v-if="drawer" class="dismiss">
@@ -207,9 +207,9 @@ watch(
                     <footer class="site-footer">
                         <UISeparator decorative />
                         <div class="row footer-links">
-                            <div class="row">
+                            <div class="row identity">
                                 <UIButton to="/" aria-label="Iota home" color="neutral" variant="ghost" size="sm">
-                                    <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
+                                    <span class="wordmark"><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" /></span>
                                 </UIButton>
                                 <span class="text-sm text-muted">v{{ version }}</span>
                             </div>
@@ -279,7 +279,20 @@ watch(
 .navigation {
     padding: 0 6px 12px;
 }
+.identity {
+    align-items: baseline;
+}
+.wordmark {
+    font-size: 0;
+    line-height: 0;
+}
+.wordmark .brandmark {
+    display: inline;
+    /* The wordmark baseline is at y=40 in the 135 × 50 viewBox. */
+    vertical-align: calc(-60px * 10 / 135);
+}
 .dismiss {
+    align-self: center;
     margin-left: auto;
 }
 .brandmark {
