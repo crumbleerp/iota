@@ -1,0 +1,16 @@
+name: Documentation
+description: Report missing details, broken links or incorrect examples.
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page, component guide or Storybook example
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What needs clarification or correction?
+    validations:
+      required: true

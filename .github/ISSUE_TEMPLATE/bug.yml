@@ -1,0 +1,30 @@
+name: Bug report
+description: Report unexpected behavior with a small reproduction.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Iota version and environment
+      placeholder: Iota version or commit, Nuxt, Vue, browser and OS
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal Vue example, relevant Nuxt settings and the steps that trigger the issue. Remove secrets and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior, screenshots or sanitized errors
+    validations:
+      required: true
