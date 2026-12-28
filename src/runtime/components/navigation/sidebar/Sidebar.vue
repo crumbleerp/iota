@@ -160,7 +160,7 @@
         <div data-slot="workspace" :class="ui.content({ class: theme?.content })">
             <div v-if="mobile || $slots.toolbar" :class="ui.toolbar({ class: theme?.toolbar })">
                 <UIDrawer
-                    v-if="mobile" v-model:open="open" :direction="side" :title="title || 'Navigation'"
+                    v-if="mobile" v-model:open="open" :inset="variant === 'floating'" :direction="side" :title="title || 'Navigation'"
                     :theme="{ content: 'w-80 max-w-11/12', container: 'h-full p-0', body: 'flex min-h-0 flex-col' }"
                 >
                     <UIButton :icon="icon" square size="sm" color="neutral" variant="ghost" aria-label="Open sidebar" />
