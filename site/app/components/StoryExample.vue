@@ -4,7 +4,8 @@ const sample = shallowRef()
 const props = defineProps({ story: Object, file: String, scrolling: Boolean })
 const mode = useColorMode()
 const stories = import.meta.glob('../../../src/runtime/components/*/*/*.stories.ts')
-const isolated = ref(props.file.endsWith('/NotificationGroup'))
+const compareThemes = props.file.endsWith('/Button') && props.story.exportName === 'Themes'
+const isolated = ref(props.file.endsWith('/NotificationGroup') || compareThemes)
 const demo = shallowRef()
 async function loadStory() {
     if (isolated.value) return
@@ -116,7 +117,7 @@ onBeforeUnmount(() => {
                         '/storybook/iframe.html?embed=1&viewMode=story&id=' +
                         story.value +
                         '&globals=theme:' +
-                        mode.value
+                        (compareThemes ? 'light' : mode.value)
                     "
                     @load="measure"
                 />
