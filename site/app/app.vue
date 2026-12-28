@@ -1,9 +1,20 @@
 <script setup>
+import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
 const { pages, repo, version, start, catalog, brand } = data
 const mode = useColorMode()
 const route = useRoute()
 const drawer = ref(false)
+const touch = useMediaQuery('(pointer: coarse) and (hover: none)')
+const compactDesktop = useMediaQuery('(max-width: 720px) and (pointer: fine)')
+const collapsed = ref(false)
+watch(
+    compactDesktop,
+    (compact) => {
+        collapsed.value = compact
+    },
+    { immediate: true },
+)
 const searching = ref(false)
 const groups = Object.entries(Object.groupBy(pages, (p) => p.group))
 const icons = {
@@ -80,11 +91,13 @@ watch(
                 v-model:open="drawer"
                 title="Documentation"
                 variant="floating"
+                v-model:collapsed="collapsed"
+                :breakpoint="touch ? 640 : 0"
                 storage-key="iota-docs-sidebar"
                 resizable
             >
                 <template #header>
-                    <div class="row">
+                    <div class="row identity">
                         <NuxtLink to="/" aria-label="Iota home" @click="drawer = false">
                             <img class="brandmark" src="/assets/logo-light.svg" alt="Iota" />
                         </NuxtLink>
@@ -185,8 +198,11 @@ watch(
     flex: 1;
     justify-content: space-between;
 }
+.identity {
+    padding-inline-start: 4px;
+}
 .navigation {
-    padding: 0 10px 16px;
+    padding: 0 6px 12px;
 }
 .dismiss {
     margin-left: auto;
