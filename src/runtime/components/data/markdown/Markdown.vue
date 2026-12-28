@@ -30,12 +30,27 @@
                 : h('code', attrs, token.text)
             return h('pre', { tabindex: 0, class: styles.pre({ class: props.theme?.pre }) }, [code])
         },
-        renderRow(cells: Tokens.TableCell[]) {
-            return h('tr', { class: cells[0]?.header ? undefined : styles.row({ class: props.theme?.row }) }, cells.map(cell => h(cell.header ? 'th' : 'td', {
-                class: styles.cell({ header: cell.header, class: props.theme?.cell }),
+        renderSignature(token: Token): VNodeChild {
+            if (token.type === 'link') {
+                return h('a', { href: methods.resolveUrl(token.href), class: styles.link() }, token.tokens?.map(methods.renderSignature))
+            }
+            if (token.type !== 'codespan') return methods.renderToken(token)
+            const signature = h('code', {
+                class: styles.signature(),
+                innerHTML: MARKDOWN_HIGHLIGHT.highlight(token.text, { language: 'typescript', ignoreIllegals: true }).value,
+            })
+            if (token.text.length <= 180) return signature
+            return h('details', [
+                h('summary', { class: styles.summary() }, [h('code', `${token.text.slice(0, 64) }…`)]),
+                signature,
+            ])
+        },
+        renderRow(cells: Tokens.TableCell[], reference = false) {
+            return h('tr', { class: cells[0]?.header ? undefined : styles.row({ class: props.theme?.row }) }, cells.map((cell, index) => h(cell.header ? 'th' : 'td', {
+                class: styles.cell({ header: cell.header, class: [reference && (index === 1 ? styles.typeColumn() : styles.keyColumn()), props.theme?.cell] }),
                 scope: cell.header ? 'col' : undefined,
                 style: { textAlign: cell.align ?? undefined },
-            }, cell.tokens.map(methods.renderToken))))
+            }, cell.tokens.map(reference && index === 1 && !cell.header ? methods.renderSignature : methods.renderToken))))
         },
         renderItem(item: Tokens.ListItem) {
             return h('li', item.tokens.map(methods.renderToken))
@@ -59,12 +74,15 @@
                 start: token.ordered ? token.start : undefined,
                 class: styles.list({ ordered: token.ordered, class: props.theme?.list }),
             }, token.items.map(methods.renderItem))
-            case 'table': return h('div', { class: styles.viewport({ class: props.theme?.viewport }) }, [
-                h('table', { class: styles.table({ class: props.theme?.table }) }, [
-                    h('thead', { class: styles.header({ class: props.theme?.header }) }, [methods.renderRow(token.header)]),
-                    h('tbody', token.rows.map(methods.renderRow)),
-                ]),
-            ])
+            case 'table': {
+                const reference = token.header[0]?.text === 'Name' && token.header[1]?.text === 'Type'
+                return h('div', { class: styles.viewport({ class: props.theme?.viewport }) }, [
+                    h('table', { class: styles.table({ class: props.theme?.table }) }, [
+                        h('thead', { class: styles.header({ class: props.theme?.header }) }, [methods.renderRow(token.header, reference)]),
+                        h('tbody', token.rows.map((row: Tokens.TableCell[]) => methods.renderRow(row, reference))),
+                    ]),
+                ])
+            }
             case 'codespan': return h('code', { class: styles.inline({ class: props.theme?.inline }) }, token.text)
             case 'code': return methods.renderCode(token as Tokens.Code)
             case 'escape': return token.text
