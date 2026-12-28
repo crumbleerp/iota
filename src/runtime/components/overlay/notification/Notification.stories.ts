@@ -1,4 +1,4 @@
-import { h, ref } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import { UI_COLORS, UI_ORIENTATIONS } from '../../../ui.const'
 import UIButton from '../../element/button/Button.vue'
 import { CARD_VARIANTS } from '../../element/card/Card.const'
@@ -6,6 +6,16 @@ import Notification from './Notification.vue'
 import type { Meta, StoryObj } from '@storybook-vue/nuxt'
 
 const Message = Notification<UI.Icon.Name>
+const Repeatable = defineComponent({
+    inheritAttrs: false,
+    setup(_, { attrs }) {
+        const open = ref(true)
+        return () => h('div', { class: 'mx-auto grid w-full max-w-sm gap-3' }, [
+            h(Message, { ...attrs, open: open.value, 'onUpdate:open': value => { open.value = value } }),
+            !open.value && h(UIButton, { label: 'Show again', variant: 'outline', onClick: () => { open.value = true } }),
+        ])
+    },
+})
 const meta = {
     title: 'Overlay/Notification',
     component: Message,
@@ -18,13 +28,7 @@ const meta = {
         close: { control: 'boolean' },
         progress: { control: 'boolean' },
     },
-    render: args => {
-        const open = ref<boolean>(true)
-        return () => h('div', { class: 'mx-auto grid w-full max-w-sm gap-3' }, [
-            h(Message, { ...args, open: open.value, 'onUpdate:open': value => { open.value = value } }),
-            !open.value && h(UIButton, { label: 'Show again', variant: 'outline', onClick: () => { open.value = true } }),
-        ])
-    },
+    render: args => () => h(Repeatable, args),
 } satisfies Meta<typeof Message>
 
 /** Display a transient Alert with optional actions and a countdown. */
@@ -42,18 +46,18 @@ export const Icon: StoryObj<typeof meta> = { args: { color: 'success', variant: 
 export const Avatar: StoryObj<typeof meta> = { args: { avatar: { alt: 'Mira Chen' }, title: 'Mira Chen left a comment', description: 'Please review the release notes.', icon: undefined } }
 /** Compare semantic colors. */
 export const Color: StoryObj<typeof meta> = {
-    render: args => () => h('div', { class: 'mx-auto grid w-full max-w-sm gap-3' }, UI_COLORS.map(color => h(Message, { ...args, key: color, color, title: color, icon: 'bell' }))),
+    render: args => () => h('div', { class: 'mx-auto grid w-full max-w-sm gap-3' }, UI_COLORS.map(color => h(Repeatable, { ...args, key: color, color, title: color, icon: 'bell' }))),
 }
 /** Compare the surfaces inherited from Alert. */
 export const Variant: StoryObj<typeof meta> = {
-    render: args => () => h('div', { class: 'mx-auto grid w-full max-w-sm gap-3' }, CARD_VARIANTS.map(variant => h(Message, { ...args, key: variant, variant, title: variant }))),
+    render: args => () => h('div', { class: 'mx-auto grid w-full max-w-sm gap-3' }, CARD_VARIANTS.map(variant => h(Repeatable, { ...args, key: variant, variant, title: variant }))),
 }
 /** Dismiss automatically without a close control. */
 export const Close: StoryObj<typeof meta> = { args: { close: false, duration: 5000 } }
 /** Replace the close icon. */
 export const CloseIcon: StoryObj<typeof meta> = { args: { closeIcon: 'minus' } }
 /** Acknowledge a notification with an action. */
-export const Actions: StoryObj<typeof meta> = { render: args => () => h(Message, { ...args, class: 'mx-auto w-full max-w-sm', actions: [{ label: 'Got it', color: 'neutral' }] }) }
+export const Actions: StoryObj<typeof meta> = { render: args => () => h(Repeatable, { ...args, class: 'mx-auto w-full max-w-sm', actions: [{ label: 'Got it', color: 'neutral' }] }) }
 /** Hover or focus the close button to pause the timer. */
 export const Duration: StoryObj<typeof meta> = { args: { duration: 7000 } }
 /** Customize the countdown independently of the message. */
@@ -62,7 +66,7 @@ export const Progress: StoryObj<typeof meta> = { args: { duration: 10000, progre
 export const Orientation: StoryObj<typeof meta> = { render: Actions.render, args: { orientation: 'horizontal', description: undefined } }
 /** Compose rich content with Vue nodes. */
 export const WithHTMLContent: StoryObj<typeof meta> = {
-    render: args => () => h(Message, { ...args, class: 'mx-auto w-full max-w-sm', description: h('span', ['Revision ', h('strong', '42'), ' is live.']) }),
+    render: args => () => h(Repeatable, { ...args, class: 'mx-auto w-full max-w-sm', description: h('span', ['Revision ', h('strong', '42'), ' is live.']) }),
 }
 /** Customize shared Alert slots. */
 export const Theme: StoryObj<typeof meta> = { args: { theme: { root: 'rounded-3xl', title: 'font-mono' }, variant: 'soft' } }
