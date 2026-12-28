@@ -49,16 +49,16 @@
                 h('div', { class: styles.copy() }, [h(Copy, { source: token.text })]),
             ])
         },
-        renderSignature(token: Token): VNodeChild {
+        renderSignature(token: Token, collapsible = false): VNodeChild {
             if (token.type === 'link') {
-                return h('a', { href: methods.resolveUrl(token.href), class: styles.link() }, token.tokens?.map(methods.renderSignature))
+                return h('a', { href: methods.resolveUrl(token.href), class: styles.link() }, token.tokens?.map(child => methods.renderSignature(child)))
             }
             if (token.type !== 'codespan') return methods.renderToken(token)
             const signature = h('code', {
                 class: styles.signature(),
                 innerHTML: MARKDOWN_HIGHLIGHT.highlight(token.text, { language: 'typescript', ignoreIllegals: true }).value,
             })
-            if (token.text.length <= 180) return signature
+            if (!collapsible || token.text.length <= 180) return signature
             return h('details', [
                 h('summary', { class: styles.summary() }, [h('code', `${token.text.slice(0, 64) }…`)]),
                 signature,
@@ -69,7 +69,7 @@
                 class: styles.cell({ header: cell.header, class: [reference && (index === 1 ? styles.typeColumn() : styles.keyColumn()), props.theme?.cell] }),
                 scope: cell.header ? 'col' : undefined,
                 style: { textAlign: cell.align ?? undefined },
-            }, cell.tokens.map(reference && index === 1 && !cell.header ? methods.renderSignature : methods.renderToken))))
+            }, cell.tokens.map(token => reference && index === 1 && !cell.header ? methods.renderSignature(token, true) : methods.renderToken(token)))))
         },
         renderItem(item: Tokens.ListItem) {
             return h('li', item.tokens.map(methods.renderToken))
