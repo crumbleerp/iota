@@ -16,6 +16,7 @@ const groups = Object.entries(
 const toc = [
     ...(guide.value.items || []).map((item) => ({ label: item.label, to: '#' + item.value })),
     ...guide.value.headings.map((h) => ({ label: h.label, to: '#' + h.id })),
+    ...(guide.value.changes?.length ? [{label:'Changelog', to:'#changelog'}] : []),
 ]
 useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
 onMounted(() => {
@@ -50,7 +51,7 @@ onMounted(() => {
                     /></UICard>
                 </div>
                 <div v-if="guide.content" class="guide"><UIMarkdown preview :value="guide.content" /></div>
-                <UISeparator />
+                <ComponentHistory v-if="guide.changes?.length" :changes="guide.changes" class="chapter" />
                 <div class="pager">
                     <UIButton
                         v-if="index"
