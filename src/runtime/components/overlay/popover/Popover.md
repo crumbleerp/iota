@@ -6,7 +6,7 @@ Anchor short details or a contextual action to a focusable trigger. Use `text` f
 
 ```vue
 <UIPopover text="Revision 42 is serving all production traffic." location="bottom start" arrow>
-    <UIButton label="Revision details" variant="outline" />
+    <UIButton label="Revision details" />
 </UIPopover>
 ```
 
@@ -32,3 +32,33 @@ The content slot receives a close function. Keep interactive content reachable f
 - Use `v-model:open` for controlled visibility. `mode="hover"` supports `open-delay` and `close-delay` in milliseconds.
 - Use `reference` for an external anchor. Keep it available until `@after:leave` so the exit has a stable target.
 - Adjacent panels of the same kind share a moving surface during quick switches.
+
+## Default
+
+```vue
+<UIPopover location="bottom">
+    <UIButton label="Revision details" />
+    <template #content="{ close }">
+        <div class="grid gap-3 p-4">
+            <strong class="font-medium">Production / Revision 42</strong>
+            <p class="text-sm">All checks passed.</p>
+            <UIButton label="Done" size="sm" @click="close" />
+        </div>
+    </template>
+</UIPopover>
+```
+
+## Location
+
+```vue
+<UIPopover location="top start">
+    <UIButton label="Revision details" />
+    <template #content="{ close }">
+        <div class="grid gap-3 p-4">
+            <strong class="font-medium">Production / Revision 42</strong>
+            <p class="text-sm">All checks passed.</p>
+            <UIButton label="Done" size="sm" @click="close" />
+        </div>
+    </template>
+</UIPopover>
+```

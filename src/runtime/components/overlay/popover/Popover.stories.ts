@@ -33,19 +33,18 @@ export default meta
 /** Open from an accessible button. */
 export const Default: StoryObj<typeof meta> = {}
 
-/** Change the placement of an open panel through Controls. */
+/** Open the panel above the start of the button. If space is limited, it moves below the button. */
 export const Location: StoryObj<typeof meta> = {
-    args: { location: 'top start', open: true },
+    args: { location: 'top start' },
 }
 
-/** Compare all physical placements on the same canvas. */
+/** Click a button to inspect the corresponding placement. */
 export const Positions: StoryObj<typeof meta> = {
     parameters: { controls: { exclude: ['location', 'open', 'modal', 'mode'] } },
     render: args => () => createPlacements((location, createTrigger) =>
         h(Popover, {
             ...args,
             location,
-            open: true,
             modal: false,
             content: { avoidCollisions: false, onOpenAutoFocus: (event: Event) => event.preventDefault() },
         }, {

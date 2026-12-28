@@ -17,12 +17,12 @@ const positions = [
  * @returns A comparison grid shared by tooltip and popover stories.
  */
 export function createPlacements(renderPanel: (location: typeof LOCATIONS[number], createTrigger: () => VNode) => VNode): VNode {
-    return h('div', { class: 'grid gap-4 py-12' }, positions.map(row =>
-        h('div', { class: 'grid grid-cols-3 gap-2' }, row.map(location =>
+    return h('div', { class: 'grid w-full max-w-xl gap-3' }, positions.map(row =>
+        h('div', { class: 'grid grid-cols-3 gap-1' }, row.map(location =>
             h('div', {
                 key: location,
-                class: 'flex w-52 items-center justify-center first:justify-end last:col-start-3 last:justify-start',
+                class: 'flex min-w-0 items-center justify-center last:col-start-3',
             }, [
-                renderPanel(location, () => h(Button, { class: 'h-16 w-24', icon: 'refresh', 'aria-label': `Refresh revisions, ${location}`, variant: 'outline' })),
+                renderPanel(location, () => h(Button, { class: 'w-full max-w-24', icon: 'refresh', 'aria-label': `Refresh revisions, ${location}`, variant: 'soft', color: 'neutral' })),
             ])))))
 }

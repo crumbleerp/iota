@@ -31,23 +31,23 @@ export const Default: StoryObj<typeof meta> = {}
 export const Colors: StoryObj<typeof meta> = {
     args: { arrow: true, location: 'top' },
     parameters: { controls: { exclude: ['color', 'text', 'open', 'location'] } },
-    render: args => () => h('div', { class: 'flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-16 pt-14' },
-        UI_COLORS.map(color => h(Tooltip, { ...args, key: color, color, text: color, open: true }, () =>
+    render: args => () => h('div', { class: 'flex max-w-xl flex-wrap justify-center gap-2' },
+        UI_COLORS.map(color => h(Tooltip, { ...args, key: color, color, text: color }, () =>
             h(Button, { label: color, variant: 'ghost', size: 'sm' })))),
 }
 
-/** Change location in Controls while the tooltip remains visible. */
+/** Hover or focus the button to see the tooltip above its leading edge. */
 export const Location: StoryObj<typeof meta> = {
-    args: { location: 'top start', open: true },
+    args: { location: 'top start' },
     render: args => () => h(Tooltip, { ...args, text: args.location }, () =>
         h(Button, { label: 'Refresh revisions', icon: 'refresh', class: 'h-16' })),
 }
 
-/** Compare all physical placements at once, including the centered overlay. */
+/** Hover or focus each button to compare placements. */
 export const Positions: StoryObj<typeof meta> = {
     parameters: { controls: { exclude: ['location', 'text', 'open'] } },
     render: args => () => createPlacements((location, createTrigger) =>
-        h(Tooltip, { ...args, location, text: location, open: true, content: { avoidCollisions: false } }, createTrigger)),
+        h(Tooltip, { ...args, location, text: location, content: { avoidCollisions: false } }, createTrigger)),
 }
 
 /** Show a keyboard shortcut with the label. */
