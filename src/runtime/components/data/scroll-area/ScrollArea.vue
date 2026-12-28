@@ -22,6 +22,18 @@
     const { isScrolling } = useScroll(() => props.virtualize ? undefined : area.value?.$el)
     watch(isScrolling, scrolling => emit('scroll', scrolling))
 
+    const lanes = computed(() => typeof props.virtualize === 'object' ? props.virtualize.lanes ?? 1 : 1)
+    watch(lanes, async (_, __, cleanup) => {
+        const list = area.value?.virtualizer
+        if (!list || external.value || !list.scrollOffset) return
+        const anchor = list.getVirtualItems().find(item => item.start >= (list.scrollOffset ?? 0))
+        if (!anchor) return
+        let cancelled = false
+        cleanup(() => { cancelled = true })
+        await nextTick()
+        if (!cancelled) area.value?.virtualizer?.scrollToIndex(anchor.index, { align: 'start' })
+    })
+
     defineExpose({
         get viewport() { return area.value?.$el },
         get virtualizer() { return area.value?.virtualizer },
@@ -30,7 +42,7 @@
 
 <template>
     <NuxtScrollArea
-        :key="[!!virtualize, external, !!shadow, orientation].join('-')"
+        :key="[!!virtualize, external, !!shadow, orientation, lanes].join('-')"
         ref="area" :as="as" :items="items" :orientation="orientation" :shadow="shadow"
         :tabindex="external ? undefined : 0" :virtualize="virtualize" :ui="theme"
         @scroll="emit('scroll', $event)"
