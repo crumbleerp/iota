@@ -42,7 +42,7 @@ function crop(file) {
 onBeforeUnmount(() => replace(lake))
 </script>
 <template>
-    <UICard>
+    <UICard variant="soft">
         <div class="studio">
             <img ref="image" :src="original ? lake : photo" :style="{ filter }" alt="Boathouse by a mountain lake" />
             <div class="tools">

@@ -78,7 +78,7 @@ onDeactivated(pause)
 onBeforeUnmount(pause)
 </script>
 <template>
-    <UICard>
+    <UICard variant="soft">
         <audio
             ref="audio"
             :src="sources[index]"

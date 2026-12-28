@@ -125,6 +125,7 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
         title,
         url,
         description: ({
+            Avatar:'Show a profile photo, initials or an icon.',
             Installation:'Add Iota to a Nuxt application.',
             Configuration:'Configure component prefixes, icons and fonts.',
             Development:'Run the kit locally and test your changes.',

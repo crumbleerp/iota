@@ -11,7 +11,7 @@ const confirmed = ref(false)
 const occupied = ['1A', '1B', '2D', '3C', '4B', '5D']
 </script>
 <template>
-    <UICard>
+    <UICard variant="soft">
         <div class="flight">
             <div class="ticket">
                 <div class="row"><UIBadge color="neutral" :label="route[3]" /><span>Seoul · Economy</span></div>

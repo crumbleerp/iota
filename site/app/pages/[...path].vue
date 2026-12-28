@@ -137,7 +137,7 @@ aside {
     overflow: auto;
 }
 .pager {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.pager a,.catalog a {border:1px solid var(--ui-border);border-radius:12px;overflow:hidden;overflow-wrap:anywhere}
+.pager a,.catalog a {background:var(--ui-bg-elevated);border:1px solid var(--ui-border);border-radius:12px;overflow:hidden;overflow-wrap:anywhere}
 .pager a {padding:24px;display:flex;flex-direction:column;align-items:flex-start}
 .pager a[rel=next]{grid-column:2;align-items:flex-end;text-align:right}
 .pager span{display:grid;place-items:center;border-radius:50%;background:var(--ui-bg-elevated);width:34px;height:34px;margin-bottom:16px}
@@ -154,10 +154,10 @@ aside {
 .catalog {
     display: grid;
     gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
     margin-top:16px;
 }
-.catalog img{width:100%;aspect-ratio:16/9;object-fit:contain;border-bottom:1px solid var(--ui-border)}
+.catalog img{background:var(--ui-border);width:100%;aspect-ratio:16/9;object-fit:contain;border-bottom:1px solid var(--ui-border)}
 .catalog a>div{padding:16px}
 .preview-dark,.dark .preview-light{display:none}
 :global(.dark .catalog .preview-dark){display:block}
