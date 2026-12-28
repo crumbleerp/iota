@@ -157,7 +157,7 @@ export const FilesTop: StoryObj<typeof meta> = {
 export const FilesBottom: StoryObj<typeof meta> = {
     render: () => () => h('div', { class: frame }, [
         h(Control, { multiple: true, modelValue: files, layout: 'list' }, {
-            'files-bottom': ({ files }: Upload.Actions) => h('output', Array.isArray(files) && `${files.length } files`),
+            'files-bottom': ({ files }: Upload.Actions) => h('output', Array.isArray(files) && `${files.length} ${files.length === 1 ? 'file' : 'files'}`),
         }),
     ]),
 }
