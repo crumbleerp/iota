@@ -1,4 +1,5 @@
 <script setup>
+import { useMotion } from '../../../src/runtime/composables/useMotion'
 import { start } from '../../.cache/content/index.json'
 const description =
     'Iota is a motion-first UI library for Nuxt and Vue. Give your product a distinctive rhythm and a tactile feel without building a design system from scratch.'
@@ -10,18 +11,21 @@ useSeoMeta({
 })
 const tab = ref('player')
 const stage = ref()
+const motion = useMotion()
 let observer
 onMounted(() => {
-    // Keep the tallest visited demo at this width so scrolling never clamps between tabs.
-    let width = 0
-    let height = 0
-    observer = new ResizeObserver(([entry]) => {
-        const rect = entry.contentRect
-        height = width === rect.width ? Math.max(height, rect.height) : rect.height
-        width = rect.width
-        stage.value.style.minHeight = height + 'px'
+    let previous
+    let resize
+    observer = new ResizeObserver(([{ target }]) => {
+        const contentRect = target.getBoundingClientRect()
+        if (previous?.width === contentRect.width && previous.height !== contentRect.height) {
+            const from = resize?.playState === 'running' ? stage.value.getBoundingClientRect().height : previous.height
+            resize?.cancel()
+            resize = motion.animate(stage.value, [{ height: from + 'px' }, { height: contentRect.height + 'px' }])
+        }
+        previous = contentRect
     })
-    observer.observe(stage.value.firstElementChild)
+    observer.observe(stage.value.firstElementChild, { box: 'border-box' })
 })
 onBeforeUnmount(() => observer?.disconnect())
 const tabs = [
@@ -38,7 +42,7 @@ const tabs = [
                 <UIButton label="Get started" color="neutral" :to="start" />
                 <p>{{ description }}</p>
             </div>
-            <div ref="stage">
+            <div ref="stage" class="overflow-clip rounded-xl">
                 <UICard variant="soft" separator :theme="{ header: 'py-3 sm:py-3' }">
                     <template #header>
                         <div class="choices">
