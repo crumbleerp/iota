@@ -12,7 +12,7 @@ export default tv({
         quote: '',
         mark: '',
         list: 'ps-5 space-y-1',
-        image: 'max-w-full rounded-lg',
+        image: 'max-w-full rounded-lg border border-default',
         viewport: 'outline-hidden interact:border-current/40 overflow-x-auto rounded-xl border border-default bg-default',
         signature: 'markdown-code font-cousine text-sm whitespace-pre-wrap wrap-anywhere',
         summary: 'cursor-pointer text-muted hover:text-default font-cousine text-sm',
