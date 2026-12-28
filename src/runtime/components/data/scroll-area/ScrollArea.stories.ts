@@ -17,7 +17,7 @@ const methods = {
         ])
     },
     renderCard({ item }: { item: number }) {
-        return h(UICard, { title: `Revision ${ item}`, description: notes[(item - 1) % notes.length], variant: 'subtle' })
+        return h(UICard, { class: 'h-36', title: `Revision ${ item}`, description: notes[(item - 1) % notes.length], variant: 'subtle' })
     },
     renderLanes(responsive: boolean) {
         const container = ref<HTMLElement>()
@@ -25,7 +25,7 @@ const methods = {
         return () => h('div', { ref: container, class: 'w-full max-w-3xl' }, [
             h(Area, {
                 items: revisions, class: 'h-96', shadow: true, 'aria-label': 'Release notes',
-                virtualize: { lanes: responsive ? Math.max(1, Math.floor(width.value / 220)) : 2, estimateSize: 132, gap: 12 },
+                virtualize: { lanes: responsive ? Math.max(1, Math.floor(width.value / 220)) : 2, estimateSize: 144, skipMeasurement: true, gap: 12 },
             }, methods.renderCard),
         ])
     },
