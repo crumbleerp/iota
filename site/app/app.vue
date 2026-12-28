@@ -3,7 +3,7 @@ import { MOTION_QUERY, MOTION_SETTLE } from '../../src/runtime/ui.const'
 import { preloadGuide } from './guides'
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
-const { pages, repo, version } = data
+const { pages, repo } = data
 const resources = [
     { label: 'Releases', to: repo + '/releases' },
     { label: 'Report an issue', to: repo + '/issues/new/choose' },
@@ -40,17 +40,7 @@ function toggleMode() {
     })
 }
 const route = useRoute()
-const drawer = ref(false)
-const touch = useMediaQuery('(pointer: coarse) and (hover: none)')
-const compactDesktop = useMediaQuery('(max-width: 720px) and (pointer: fine)')
-const collapsed = ref(false)
-watch(
-    compactDesktop,
-    (compact) => {
-        collapsed.value = compact
-    },
-    { immediate: true },
-)
+const navigationOpen = ref(false)
 const searching = ref(false)
 const groups = Object.entries(Object.groupBy(pages, (p) => p.group))
 const icons = {
@@ -63,7 +53,20 @@ const icons = {
     Overlay: 'layers',
     Pages: 'files',
 }
-const expanded = ref(groups.filter(([, entries]) => entries.length > 1).map(([label]) => label))
+const desktopGroups = ref(groups.filter(([, entries]) => entries.length > 1).map(([label]) => label))
+const mobileGroups = ref([])
+const expanded = computed({
+    get: () => navigationOpen.value ? mobileGroups.value : desktopGroups.value,
+    set: (value) => {
+        if (navigationOpen.value) mobileGroups.value = value
+        else desktopGroups.value = value
+    },
+})
+watch(navigationOpen, (open) => {
+    if (!open) return
+    const current = pages.find((page) => page.url === route.path)
+    mobileGroups.value = current ? [current.group] : []
+})
 const menu = groups.map(([label, entries]) => {
     const links = entries.map((p) => ({
         label: p.title,
@@ -71,7 +74,7 @@ const menu = groups.map(([label, entries]) => {
         value: p.url,
         exact: true,
         onSelect: () => {
-            drawer.value = false
+            navigationOpen.value = false
         },
     }))
     if (entries.length === 1) return { ...links[0], label, icon: icons[label] }
@@ -126,7 +129,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcuts))
 watch(
     () => route.fullPath,
     () => {
-        drawer.value = false
+        navigationOpen.value = false
         searching.value = false
     },
 )
@@ -135,40 +138,18 @@ watch(
     <NuxtApp>
         <div class="shell">
             <UISidebar
-                v-model:open="drawer"
+                v-model:open="navigationOpen"
                 title="Documentation"
-                variant="floating"
-                v-model:collapsed="collapsed"
-                :breakpoint="touch ? 640 : 0"
+                mobile-mode="inline"
+                :breakpoint="768"
                 storage-key="iota-docs-sidebar"
                 :theme="{ content: 'overflow-y-auto motion-safe:scroll-smooth', page: 'flex-auto overflow-visible' }"
                 resizable
             >
                 <template #header>
-                    <div class="row identity">
-                        <UIButton
-                            to="/"
-                            aria-label="Iota home"
-                            color="neutral"
-                            variant="ghost"
-                            size="sm"
-                            @click="drawer = false"
-                        >
-                            <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
-                        </UIButton>
-                        <UIBadge color="neutral" size="sm" :label="'v' + version" variant="soft" />
-                        <div v-if="drawer" class="dismiss">
-                            <UIButton
-                                icon="x"
-                                variant="ghost"
-                                size="sm"
-                                aria-label="Close sidebar"
-                                @click="drawer = false"
-                            />
-                        </div>
-                    </div>
+                    <SiteBrand />
                 </template>
-                <template #body="{ collapsed }">
+                <template #body="{ collapsed, mobile }">
                     <div class="navigation" @pointerover="preloadGuide" @focusin="preloadGuide">
                         <UIMenu
                             color="neutral"
@@ -179,7 +160,7 @@ watch(
                             orientation="vertical"
                             type="multiple"
                             variant="solid"
-                            size="sm"
+                            :size="mobile ? 'md' : 'sm'"
                             tooltip
                             popover
                             aria-label="Documentation"
@@ -188,18 +169,7 @@ watch(
                 </template>
                 <template #toolbar>
                     <div class="toolbar">
-                        <div class="compact">
-                            <UIButton
-                                to="/"
-                                aria-label="Iota home"
-                                color="neutral"
-                                variant="ghost"
-                                size="sm"
-                                @click="drawer = false"
-                            >
-                                <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
-                            </UIButton>
-                        </div>
+                        <SiteBrand class="mobile-brand" @home="navigationOpen = false" />
                         <div class="row">
                             <div class="desktop">
                                 <UIButton
@@ -228,7 +198,7 @@ watch(
                                 icon="sun"
                                 @click="toggleMode"
                             />
-                            <UIButton size="sm" variant="ghost" label="GitHub" :to="repo" target="_blank" />
+                            <UIButton class="repository" size="sm" variant="ghost" label="GitHub" :to="repo" target="_blank" />
                         </div>
                     </div>
                 </template>
@@ -317,7 +287,7 @@ html.theme-switching::view-transition-new(root) {
     flex: 1;
     justify-content: flex-end;
 }
-.toolbar > .compact {
+.toolbar > .mobile-brand {
     margin-right: auto;
 }
 .site-layout {
@@ -343,16 +313,6 @@ html.theme-switching::view-transition-new(root) {
 .navigation {
     padding: 0 6px 12px;
 }
-.dismiss {
-    margin-left: auto;
-}
-.brandmark {
-    margin-bottom: 2px;
-    width: 60px;
-}
-.dark .brandmark {
-    content: url(../../assets/logo.svg);
-}
 .compact {
     display: none;
 }
@@ -361,7 +321,19 @@ html.theme-switching::view-transition-new(root) {
         display: none;
     }
     .compact {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+@media (min-width: 768px) {
+    .toolbar > .mobile-brand {
+        display: none;
+    }
+}
+@media (max-width: 374px) {
+    .repository {
+        display: none;
     }
 }
 </style>
