@@ -47,7 +47,9 @@ const host = ref()
 const mounted = ref(false)
 const ready = ref(false)
 const height = ref(props.file.endsWith('/Error') ? 400 : 210)
-const code = computed(() => '```vue\n' + (sample.value?.() ?? props.story.source) + '\n```')
+const source = computed(() => sample.value?.() ?? props.story.source)
+const isStory = computed(() => props.story.language === 'ts' && source.value === props.story.source)
+const code = computed(() => '```' + (isStory.value ? 'ts' : 'vue') + '\n' + source.value + '\n```')
 let viewport, observer, pending
 const nearby = ref(false)
 // Keep unloaded examples at their reserved height during anchor navigation.
@@ -120,6 +122,7 @@ onBeforeUnmount(() => {
                 />
             </div>
             <div class="snippet">
+                <a v-if="isStory" class="block px-4 pt-3 text-sm underline" :href="story.storyUrl + '#L' + story.line" target="_blank" rel="noopener">View full story on GitHub</a>
                 <UIMarkdown v-if="mounted" :value="code" />
                 <pre v-else><code>{{story.source}}</code></pre>
             </div>

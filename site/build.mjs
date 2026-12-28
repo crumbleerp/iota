@@ -91,8 +91,10 @@ for (const [key, items] of Object.entries(grouped)) {
                 const snippet = section.match(/```vue\n([\s\S]*?)```/)
                 return snippet ? [{ label: slug(section.split('\n')[0]), code: snippet[1].trim() }] : []
             })
-            const sample = samples.find((s) => s.label === slug(name)) ?? samples[0]
-            const source = sample.code.includes('<template>')
+            const sample = samples.find((s) => s.label === slug(name))
+            const source = !sample
+                ? node.getText(tree)
+                : sample.code.includes('<template>')
                 ? sample.code
                 : '<template>\n' + sample.code.replace(/^/gm, '    ') + '\n</template>'
             return {
@@ -106,6 +108,8 @@ for (const [key, items] of Object.entries(grouped)) {
                     meta.props,
                 ),
                 source,
+                language: sample ? 'vue' : 'ts',
+                storyUrl: repo + '/blob/main/' + storyFile,
                 line: tree.getLineAndCharacterOfPosition(node.getStart()).line + 1,
             }
         }),

@@ -22,6 +22,7 @@ const items = [
     const imports = new Set()
     const variables = new Map()
     function serialize(value) {
+        if (typeof value === 'function') throw Error('Use the story callback')
         if (value?.calendar && typeof value.toDate === 'function') {
             if (value.calendar.identifier !== 'gregory' || 'hour' in value) throw Error('Use the date example')
             imports.add("import { CalendarDate } from '@internationalized/date'")
@@ -32,7 +33,7 @@ const items = [
             return (
                 '{ ' +
                 Object.entries(value)
-                    .filter(([, v]) => v !== undefined && typeof v !== 'function')
+                    .filter(([, v]) => v !== undefined)
                     .map(([k, v]) => (/^[a-zA-Z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)) + ': ' + serialize(v))
                     .join(', ') +
                 ' }'
@@ -64,6 +65,8 @@ const items = [
             throw Error('Use the authored slot example')
         const attrs = []
         for (const [key, value] of Object.entries(props || {})) {
+            if (typeof value === 'function' && !['ref', 'onUpdate:modelValue'].includes(key))
+                throw Error('Use the story handler')
             if (
                 value == null ||
                 ['key', 'ref', 'ref_for', 'ref_key'].includes(key) ||
