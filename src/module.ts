@@ -170,7 +170,8 @@ export default defineNuxtModule<IotaOptions>({
             write: true,
             getContents: () => {
                 const data = resolveDefinitions(resolve('./runtime/assets/animations'))
-                return `import type { Definition } from '@xlsft/animator'\nconst icons: Record<string, Definition> = ${JSON.stringify(data)}\nexport default icons\n`
+                const types = JSON.stringify(resolve('./runtime/motion'))
+                return `const icons: Record<string, import(${types}).Definition> = ${JSON.stringify(data)}\nexport default icons\n`
             },
         })
         const template = addTypeTemplate({
