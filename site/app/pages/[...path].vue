@@ -13,7 +13,9 @@ const groups = Object.entries(
         (p) => p.group,
     ),
 )
+const images = import.meta.glob('../previews/*/*.webp',{query:'?no-inline',import:'default',eager:true})
 const toc = [
+    ...(page.url===catalog?groups.map(([label])=>({label,to:'#'+label.toLowerCase()})):[]),
     ...(guide.value.items || []).map((item) => ({ label: item.label, to: '#' + item.value })),
     ...guide.value.headings.map((h) => ({ label: h.label, to: '#' + h.id })),
     ...(guide.value.theme ? [{label:'Theme', to:'#component-theme'}] : []),
@@ -32,7 +34,7 @@ onMounted(() => {
     <UIContainer>
         <div class="layout">
             <article ref="article" class="document">
-                <div class="row">
+                <div class="row" v-if="page.url!==catalog">
                     <UIBadge color="neutral" :label="page.group" variant="soft" />
                     <UIButton
                         v-if="guide.file"
@@ -46,11 +48,17 @@ onMounted(() => {
                 <h1>{{ page.title }}</h1>
                 <UIMarkdown preview v-if="guide.intro" :value="guide.intro" />
                 <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" />
-                <div v-if="page.url === catalog" class="catalog">
-                    <UICard v-for="[name, entries] of groups" :key="name" :title="name"
-                        ><UIMenu color="neutral" orientation="vertical" :items="entries.map((p) => ({ label: p.title, to: p.url }))"
-                    /></UICard>
-                </div>
+                <template v-if="page.url===catalog">
+                    <section v-for="[name,entries] in groups" :key="name" class="chapter" :id="name.toLowerCase()">
+                        <h2 class="section-title">{{name}}</h2>
+                        <div class="catalog">
+                            <NuxtLink v-for="entry in entries" :key="entry.url" :to="entry.url" no-prefetch>
+                                <img v-for="mode in ['light','dark']" :key="mode" :class="'preview-'+mode" loading="lazy" alt="" :src="images['../previews/'+mode+'/'+entry.title+'.webp']"/>
+                                <div><strong>{{entry.title}}</strong><p>{{entry.description}}</p></div>
+                            </NuxtLink>
+                        </div>
+                    </section>
+                </template>
                 <div v-if="guide.content" class="guide"><UIMarkdown preview :value="guide.content" /></div>
                 <ComponentTheme v-if="guide.theme" :theme="guide.theme" class="chapter" />
                 <ComponentHistory v-if="guide.changes?.length" :changes="guide.changes" class="chapter" />
@@ -145,7 +153,14 @@ aside {
     display: grid;
     gap: 16px;
     grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-    align-items: start;
+    margin-top:16px;
+}
+.catalog img{width:100%;aspect-ratio:16/9;object-fit:contain;border-bottom:1px solid var(--ui-border)}
+.catalog a>div{padding:16px}
+.preview-dark,.dark .preview-light{display:none}
+:global(.dark .catalog .preview-dark){display:block}
+:global(.dark .catalog .preview-light){display:none}
+.catalog strong,.pager strong{font-weight:550;
 }
 @media (max-width: 1180px) {
     aside {
