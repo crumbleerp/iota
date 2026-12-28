@@ -207,12 +207,8 @@ watch(
                     <footer class="site-footer">
                         <UISeparator decorative />
                         <div class="row footer-links">
-                            <div class="row">
-                                <UIButton to="/" aria-label="Iota home" color="neutral" variant="ghost" size="sm">
-                                    <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
-                                </UIButton>
-                                <span class="text-base text-muted">v{{ version }}</span>
-                            </div>
+                            <SiteBrand />
+                            <SiteCredit />
                             <nav class="row" aria-label="Project links">
                                 <UIButton
                                     v-for="link in resources"
@@ -299,16 +295,33 @@ html.theme-switching::view-transition-new(root) {
     flex-shrink: 0;
 }
 .site-footer {
+    container-type: inline-size;
     margin-top: auto;
-    padding: 0 16px;
 }
 .footer-links {
-    justify-content: space-between;
-    padding: 16px 0;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    justify-items: center;
+    padding: 16px;
 }
-.footer-links,
+.footer-links > :first-child {
+    justify-self: start;
+}
 .footer-links nav {
+    justify-self: end;
     flex-wrap: wrap;
+}
+@container (max-width: 820px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+    .footer-links > :first-child {
+        justify-self: center;
+    }
+    .footer-links nav {
+        justify-self: center;
+        justify-content: center;
+    }
 }
 .navigation {
     padding: 0 6px 12px;
