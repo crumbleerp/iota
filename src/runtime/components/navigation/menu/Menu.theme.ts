@@ -12,7 +12,7 @@ export default tv({
         disclosure: 'absolute inset-y-0 z-10 m-auto size-7',
         buttonLabel: 'min-w-0 w-full flex-nowrap text-start',
         grid: 'grid grid-cols-2 [&>:last-child:nth-child(odd)]:col-span-full',
-        childList: 'min-w-0 ms-3',
+        childList: 'min-w-0 ms-3 data-[state=closed]:-mt-0.5',
         branch: 'relative ps-1.25',
         guide: 'pointer-events-none absolute inset-y-0 start-0',
         drop: indicator.surface,
