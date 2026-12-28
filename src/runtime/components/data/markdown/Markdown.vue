@@ -92,7 +92,7 @@
                 const image = token.tokens?.length === 1 && token.tokens[0]?.type === 'image' ? token.tokens[0] : undefined
                 if (props.preview && src && /\.(?:png|gif|svg|webp|jpe?g|avif)(?:[?#]|$)/i.test(src)) {
                     if (image) return h(UIPreview, { src, alt: image.text, thumbnail: methods.resolveUrl(image.href, true), title: token.title ?? undefined })
-                    return h(UIPreview, { src, alt: token.text, theme: { trigger: 'text-violet-800 dark:text-veil' } }, { default: () => token.text })
+                    return h(UIPreview, { src, alt: token.text, theme: { trigger: 'text-default underline underline-offset-4' } }, { default: () => token.text })
                 }
                 return h('a', { href: methods.resolveUrl(token.href), title: token.title, class: styles.link({ class: props.theme?.link }) }, token.tokens?.map(methods.renderToken))
             }

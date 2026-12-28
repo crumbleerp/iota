@@ -97,5 +97,5 @@ export const InlineHtml: StoryObj<typeof meta> = {
 
 /** Override the quotation mark and heading slots. */
 export const Theme: StoryObj<typeof meta> = {
-    args: { theme: { mark: 'text-violet-800 dark:text-veil', heading: 'font-semibold' } },
+    args: { theme: { mark: 'text-default underline underline-offset-4', heading: 'font-semibold' } },
 }
