@@ -136,7 +136,7 @@ onMounted(() => {
                 <div class="page-actions">
                     <UIButton
                         variant="ghost"
-                        size="xs"
+                        size="sm"
                         icon="bug"
                         label="Report an issue"
                         :to="repo + '/issues/new/choose'"
@@ -145,7 +145,7 @@ onMounted(() => {
                     <UIButton
                         v-if="guide.file"
                         variant="ghost"
-                        size="xs"
+                        size="sm"
                         icon="pencil"
                         label="Edit this page"
                         :to="repo + '/edit/main/' + guide.file + '.md'"
@@ -210,6 +210,7 @@ aside {
     overflow: auto;
 }
 .page-actions {
+    padding: 0.25rem;
     display: grid;
     justify-items: start;
     gap: 2px;
