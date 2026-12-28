@@ -17,6 +17,15 @@ export default {
         overlay: { true: { overlay: overlay.backdrop } },
         fullscreen: { false: { content: 'dialog-bounds rounded-xl ring-0' } },
         scrollable: { true: { overlay: 'overflow-hidden' } },
-        transition: { true: { content: 'overlay-dialog', overlay: 'dialog-backdrop motion-reduce:animate-none' } },
+        transition: { true: { overlay: 'dialog-backdrop motion-reduce:animate-none' } },
     },
+    compoundVariants: [
+        { transition: true, fullscreen: false, class: { content: 'overlay-dialog' } },
+        {
+            transition: true, fullscreen: true,
+            class: {
+                content: 'data-[state=open]:animate-[fade-in_200ms_linear] data-[state=closed]:animate-[fade-out_200ms_linear] motion-reduce:animate-none',
+            },
+        },
+    ],
 }
