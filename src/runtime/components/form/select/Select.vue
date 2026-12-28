@@ -27,6 +27,7 @@
     const props = withDefaults(defineProps<Control.Icons<Name> & Control.Accessories & Control.Affixes & {
         items: T
         name?: string
+        color?: SelectMenuProps['color']
         size?: SelectMenuProps['size']
         editable?: boolean
         create?: boolean
@@ -57,7 +58,7 @@
         onChange?: (event: Event) => void
         onBlur?: (event: FocusEvent) => void
         onFocus?: (event: FocusEvent) => void
-    }>(), { search: true, create: false, trailing: undefined })
+    }>(), { color: 'neutral', search: true, create: false, trailing: undefined })
 
     const slots = defineSlots<SelectMenuSlots<T, VK, M> & InputMenuSlots<T, VK, M>>()
     const binding = useFormModel(() => props.name)
@@ -157,7 +158,7 @@
                 ref="control"
                 v-model:search-term="term"
                 v-bind="{ ...(editable ? { as: FieldSurface, openOnClick: true, mode } : { searchInput: false }), ...binding, ...$attrs }"
-                :name="name" :size="size"
+                :name="name" :size="size" :color="color"
                 :open="open"
                 @update:open="methods.toggle"
                 @change="methods.change"
@@ -235,7 +236,7 @@
                     <div v-if="!editable && search" :class="styles.input()">
                         <ComboboxInput v-model="term" :display-value="() => term" as-child>
                             <UIField
-                                data-slot="input" autocomplete="off" size="sm"
+                                data-slot="input" :color="color" autocomplete="off" size="sm"
                                 :aria-label="t('selectMenu.search')" :placeholder="t('selectMenu.search')"
                                 v-bind="typeof search === 'object' ? search : {}"
                                 type="search" @change.stop
@@ -244,7 +245,7 @@
                     </div>
                 </template>
                 <template #create-item-label="{ item }">
-                    <component :is="entry" as="span" option :styles="styles" :item="{ icon: 'plus' }">
+                    <component :is="entry" :active-color="color" as="span" option :styles="styles" :item="{ icon: 'plus' }">
                         <template #label>
                             <slot name="create-item-label" :item="item">{{ t('selectMenu.create', { label: item.trim() }) }}</slot>
                         </template>
@@ -257,7 +258,7 @@
                         </template>
                     </component>
                     <slot v-else name="item" v-bind="scope">
-                        <component :is="entry" option
+                        <component :is="entry" :active-color="color" option
                                    as="span" :item="methods.resolveItem(scope.item)" :styles="styles"
                                    :label-key="labelKey" :description-key="descriptionKey"
                         >

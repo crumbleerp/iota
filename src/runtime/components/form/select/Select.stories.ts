@@ -11,7 +11,7 @@ const items = ['Catalog', 'Dashboard', 'Infrastructure', 'Activity', 'Settings']
 const meta = {
     title: 'Form/Select',
     component: UISelect,
-    args: { items, placeholder: 'Choose a project', 'aria-label': 'Project', color: 'primary', variant: 'outline', size: 'md', class: 'w-72' },
+    args: { items, placeholder: 'Choose a project', 'aria-label': 'Project', size: 'md', class: 'w-72' },
     argTypes: {
         size: { control: 'inline-radio', options: UI_SIZES },
         variant: { control: 'inline-radio', options: FIELD_VARIANTS },

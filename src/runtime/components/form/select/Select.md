@@ -2,6 +2,8 @@
 
 Choose a value from a list. Open the list and type `dashbord` to match Dashboard. Use the arrow keys to move, Enter to select and Escape to close.
 
+The default `color` is `neutral`. Set it on the select to change the field focus and the selected option together.
+
 ## Create an option
 
 Creation is off by default. Enable `create` on a flat list of strings. Type `Inastructure` to see both Infrastructure and the option to add your spelling. Empty queries, whitespace and existing names skip creation. New options stay available until the select unmounts. The original array stays unchanged.
