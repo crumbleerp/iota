@@ -45,11 +45,11 @@ onBeforeUnmount(() => {
 </script>
 <template>
     <section ref="host" :id="story.value" class="example">
-        <div class="bar">
-            <UITitle :title="story.label" size="md" />
-            <UITabs v-model="tab" :items="tabs" :content="false" :label="story.label + ' view'" size="sm" />
-        </div>
+        <UITitle as="h2" :title="story.label" :description="story.description" size="md" />
         <div class="surface">
+            <div class="tabs">
+                <UITabs v-model="tab" :items="tabs" :content="false" :label="story.label + ' view'" size="sm" />
+            </div>
             <div v-show="tab === 'preview'" :style="{ minHeight: height + 'px' }">
                 <iframe
                     v-if="visible"
@@ -85,18 +85,23 @@ onBeforeUnmount(() => {
     min-width: 0;
     scroll-margin-top: 1rem;
 }
-.bar,
 .actions {
     display: flex;
-    justify-content: space-between;
+    min-height: 60px;
+    padding-inline: 8px 150px;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
 }
-.bar {
-    margin-bottom: 0.5rem;
+.tabs {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    right: 8px;
 }
 .surface {
+    position: relative;
+    margin-top: 12px;
     overflow: hidden;
     border-radius: calc(var(--ui-radius) * 2);
     border: 1px solid var(--ui-border);

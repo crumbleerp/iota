@@ -84,6 +84,7 @@ for (const [key, items] of Object.entries(grouped)) {
             return {
                 value: id,
                 label: name,
+                description: ts.getTextOfJSDocComment(ts.getJSDocCommentsAndTags(node)[0]?.comment),
                 source,
                 line: tree.getLineAndCharacterOfPosition(node.getStart()).line + 1,
             }
