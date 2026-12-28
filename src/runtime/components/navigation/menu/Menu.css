@@ -1,0 +1,62 @@
+.overlay-popup:has(.menu-group) {
+    --indicator-radius: var(--control-radius);
+    --control-radius: max(0px, calc(var(--ui-radius) * 2 - var(--spacing) - 1px));
+}
+
+.menu-range {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.menu-entry[data-range] {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+[data-ranges] {
+    isolation: isolate;
+
+    & .menu-entry {
+        transition: none;
+    }
+
+    & .menu-ripple {
+        mask-image: radial-gradient(closest-side, black, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-ranges] .menu-entry {
+        transition: color 1ms linear 90ms;
+    }
+}
+
+[data-menu][data-folding] {
+    max-width: 100%;
+
+    & .menu-caption {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    & .menu-entry {
+        overflow: clip;
+        padding-inline-end: 0;
+    }
+
+    & .menu-group {
+        overflow: clip;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        & .menu-entry[data-branch] {
+            transition: background-color var(--motion-blur-duration) var(--motion-blur-easing),
+                        color var(--motion-blur-duration) var(--motion-blur-easing);
+        }
+    }
+
+    & [data-disclosure] {
+        pointer-events: none;
+    }
+}
