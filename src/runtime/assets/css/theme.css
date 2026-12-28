@@ -1,0 +1,71 @@
+:root {
+    --control-radius: calc(var(--ui-radius) * 2);
+    --indicator-radius: calc(var(--ui-radius) * 1.5);
+}
+
+@theme static {
+    --ease-settle: cubic-bezier(0.48, 0.04, 0.12, 1.22);
+    --ease-collapse: cubic-bezier(0.48, 0.04, 0.12, 1);
+    --default-transition-timing-function: var(--ease-settle);
+
+    --font-onest: "Onest", "Onest Fallback", system-ui;
+    --font-cousine: "Cousine", "Cousine Fallback", monospace;
+    --font-sans: var(--font-onest);
+    --font-mono: var(--font-cousine);
+
+    --color-linen: oklch(96.8% 0.009 79);
+    --color-ivory: oklch(99% 0.004 83);
+    --color-soot: oklch(17% 0.005 63);
+    --color-charcoal: oklch(23% 0.006 67);
+
+    --color-aster: var(--color-violet-400);
+    --color-veil: var(--color-violet-200);
+    --color-azure: var(--color-blue-400);
+    --color-mist: var(--color-blue-200);
+    --color-jade: var(--color-emerald-400);
+    --color-dew: var(--color-emerald-200);
+    --color-marigold: var(--color-amber-400);
+    --color-butter: var(--color-amber-200);
+    --color-poppy: var(--color-rose-400);
+    --color-petal: var(--color-rose-200);
+}
+
+:root, :host {
+    --ui-radius: 0.375rem;
+}
+
+/* Keep the same fills in both modes, including nested theme overrides. */
+:root, :host, .light, .dark {
+    --ui-primary: var(--color-aster);
+    --ui-secondary: var(--color-veil);
+    --ui-info: var(--color-azure);
+    --ui-success: var(--color-jade);
+    --ui-warning: var(--color-marigold);
+    --ui-error: var(--color-poppy);
+    --ui-bg-muted: var(--ui-bg-elevated);
+    --ui-bg-accented: var(--ui-bg-elevated);
+    --ui-text-highlighted: var(--ui-text);
+}
+
+:root, :host, .light {
+    --ui-bg: var(--color-linen);
+    --ui-bg-elevated: var(--color-ivory);
+    --ui-bg-inverted: var(--color-soot);
+    --ui-text: var(--color-soot);
+    --ui-text-inverted: var(--color-ivory);
+}
+
+.dark {
+    --ui-bg: var(--color-soot);
+    --ui-bg-elevated: var(--color-charcoal);
+    --ui-bg-inverted: var(--color-ivory);
+    --ui-text: var(--color-ivory);
+    --ui-text-inverted: var(--color-soot);
+}
+
+/* Nuxt UI uses text-inverted for both neutral and colored solid buttons. */
+@layer utilities {
+    .text-inverted:is(.bg-primary, .bg-secondary, .bg-info, .bg-success, .bg-warning, .bg-error) {
+        color: var(--color-soot);
+    }
+}
