@@ -369,6 +369,26 @@
         ? props.reference ?? props.content?.reference ?? state.value.target ?? state.value.anchor
         : undefined, () => methods.toggle(false))
     watch(opened, methods.display)
+    watchEffect(cleanup => {
+        if (!state.value.mounted || !opened.value || !props.modal || props.sub) return
+        const anchor = props.reference ?? props.content?.reference ?? state.value.target ?? state.value.anchor
+        const locked = new Set<HTMLElement>([document.documentElement])
+        let parent = anchor instanceof Element ? anchor.parentElement : null
+        while (parent) {
+            if (parent.dataset.iotaScrollLock || /auto|scroll/.test(getComputedStyle(parent).overflow)) locked.add(parent)
+            parent = parent.parentElement
+        }
+        for (const element of locked) {
+            element.dataset.iotaScrollLock = String(Number(element.dataset.iotaScrollLock ?? 0) + 1)
+        }
+        cleanup(() => {
+            for (const element of locked) {
+                const remaining = Number(element.dataset.iotaScrollLock) - 1
+                if (remaining > 0) element.dataset.iotaScrollLock = String(remaining)
+                else delete element.dataset.iotaScrollLock
+            }
+        })
+    })
     watch(() => props.reference ?? props.content?.reference, methods.move)
     watch(() => [props.placement, props.content, props.arrow], methods.position, { flush: 'post' })
     onMounted(() => {
