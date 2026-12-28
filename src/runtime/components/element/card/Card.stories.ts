@@ -133,7 +133,7 @@ export const Colors: StoryObj<typeof meta> = {
 /** Supply header actions with the same props as Button. */
 export const Actions: StoryObj<CardActions> = {
     args: { actions: [
-        { label: 'Settings', icon: 'settings', to: '#settings', tooltip: 'Project settings' },
+        { label: 'Button', icon: 'settings', to: '/docs/components/button/', tooltip: 'Button documentation' },
     ] },
 }
 
