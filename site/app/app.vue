@@ -42,6 +42,8 @@ watch(
             <UISidebar
                 v-model:open="drawer"
                 title="Documentation"
+                variant="floating"
+                storage-key="iota-docs-sidebar"
                 :items="menu"
                 :selected="route.path"
                 :breakpoint="900"
@@ -51,7 +53,7 @@ watch(
                     ><div class="row">
                         <NuxtLink to="/" aria-label="Iota home"
                             ><img class="brandmark" :src="'/assets/logo-light.svg'" alt="Iota" /></NuxtLink
-                        ><UIBadge :label="'v' + version" variant="soft" /></div
+                        ><UIBadge size="xs" :label="'v' + version" variant="soft" /></div
                 ></template>
                 <template #toolbar>
                     <div class="toolbar">
@@ -122,7 +124,7 @@ watch(
     justify-content: space-between;
 }
 .brandmark {
-    width: 82px;
+    width: 60px;
 }
 .dark .brandmark {
     content: url(../../assets/logo.svg);
