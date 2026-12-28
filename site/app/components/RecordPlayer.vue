@@ -1,12 +1,9 @@
 <script setup>
-import { useMediaQuery } from '@vueuse/core'
-const compact = useMediaQuery('(max-width: 880px)')
 const tracks = [
     { title: 'Afterglow', artist: 'Iota Ensemble', tint: '#ff6739', notes: [57, 64, 69, 72, 76, 71, 64, 67] },
     { title: 'Blue Hour', artist: 'Iota Ensemble', tint: '#619aff', notes: [50, 57, 65, 69, 72, 64, 62, 57] },
     { title: 'Soft Focus', artist: 'Iota Ensemble', tint: '#b089ff', notes: [53, 60, 67, 69, 72, 77, 76, 67] },
 ]
-const queue = tracks.map((track, value) => ({ ...track, value, label: track.title }))
 const index = ref(0)
 const track = computed(() => tracks[index.value])
 const position = ref(0)
@@ -186,35 +183,6 @@ onBeforeUnmount(() => {
                 </div>
             </div>
         </div>
-        <template #footer>
-            <div class="queue">
-                <UITabs
-                    label="Track list"
-                    :model-value="index"
-                    :items="queue"
-                    :content="false"
-                    :orientation="compact ? 'vertical' : 'horizontal'"
-                    variant="ghost"
-                    size="xl"
-                    @update:model-value="select"
-                >
-                    <template #leading="{ item }"
-                        ><span class="mini" :style="{ backgroundColor: item.tint }"></span
-                    ></template>
-                    <template #default="{ item }"
-                        ><span class="track"
-                            ><small>0{{ item.value + 1 }}　/　0:32</small>{{ item.label }}</span
-                        ></template
-                    >
-                    <template #trailing="{ item }">
-                        <span class="status"
-                            ><UITransition
-                                ><UIIcon v-if="index === item.value" name="volume-2" :loop="playing" /></UITransition
-                        ></span>
-                    </template>
-                </UITabs>
-            </div>
-        </template>
     </UICard>
 </template>
 <style scoped>
@@ -342,43 +310,8 @@ h2 {
     gap: 10px;
     width: 34%;
 }
-.status {
-    display: grid;
-    place-items: center;
-    width: 1.25em;
-    height: 1.25em;
-}
-.queue {
-    display: flex;
-    justify-content: center;
-}
-.track {
-    display: block;
-    text-align: left;
-    min-width: 12cqw;
-    font-size: 15px;
-}
-.queue small {
-    display: block;
-    color: var(--ui-text-muted);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-}
-.mini {
-    width: 36px;
-    height: 36px;
-    border-radius: 6px;
-    background-image: repeating-radial-gradient(ellipse at 85% 60%, #18141e 0 2px, transparent 2px 5px);
-}
 @container (max-width:680px) {
-    .queue {
-        justify-content: flex-start;
-    }
-    .volume {
-        width: 30%;
-    }
-    .controls {
-        gap: 2px;
-    }
+    .volume {width:30%}
+    .controls {gap:2px}
 }
 </style>
