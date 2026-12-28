@@ -1,0 +1,109 @@
+<script setup>
+const props = defineProps({ story: Object, file: String })
+const mode = useColorMode()
+const tab = ref('preview')
+const tabs = [
+    { value: 'preview', label: 'Preview' },
+    { value: 'code', label: 'Code' },
+]
+const host = ref()
+const visible = ref(false)
+const height = ref(props.file.endsWith('/Error') ? 400 : 210)
+const code = computed(() => '```ts\n' + props.story.source + '\n```')
+const copied = ref(false)
+async function copy() {
+    await navigator.clipboard.writeText(props.story.source)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 1300)
+}
+let viewport, observer
+onMounted(() => {
+    viewport = new IntersectionObserver(
+        ([entry]) => {
+            visible.value = entry.isIntersecting
+        },
+        { rootMargin: '480px 0px' },
+    )
+    viewport.observe(host.value)
+})
+function measure(event) {
+    observer?.disconnect()
+    const body = event.target.contentDocument?.body
+    if (!body) return
+    const resize = () => {
+        const demo = body.querySelector('.story-demo')
+        if (demo && demo.scrollHeight) height.value = Math.min(720, Math.max(height.value, demo.scrollHeight))
+    }
+    observer = new ResizeObserver(resize)
+    observer.observe(body)
+    resize()
+}
+onBeforeUnmount(() => {
+    viewport?.disconnect()
+    observer?.disconnect()
+})
+</script>
+<template>
+    <section ref="host" :id="story.value" class="example">
+        <div class="bar">
+            <UITitle :title="story.label" size="md" />
+            <UITabs v-model="tab" :items="tabs" :content="false" :label="story.label + ' view'" size="sm" />
+        </div>
+        <div class="surface">
+            <div v-show="tab === 'preview'" :style="{ minHeight: height + 'px' }">
+                <iframe
+                    v-if="visible"
+                    :title="story.label + ' preview'"
+                    :height="height"
+                    :src="
+                        '/storybook/iframe.html?embed=1&viewMode=story&id=' +
+                        story.value +
+                        '&globals=theme:' +
+                        mode.value
+                    "
+                    @load="measure"
+                />
+            </div>
+            <template v-if="tab === 'code'">
+                <div class="actions">
+                    <UIButton
+                        size="xs"
+                        variant="ghost"
+                        :to="'https://github.com/crumbleerp/iota/blob/main/' + file + '.stories.ts#L' + story.line"
+                        label="Source"
+                        target="_blank"
+                    />
+                    <UIButton size="xs" variant="ghost" :label="copied ? 'Copied' : 'Copy'" @click="copy" />
+                </div>
+                <UIMarkdown :value="code" />
+            </template>
+        </div>
+    </section>
+</template>
+<style scoped>
+.example {
+    min-width: 0;
+    scroll-margin-top: 1rem;
+}
+.bar,
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.bar {
+    margin-bottom: 0.5rem;
+}
+.surface {
+    overflow: hidden;
+    border-radius: calc(var(--ui-radius) * 2);
+    border: 1px solid var(--ui-border);
+}
+iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+</style>

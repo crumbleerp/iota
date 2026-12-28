@@ -1,3 +1,4 @@
+import ts from 'typescript'
 import { readFileSync, mkdirSync, cpSync, writeFileSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createChecker } from 'vue-component-meta'
@@ -60,13 +61,33 @@ const grouped = Object.groupBy(stories, (s) => s.title)
 for (const [key, items] of Object.entries(grouped)) {
     const [group, title] = key.split('/')
     const file = items[0].importPath.replace('.stories.ts', '').replace(/^\.\//, '')
+    const storyFile = file + '.stories.ts'
+    const tree = ts.createSourceFile(storyFile, read(storyFile), ts.ScriptTarget.Latest, true)
+    const declarations = new Map()
+    for (const node of tree.statements) {
+        if (!ts.isVariableStatement(node)) continue
+        for (const variable of node.declarationList.declarations) {
+            declarations.set(variable.name.getText(), node)
+        }
+    }
     const vue = resolve(file + '.vue')
     const reference = createReference(vue, checker.getComponentMeta(vue), false).split('\n').slice(1).join('\n')
     const md = read(file + '.md')
         .replace(/^# .*\n/, '')
         .trim()
     add(group, title, catalog + slug(title) + '/', md, {
-        items: items.map(({ id, name }) => ({ value: id, label: name })),
+        items: items.map(({ id, name, exportName }) => {
+            const node = declarations.get(exportName)
+            if (!node) throw Error('Missing source for ' + id)
+            const meta = declarations.get('meta')
+            const source = [meta?.getText(), node.getText()].filter(Boolean).join('\n\n')
+            return {
+                value: id,
+                label: name,
+                source,
+                line: tree.getLineAndCharacterOfPosition(node.getStart()).line + 1,
+            }
+        }),
         file,
         reference,
     })

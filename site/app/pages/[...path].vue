@@ -6,31 +6,18 @@ if (index < 0) throw createError({ statusCode: 404, statusMessage: 'Page not fou
 const page = pages[index]
 const files = import.meta.glob('../../.cache/content/*.json', { import: 'default' })
 const { data: guide } = await useAsyncData('guide-' + index, () => files['../../.cache/content/' + index + '.json']())
-const mode = useColorMode()
-const story = ref(guide.value.items?.[0]?.value)
 const article = ref()
-const height = ref(270)
 const groups = Object.entries(
     Object.groupBy(
         pages.filter((p) => p.component),
         (p) => p.group,
     ),
 )
-const toc = guide.value.headings.map((h) => ({ label: h.label, to: '#' + h.id }))
+const toc = [
+    ...(guide.value.items || []).map((item) => ({ label: item.label, to: '#' + item.value })),
+    ...guide.value.headings.map((h) => ({ label: h.label, to: '#' + h.id })),
+]
 useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
-let observer
-function measure(event) {
-    observer?.disconnect()
-    const body = event.target.contentDocument?.body
-    if (!body) return
-    height.value = 270
-    observer = new ResizeObserver(() => {
-        const demo = body.querySelector('.story-demo')
-        if (demo) height.value = Math.min(680, Math.max(270, demo.scrollHeight))
-    })
-    observer.observe(body)
-}
-onBeforeUnmount(() => observer?.disconnect())
 onMounted(() => {
     article.value.closest('[data-slot="page"]')?.scrollTo(0, 0)
     article.value.querySelectorAll('.guide h2,.guide h3').forEach((el, i) => {
@@ -56,39 +43,7 @@ onMounted(() => {
                 </div>
                 <h1>{{ page.title }}</h1>
                 <UIMarkdown v-if="guide.intro" :value="guide.intro" />
-                <UICard v-if="guide.items">
-                    <template #header
-                        ><div class="row">
-                            <div class="selector">
-                                <UISelect
-                                    v-model="story"
-                                    aria-label="Example"
-                                    :items="guide.items"
-                                    value-key="value"
-                                    size="sm"
-                                />
-                            </div>
-                            <UIButton
-                                :to="'/storybook/?path=/story/' + story"
-                                target="_blank"
-                                label="Storybook"
-                                size="sm"
-                                variant="ghost"
-                            /></div
-                    ></template>
-                    <ClientOnly
-                        ><iframe
-                            :title="page.title + ' preview'"
-                            :height="height"
-                            :src="
-                                '/storybook/iframe.html?embed=1&viewMode=story&id=' +
-                                story +
-                                '&globals=theme:' +
-                                mode.value
-                            "
-                            @load="measure"
-                    /></ClientOnly>
-                </UICard>
+                <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" />
                 <div v-if="page.url === catalog" class="catalog">
                     <UICard v-for="[name, entries] of groups" :key="name" :title="name"
                         ><UIMenu orientation="vertical" :items="entries.map((p) => ({ label: p.title, to: p.url }))"
@@ -167,14 +122,6 @@ aside {
     gap: 12px;
     max-height: calc(100dvh - 130px);
     overflow: auto;
-}
-iframe {
-    width: 100%;
-    border: 0;
-}
-.selector {
-    min-width: 0;
-    flex: 1;
 }
 .pager,
 .row {
