@@ -5,7 +5,8 @@ export default tv({
     slots: {
         trigger: 'inline-block max-w-full cursor-zoom-in rounded-lg align-middle focus-visible:outline-2 focus-visible:outline-primary',
         image: 'block max-w-full rounded-lg border border-default',
-        viewer: 'grid w-full place-items-center',
-        media: 'max-h-[calc(100dvh-10rem)] max-w-full rounded-lg border border-default object-contain',
+        viewer: 'relative flex size-full items-center justify-center bg-soot',
+        media: 'max-h-full max-w-full object-contain',
+        close: 'absolute! top-[max(1rem,env(safe-area-inset-top))] end-[max(1rem,env(safe-area-inset-right))]',
     },
 })
