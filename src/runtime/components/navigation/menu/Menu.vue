@@ -640,8 +640,16 @@
             if (layer.previous) layer.indicator.remember(layer.previous)
         }
         const entries = list ? '[role="option"]' : '.menu-entry'
+        const syncDisabled = () => {
+            if (!list) return
+            for (const row of list.querySelectorAll('[role="option"][data-disabled], [role="option"][aria-disabled="true"]')) {
+                row.setAttribute('aria-disabled', String(row.hasAttribute('data-disabled')))
+            }
+        }
+        syncDisabled()
         let labels = Array.from(viewport.querySelectorAll(entries), row => row.textContent)
         const observer = new MutationObserver(records => {
+            if (records.some(record => record.addedNodes.length || record.attributeName === 'data-disabled')) syncDisabled()
             if (records.some(record => record.type !== 'attributes')) {
                 const options = Array.from(viewport.querySelectorAll(entries))
                 if (!viewport.closest('[data-folding]') && options.length !== labels.length && !prefersReducedMotion() && !sortable.value) {
@@ -675,7 +683,7 @@
             list.ownerDocument.addEventListener('keydown', methods.navigateList, true)
         }
         viewport.addEventListener('click', methods.capture, true)
-        observer.observe(viewport, { subtree: true, childList: true, characterData: true, attributeFilter: ['class', 'inert', 'data-secondary-active'] })
+        observer.observe(viewport, { subtree: true, childList: true, characterData: true, attributeFilter: ['class', 'inert', 'data-secondary-active', 'data-disabled'] })
         cleanup(() => {
             observer.disconnect()
             if (list) {
