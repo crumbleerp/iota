@@ -61,11 +61,7 @@ export const Size: StoryObj<typeof meta> = {
 /** Change max to reveal more members or show the remaining count. */
 export const Max: StoryObj<typeof meta> = {
     args: { max: 2, color: 'neutral' },
-    render: args => ({
-        components: { AvatarGroup, UIAvatar },
-        setup: () => ({ args, members }),
-        template: '<AvatarGroup v-bind="args"><UIAvatar v-for="member in members" :key="member.alt" :alt="member.alt" /></AvatarGroup>',
-    }),
+    render: args => () => h(AvatarGroup, args, methods.createInitials),
 }
 
 /** Rotate five members through three places. Hover to pause the row. */
