@@ -1,3 +1,4 @@
+import { themeFor } from './theme.mjs'
 import { history } from './history.mjs'
 import ts from 'typescript'
 import { readFileSync, mkdirSync, cpSync, writeFileSync, rmSync } from 'node:fs'
@@ -116,7 +117,7 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
         while (headings.some((h) => h.id === id)) id = key + '-' + ++n
         headings.push({ label: text, id })
     }
-    writeFileSync(out + '/' + i + '.json', JSON.stringify({ changes: file ? history(file) : [], intro, content, items, file, headings }))
+    writeFileSync(out + '/' + i + '.json', JSON.stringify({ theme:file ? themeFor(file):undefined, changes: file ? history(file) : [], intro, content, items, file, headings }))
     return {
         group,
         title,
