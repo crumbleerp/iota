@@ -647,7 +647,7 @@
                 if (!viewport.closest('[data-folding]') && options.length !== labels.length && !prefersReducedMotion() && !sortable.value) {
                     const previous = new Set(labels)
                     for (const row of options) {
-                        if (!previous.has(row.textContent)) row.animate([BLUR.enter, BLUR.visible], BLUR.resolveTiming(row))
+                        if (!previous.has(row.textContent) && !row.closest('[data-menu-transition]')) row.animate([BLUR.enter, BLUR.visible], BLUR.resolveTiming(row))
                     }
                 }
                 labels = options.map(row => row.textContent)

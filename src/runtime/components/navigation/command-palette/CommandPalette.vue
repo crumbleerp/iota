@@ -1,5 +1,6 @@
 <script setup lang="ts">
     import { get } from '@nuxt/ui/utils'
+    import { createReusableTemplate } from '@vueuse/core'
     import { resolveIconName } from '../../../composables/useControlIcons'
     import { createSearchIndex } from '../../../composables/useSearch'
     import global from '../../../ui.theme'
@@ -8,6 +9,7 @@
     import UIIcon from '../../element/icon/Icon.vue'
     import UISeparator from '../../element/separator/Separator.vue'
     import UITitle from '../../element/title/Title.vue'
+    import UITransition from '../../element/transition/Transition.vue'
     import UIField from '../../form/field/Field.vue'
     import UIMenu from '../menu/Menu.vue'
     import recipe from './CommandPalette.theme'
@@ -54,9 +56,12 @@
         footer?: Slot
         item?: Slot<Palette.Row & { index: number, active: boolean }>
         label?: Slot<Palette.Row & { index: number }>
-        group?: Slot<{ group: Palette.Group }>
+        group?: Slot<{ group: Palette.Group, index: number }>
     }>()
 
+    const [DefineRow, Row] = createReusableTemplate<{ row: Palette.Row, index: number }>()
+    const keys = new WeakMap<Palette.Item, number>()
+    let sequence = 0
     const id = useId()
     const ui = recipe()
     const field = useTemplateRef<{ inputRef?: HTMLInputElement }>('field')
@@ -65,6 +70,16 @@
     const state = shallowReactive<{ path: { item: Palette.Item, term?: string }[], index?: number }>({ path: shallowReactive([]) })
 
     const methods = {
+        key({ item, group }: Palette.Row) {
+            const value = methods.resolveValue(item)
+            if (typeof value !== 'object') return JSON.stringify([group.id, value])
+            if (!keys.has(item)) keys.set(item, ++sequence)
+            return JSON.stringify([group.id, keys.get(item)])
+        },
+        retire(element: Element) {
+            element.setAttribute('inert', '')
+            element.querySelector('[role="option"]')?.removeAttribute('id')
+        },
         focus() {
             field.value?.inputRef?.focus({ preventScroll: true })
         },
@@ -110,7 +125,7 @@
         option(index: number) {
             return list.value?.viewport?.querySelector<HTMLElement>(`[id="${id}-${index}"]`)
         },
-        async move(index: number) {
+        async move(index: number, scroll = true) {
             state.index = index
             if (!methods.option(index)) {
                 list.value?.virtualizer?.scrollToIndex(index)
@@ -118,7 +133,7 @@
             }
             if (index !== state.index) return
             const ref = methods.option(index)
-            ref?.scrollIntoView({ block: 'nearest' })
+            if (scroll) ref?.scrollIntoView({ block: 'nearest' })
             menu.value?.preview(ref ? { ref } : undefined)
         },
         navigate(event: KeyboardEvent) {
@@ -169,7 +184,7 @@
         list.value?.viewport?.scrollTo(0, 0)
         await nextTick()
         const first = enabled.value[0]
-        if (query.value && first !== undefined) methods.move(first)
+        if (query.value && first !== undefined) methods.move(first, false)
     })
     defineExpose({ focus: methods.focus, back: methods.back })
 </script>
@@ -179,7 +194,7 @@
         <div :class="ui.header({ class: theme?.header })">
             <UIButton v-if="branch && back" :icon="resolveIconName(backIcon)" variant="ghost" :size="size" aria-label="Back" @click="methods.back" />
             <UIField
-                ref="field" v-model="query" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true"
+                ref="field" v-model="query" variant="none" type="text" inputmode="search" role="combobox" aria-autocomplete="list" aria-expanded="true"
                 :aria-controls="id" :aria-activedescendant="state.index === undefined ? undefined : `${id}-${state.index}`"
                 :aria-label="branch?.placeholder ?? placeholder" :placeholder="branch?.placeholder ?? placeholder"
                 :class="ui.input({ class: theme?.input })" :autofocus="autofocus" :size="size"
@@ -191,30 +206,36 @@
         <UISeparator decorative />
         <UIMenu ref="menu" as="div" orientation="vertical" :size="size" :listbox="list?.viewport" :multiple="multiple">
             <template #listbox="{ ui: styles, entry }">
+                <DefineRow v-slot="{ row, index }">
+                    <div :class="ui.row({ class: theme?.row })">
+                        <div v-if="row.first && row.group.label" :class="ui.label({ class: theme?.label })">
+                            <slot name="group" :group="row.group" :index="index"><UITitle inline size="inherit" :title="row.group.label" /></slot>
+                        </div>
+                        <component
+                            :is="entry" :id="`${id}-${index}`" role="option" :tabindex="-1" :item="row.item"
+                            :styles="styles" :size="size" :label-key="labelKey" :description-key="descriptionKey"
+                            :active="methods.selected(row.item)" :active-color="color" :active-variant="variant ?? 'soft'"
+                            :aria-selected="methods.selected(row.item)" :aria-disabled="!!(row.item.disabled || row.item.loading)"
+                            :to="row.item.to" :href="row.item.href" :target="row.item.target" :tooltip="row.item.tooltip"
+                            @mousedown.prevent @pointermove="!row.item.disabled && !row.item.loading && (state.index = index)"
+                            @click="methods.select(row.item, $event)"
+                        >
+                            <template v-if="$slots.item" #default><slot name="item" v-bind="row" :index="index" :active="methods.selected(row.item)" /></template>
+                            <template v-if="$slots.label" #label><slot name="label" v-bind="row" :index="index" /></template>
+                            <template v-if="methods.resolveIcon(row.item)" #trailing><UIIcon :name="resolveIconName(methods.resolveIcon(row.item)!)" size="1em" /></template>
+                        </component>
+                    </div>
+                </DefineRow>
                 <UIScrollArea
                     :id="id" ref="list" role="listbox" :aria-multiselectable="multiple" :aria-busy="loading"
-                    :aria-label="placeholder" :tabindex="-1" :items="rows" :virtualize="virtualize" shadow
+                    :aria-label="placeholder" :tabindex="-1" :items="virtualize ? rows : undefined" :virtualize="virtualize"
                     :class="ui.list({ class: theme?.list })"
                 >
-                    <template #default="{ item: row, index }">
-                        <div :class="ui.row({ class: theme?.row })">
-                            <div v-if="row.first && row.group.label" :class="ui.label({ class: theme?.label })">
-                                <slot name="group" :group="row.group"><UITitle inline size="inherit" :title="row.group.label" /></slot>
-                            </div>
-                            <component
-                                :is="entry" :id="`${id}-${index}`" role="option" :tabindex="-1" :item="row.item"
-                                :styles="styles" :size="size" :label-key="labelKey" :description-key="descriptionKey"
-                                :active="methods.selected(row.item)" :active-color="color" :active-variant="variant ?? 'soft'"
-                                :aria-selected="methods.selected(row.item)" :aria-disabled="!!(row.item.disabled || row.item.loading)"
-                                :to="row.item.to" :href="row.item.href" :target="row.item.target" :tooltip="row.item.tooltip"
-                                @mousedown.prevent @pointermove="!row.item.disabled && !row.item.loading && (state.index = index)"
-                                @click="methods.select(row.item, $event)"
-                            >
-                                <template v-if="$slots.item" #default><slot name="item" v-bind="row" :index="index" :active="methods.selected(row.item)" /></template>
-                                <template v-if="$slots.label" #label><slot name="label" v-bind="row" :index="index" /></template>
-                                <template v-if="methods.resolveIcon(row.item)" #trailing><UIIcon :name="resolveIconName(methods.resolveIcon(row.item)!)" size="1em" /></template>
-                            </component>
-                        </div>
+                    <template #default="{ item, index }">
+                        <Row v-if="virtualize" :row="item" :index="index" />
+                        <UITransition v-else group tag="div" class="relative" data-menu-transition @before-leave="methods.retire">
+                            <Row v-for="(row, position) in rows" :key="methods.key(row)" :row="row" :index="position" />
+                        </UITransition>
                     </template>
                 </UIScrollArea>
             </template>
