@@ -126,7 +126,16 @@
         get trailingIcon() { return props.trailingIcon ?? methods.resolveVisibility() },
     })
     const size = computed<InputProps['size']>(() => group.size.value ?? form.size.value)
-    const ui = computed<Parameters<NonNullable<InputSlots['default']>>[0]['ui']>(() => tv({ extend: recipe, ...config.ui.input })({
+    const styles = computed(() => {
+        const input = config.ui.input
+        const base = input.slots.base
+        return tv({
+            extend: recipe,
+            ...input,
+            slots: { ...input.slots, base: Array.isArray(base) ? base.filter(value => typeof value === 'string') : base },
+        })
+    })
+    const ui = computed<Parameters<NonNullable<InputSlots['default']>>[0]['ui']>(() => styles.value({
         size: size.value, color: form.color.value, highlight: form.highlight.value, variant: props.variant,
         fixed: props.fixed, fieldGroup: group.orientation.value,
     }))
