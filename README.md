@@ -8,7 +8,7 @@
 <h1 align="center">Iota</h1>
 
 <p align="center">
-  63 components for Nuxt and Vue with light and dark themes and animated icons.
+  Iota is a motion-first UI library for Nuxt and Vue. Give your product a distinctive rhythm and a tactile feel without building a design system from scratch.
 </p>
 
 <p align="center">
