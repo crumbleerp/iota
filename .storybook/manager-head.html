@@ -1,0 +1,10 @@
+<script>
+    {
+        const url = new URL(location.href)
+        const path = url.searchParams.get('path')
+        if (path?.startsWith('/story/data-tree--')) {
+            url.searchParams.set('path', path.replace('/story/data-tree--', '/story/navigation-tree--'))
+            history.replaceState(history.state, '', url)
+        }
+    }
+</script>

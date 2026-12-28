@@ -1,0 +1,81 @@
+body.sb-show-main #storybook-root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 0;
+}
+
+body.sb-show-main.sb-main-padded,
+body.sb-show-main.sb-main-centered {
+    display: block;
+    padding: 0;
+}
+
+.story-view {
+    flex: 1;
+}
+
+.story-view .story-switch {
+    align-self: center;
+    margin-top: 1rem;
+}
+
+.story-view .story-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.story-demo {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.sb-main-centered .story-demo {
+    display: grid;
+    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sb-main-fullscreen .story-demo {
+    padding: 0;
+}
+
+.story-demo:has(> .story-fill) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.story-demo:has(> .story-viewport) {
+    display: grid;
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    height: 0;
+}
+
+.story-document {
+    width: min(100%, 52rem);
+    margin-inline: auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.story-reference table {
+    table-layout: fixed;
+    min-width: 32rem;
+}
+
+.story-reference th:first-child {
+    width: 30%;
+}
+
+.story-reference th:nth-child(3) {
+    width: 25%;
+}
+
+.story-reference code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
