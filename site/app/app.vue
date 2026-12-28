@@ -6,10 +6,47 @@ const route = useRoute()
 const drawer = ref(false)
 const searching = ref(false)
 const groups = Object.entries(Object.groupBy(pages, (p) => p.group))
-const menu = groups.map(([label, entries]) => [
-    { type: 'label', label },
-    ...entries.map((p) => ({ label: p.title, to: p.url, value: p.url, exact: true })),
-])
+const icons = {
+    'Getting started': 'rocket',
+    Components: 'boxes-linked',
+    Element: 'square-stack',
+    Form: 'sliders-horizontal',
+    Data: 'chart-bar',
+    Navigation: 'map-pin',
+    Overlay: 'layers',
+    Pages: 'files',
+    'Design system': 'palette',
+}
+const expanded = ref()
+watch(
+    () => route.path,
+    (path) => {
+        expanded.value = pages.find((page) => page.url === path)?.group ?? 'Getting started'
+    },
+    { immediate: true },
+)
+const menu = groups.map(([label, entries]) => {
+    const links = entries.map((p) => ({
+        label: p.title,
+        to: p.url,
+        value: p.url,
+        exact: true,
+        onSelect: () => {
+            drawer.value = false
+        },
+    }))
+    if (entries.length === 1) return { ...links[0], label, icon: icons[label] }
+    return {
+        label,
+        icon: icons[label],
+        value: label,
+        children: links,
+        onSelect(event) {
+            event.preventDefault()
+            expanded.value = expanded.value === label ? undefined : label
+        },
+    }
+})
 const commands = groups.map(([label, entries]) => ({
     label,
     id: label,
@@ -44,17 +81,42 @@ watch(
                 title="Documentation"
                 variant="floating"
                 storage-key="iota-docs-sidebar"
-                :items="menu"
-                :selected="route.path"
-                :breakpoint="900"
                 resizable
             >
-                <template #header
-                    ><div class="row">
-                        <NuxtLink to="/" aria-label="Iota home"
-                            ><img class="brandmark" :src="'/assets/logo-light.svg'" alt="Iota" /></NuxtLink
-                        ><UIBadge size="xs" :label="'v' + version" variant="soft" /></div
-                ></template>
+                <template #header>
+                    <div class="row">
+                        <NuxtLink to="/" aria-label="Iota home" @click="drawer = false">
+                            <img class="brandmark" src="/assets/logo-light.svg" alt="Iota" />
+                        </NuxtLink>
+                        <UIBadge size="xs" :label="'v' + version" variant="soft" />
+                        <div v-if="drawer" class="dismiss">
+                            <UIButton
+                                icon="x"
+                                variant="ghost"
+                                size="sm"
+                                aria-label="Close sidebar"
+                                @click="drawer = false"
+                            />
+                        </div>
+                    </div>
+                </template>
+                <template #body="{ collapsed }">
+                    <div class="navigation">
+                        <UIMenu
+                            v-model="expanded"
+                            :items="menu"
+                            :selected="route.path"
+                            :collapsed="collapsed"
+                            orientation="vertical"
+                            type="single"
+                            variant="soft"
+                            size="sm"
+                            tooltip
+                            popover
+                            aria-label="Documentation"
+                        />
+                    </div>
+                </template>
                 <template #toolbar>
                     <div class="toolbar">
                         <div class="desktop"><UIMenu :items="top" aria-label="Documentation sections" /></div>
@@ -122,6 +184,12 @@ watch(
 .toolbar {
     flex: 1;
     justify-content: space-between;
+}
+.navigation {
+    padding: 0 10px 16px;
+}
+.dismiss {
+    margin-left: auto;
 }
 .brandmark {
     width: 60px;
