@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iota · Folder states</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f4ee;color:#110f0d;font:16px Onest,Helvetica,Arial,sans-serif}main{max-width:900px;margin:6vh auto;padding:16px}h1{font-size:28px;font-weight:500;letter-spacing:-.04em}section{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;overflow:hidden;border-radius:18px}button{font:inherit;cursor:pointer;background:#fdfcf9;color:#110f0d;display:grid;justify-items:center;padding:26px 0;border:0;gap:28px}button:nth-child(n+4){background:#110f0d;color:#fdfcf9}button:focus-visible{outline:3px solid #a684ff;outline-offset:-5px}span{display:flex;align-items:center;gap:20px}input{accent-color:#110f0d}label{margin-right:22px}p{line-height:1.55}@media(max-width:550px){span{gap:5px}button{font-size:13px}button>svg{width:66px;height:66px}label{display:block;padding:6px}}</style>
+<main><h1>Iota / Folder states</h1><p>Click a folder to toggle it. Click again during the transition to reverse it.</p><section></section>
+<label><input type="checkbox" id="sync" checked> Compare all three</label><label><input type="checkbox" id="slow"> Slow motion</label>
+<p>Settle · 300 ms · 16, 20 and 24 px</p></main>
+<script>
+const cubic=(a,b,t)=>3*t*(1-t)**2*a+3*t*t*(1-t)*b+t**3
+function settle(x){let lo=0,hi=1;for(let i=0;i<20;i++){let t=(lo+hi)/2;if(cubic(.48,.12,t)<x)lo=t;else hi=t}return cubic(.04,1.22,(lo+hi)/2)}
+function folder(j,p){
+const q=Math.min(1,Math.max(0,p)),r=v=>Math.round(1000*v)/1000
+const back=r(22-(j===2?2:4)*p),base=r(19.778-(j===2?1.8:4)*p)
+const h=r(j===2?10+4*p:j===1?10+2.8*p:10)
+const top='M4.222 21C3.012 21 2 19.976 2 18.75V5.25C2 4.024 3.012 3 4.222 3H6.161C8.471 3 9.218 6 11.623 6H'+r(back-2.222)+'C'+r(back-1.012)+' 6 '+back+' 7.024 '+back+' 8.25V'+h
+const right='M'+back+' '+h+'H'+r(back+(j===2?.6:1.8)*p)+'C'+r(back+(j===2?2:3.6)*p)+' '+h+' 22 '+r(h+.8*p)+' '+r(22-.3*p)+' '+r(h+1.85*p)+'L'+r(22-(j===2?1.2:3)*p)+' 18.75Q'+r(22-(j===2?2:j===1?4.65:4)*p)+' 21 '+base+' 21H4.222'
+const seam=j===2?'M'+back+' '+h+'H2':'M'+back+' '+h+'L'+r(2+6*p)+' '+r(h-(j===1?2.4:0)*p)+'Q'+r(2+3.6*p)+' '+r(h-(j===1?2.4:0)*p)+' '+r(2+3*p)+' '+r(h+(j===1?-.4:2)*p)+'L'+r(2+.95*p)+' '+r(18.75-.15*p)+'Q'+r(2+.3*p)+' 21 4.222 21'
+const page='M5.5 '+h+'v'+r(-2.4*q)+'q0 '+r(-1.6*q)+' 1.6 '+r(-1.6*q)+'h8q1.6 0 1.6 '+r(1.6*q)+'V'+h
+return [{d:top},{d:right},{d:seam,'stroke-dasharray':j===0?'32 32':'none','stroke-dashoffset':j===0?r(32*(1-q)):0,opacity:j===0?r(Math.min(1,q*6)):1},...(j===2?[{d:page,opacity:q}]:[])]
+}
+const style='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+function paths(j,p){return folder(j,p).map(o=>'<path '+Object.entries(o).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')}
+const labels=['Trace','Hinge','Paper']
+const group=document.querySelector('section'),states=labels.map(()=>({p:0,target:0,els:[]}))
+function draw(j){const s=states[j];for(const b of s.els){b.setAttribute('aria-pressed',String(!!s.target));b.querySelectorAll('svg').forEach(el=>el.innerHTML=paths(j,s.p))}}
+function move(j,target){
+const s=states[j],from=s.p,start=performance.now(),duration=(document.querySelector('#slow').checked?900:300)*Math.min(1,Math.abs(target-from))
+cancelAnimationFrame(s.id)
+s.target=target
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||duration===0){s.p=target;draw(j);return}
+function tick(now){const t=Math.max(0,Math.min(1,(now-start)/duration));s.p=t===1?target:from+(target-from)*settle(t);draw(j);if(t<1)s.id=requestAnimationFrame(tick)}
+tick(start)
+}
+function icon(n){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" '+style+'></svg>'}
+for(let i=0;i<2;i++)labels.forEach((label,j)=>{
+const b=document.createElement('button')
+b.innerHTML='0'+(j+1)+'   '+label+icon(96)+'<span>'+[16,20,24].map(icon).join('')+'</span>'
+b.onclick=()=>{const target=1-states[j].target;states.forEach((s,k)=>{if(k===j||document.querySelector('#sync').checked)move(k,target)})}
+states[j].els.push(b);group.append(b);draw(j)
+})
+</script></html>
