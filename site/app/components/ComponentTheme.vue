@@ -2,6 +2,7 @@
 import { repo } from '../../.cache/content/index.json'
 const props = defineProps({ theme: Object })
 const open = ref(false)
+const source = computed(() => '```ts\n' + props.theme.code + '\n```')
 const large = computed(() => props.theme.code.split('\n').length > 7)
 </script>
 <template>
@@ -9,18 +10,21 @@ const large = computed(() => props.theme.code.split('\n').length > 7)
         <h2 class="section-title"><a href="#component-theme">Theme</a></h2>
         <div class="frame">
             <header><b>TS</b> {{ theme.name }}</header>
-            <div :class="{ collapsed: large && !open }"><UIMarkdown :value="'```ts\n' + theme.code + '\n```'" /></div>
-            <footer v-if="large">
-                <UIButton
-                    size="sm"
-                    variant="soft"
-                    color="neutral"
-                    :aria-expanded="open"
-                    :icon="open ? 'chevron-up' : 'chevron-down'"
-                    :label="open ? 'Collapse code' : 'Expand code'"
-                    @click="open = !open"
-                />
-            </footer>
+            <UICollapsible v-if="large" v-model:open="open" class="disclosure" :theme="{ panel: 'w-full' }">
+                <template #default>
+                    <UIButton
+                        size="xs"
+                        variant="soft"
+                        color="neutral"
+                        :icon="open ? 'chevron-up' : 'chevron-down'"
+                        :label="open ? 'Collapse code' : 'Expand code'"
+                    />
+                </template>
+                <template #content>
+                    <UIMarkdown :value="source" />
+                </template>
+            </UICollapsible>
+            <UIMarkdown v-if="!open" :value="source" :class="{ preview: large }" />
         </div>
         <a :href="repo + '/blob/main/' + theme.path" target="_blank" rel="noopener"
             >View the full theme on GitHub <UIIcon name="external-link" :size="16"
@@ -29,7 +33,7 @@ const large = computed(() => props.theme.code.split('\n').length > 7)
 </template>
 <style scoped>
 .frame,
-a {
+section > a {
     margin-top: 16px;
     border: 1px solid var(--ui-border);
     border-radius: 12px;
@@ -37,7 +41,7 @@ a {
     font-size: 14px;
 }
 header,
-a {
+section > a {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -54,27 +58,39 @@ b {
     border: 0;
     border-radius: 0;
 }
-.collapsed {
-    max-height: 10rem;
-    overflow: hidden;
-    mask-image: linear-gradient(black 50%, transparent);
+.frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 }
-footer {
+.preview,
+.disclosure {
+    grid-area: 2 / 1;
+}
+.preview {
+    height: 10rem;
+    overflow: clip;
+    mask-image: linear-gradient(black 42%, transparent 85%);
+}
+.disclosure {
     display: flex;
-    justify-content: center;
-    padding: 12px;
-    background: var(--ui-bg-elevated);
+    flex-direction: column-reverse;
+    align-self: start;
+    align-items: center;
+    min-height: 10rem;
+    z-index: 1;
+    pointer-events: none;
 }
-.collapsed + footer {
-    margin-top: -3rem;
-    position: relative;
-    background: transparent;
+.disclosure > :deep(*) {
+    pointer-events: auto;
 }
-a {
+.disclosure :deep([aria-controls]) {
+    margin: 0.5rem;
+}
+section > a {
     border-style: dashed;
     justify-content: space-between;
 }
-a:hover {
+section > a:hover {
     border-color: var(--ui-text);
 }
 </style>
