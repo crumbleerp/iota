@@ -88,10 +88,32 @@ const menu = groups.map(([label, entries]) => {
         },
     }
 })
-const commands = groups.map(([label, entries]) => ({
+const term = ref('')
+watch(searching, (open) => {
+    if (open) term.value = ''
+})
+const commands = ['Links', 'Results'].map((label) => ({
     label,
     id: label,
-    items: entries.map((p) => ({ label: p.title, value: p.url, keywords: p.keywords })),
+    items: pages.filter((page) => page.component === (label === 'Results')).map((page) => ({
+        label: page.title,
+        value: page.url,
+        keywords: page.component ? page.keywords : [],
+        ui: { itemLeadingIcon: 'size-4.5 text-muted self-start' },
+        description: page.description,
+        icon: icons[page.group],
+    })),
+    postFilter(query, items) {
+        if (!query) return items
+        const text = query.toLowerCase()
+        const rank = ({ label }) => {
+            const title = label.toLowerCase()
+            if (title === text) return 0
+            if (title.startsWith(text)) return 1
+            return title.includes(text) ? 2 : 3
+        }
+        return items.toSorted((a, b) => rank(a) - rank(b))
+    },
 }))
 function shortcuts(e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -237,15 +259,37 @@ watch(
                 </div>
             </UISidebar>
         </div>
-        <UIDialog v-model:open="searching" title="Search documentation">
-            <template #body
-                ><UICommandPalette
-                    color="neutral"
+        <UIDialog v-model:open="searching" title="Search documentation" :theme="{ content: 'max-w-3xl' }">
+            <template #content>
+                <UICommandPalette
+                    v-model:search-term="term"
+                    placeholder="Search documentation…"
+                    close
+                    :theme="{ root: 'h-[min(28rem,70dvh)]', list: 'max-h-none', empty: 'm-auto', header: 'px-2 py-1.5', label: 'font-semibold text-default' }"
                     :groups="commands"
                     value-key="value"
                     @update:model-value="(url) => url && navigateTo(url)"
                     @close="searching = false"
-            /></template>
+                >
+                    <template #group="{ group, index }">
+                        <UISeparator v-if="index" decorative class="mb-3" />
+                        {{ group.label }}
+                    </template>
+                    <template #item="{ item, group }">
+                        <UITitle
+                            inline compact size="inherit"
+                            :orientation="group.id === 'Links' ? 'horizontal' : 'vertical'"
+                            :theme="{ root: 'flex-1', description: 'truncate text-muted font-normal' }"
+                        >
+                            <template #title>
+                                <span v-if="group.id === 'Results'" class="text-muted">Components › </span>
+                                <SearchMatch :text="item.label" :term="term" />
+                            </template>
+                            <template #description><SearchMatch :text="item.description" :term="term" /></template>
+                        </UITitle>
+                    </template>
+                </UICommandPalette>
+            </template>
         </UIDialog>
     </NuxtApp>
 </template>
