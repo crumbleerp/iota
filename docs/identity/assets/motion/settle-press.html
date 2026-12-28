@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iota · Ripple and loading</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4ee;color:#110f0d;font:16px Onest,Helvetica,Arial,sans-serif}main{max-width:920px;margin:5vh auto;padding:16px}header,div{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;font-weight:500;letter-spacing:-.04em}section{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:20px;margin:20px 0}article{display:grid;gap:14px;padding:36px 8%;background:#f8f4ee;box-shadow:inset 0 0 0 1px #110f0d14}article+article{background:#110f0d;color:#fdfcf9}button{cursor:pointer;border:0;background:transparent;padding:0;width:62%;border-radius:12px;color:inherit;touch-action:manipulation;display:block}button:focus-visible{outline:3px solid #a684ff;outline-offset:3px}button[aria-busy=true]{cursor:progress}button svg{display:block;width:100%;user-select:none}span{display:flex;align-items:center;gap:9px;width:34%;font-size:15px}i{width:17px;height:17px;border-radius:5px;border:1px solid #8883}input{accent-color:#110f0d}label,p{font-size:15px;line-height:1.5}label{white-space:nowrap}@media(max-width:700px){section{grid-template-columns:1fr}main{margin:0 auto}article{gap:10px;padding:22px}h1{font-size:20px}}
+</style>
+<main><header><h1>Ripple / Loading</h1><label><input type="checkbox" id="slow"> Half speed</label></header>
+<p>Press a button anywhere or use Tab and Space. Each action simulates a pending request.</p>
+<section></section>
+<p>Settle · 420 ms expansion · 37.5% corner radius · Vadivam loader-circle</p>
+</main>
+<script>
+const loader="<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 2.46A10 10 0 0 0 4.929 4.93A10 10 0 0 0 2 12a10.1 10.1 0 0 0 2.929 7.071A10.1 10.1 0 0 0 12 22c2.626 0 5.214-1.072 7.071-2.929A10.1 10.1 0 0 0 22 12a10 10 0 0 0-.46-3\"/>"
+const ink='#110f0d',ivory='#fdfcf9',linen='#f8f4ee'
+const cubic=(a,b,t)=>3*t*(1-t)**2*a+3*t*t*(1-t)*b+t**3
+function settle(x){let lo=0,hi=1;for(let i=0;i<20;i++){let t=(lo+hi)/2;if(cubic(.48,.12,t)<x)lo=t;else hi=t}return cubic(.04,1.22,(lo+hi)/2)}
+
+const palette=[
+ ['Soot','Charcoal',ink,'#1f1c1a'],['Ivory','Linen',ivory,linen],
+ ['Aster','Veil','#a684ff','#ddd6ff'],['Azure','Mist','#51a2ff','#bedbff'],
+ ['Jade','Dew','#00d492','#a4f4cf'],['Marigold','Butter','#ffb900','#fee685'],['Poppy','Petal','#ff637e','#ffccd3']]
+const clamp=x=>Math.max(0,Math.min(1,x))
+const fade=x=>clamp(x)**2*(3-2*clamp(x))
+function button(id,key,w,h,x,y,t,busy,label,reduce=false){
+const [a,b,bg,tint]=palette[id],fg=id===0?ivory:ink
+let wave=''
+if(t>=0&&t<540&&!reduce){
+const r=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))*settle(clamp(t/420))
+wave=`<rect x="${x-r}" y="${y-r}" width="${r*2}" height="${r*2}" rx="${.75*r}" fill="${tint}" opacity="${1-fade((t-310)/230)}"/>`
+}
+const end=1350
+const txt=!busy?1:1-fade((t-150)/180)+fade((t-end-32)/160)
+const spin=busy?fade((t-190)/170)*(1-fade((t-end)/140)):0
+const scale=reduce?1:.76+.24*settle(clamp((t-190)/210))
+const angle=reduce?0:360*(t-190)/820
+const blur=(id,opacity,px)=>reduce||opacity<=0||opacity>=1?'':`<filter id="${id}${key}" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="${px*(1-opacity)}"/></filter>`
+const effect=(id,opacity)=>reduce||opacity<=0||opacity>=1?'':`filter="url(#${id}${key})"`
+return `<defs>${blur('txt',txt,2)}${blur('spin',spin,1.5)}<clipPath id="c${key}"><rect width="${w}" height="${h}" rx="12"/></clipPath></defs><g clip-path="url(#c${key})"><rect width="${w}" height="${h}" fill="${bg}"/>${wave}</g><text ${effect('txt',txt)} opacity="${txt}" x="${w/2}" y="${h/2+(busy?6:5)}" fill="${fg}" font-family="Onest,Helvetica,Arial,sans-serif" font-size="${busy?18:15}" font-weight="500" text-anchor="middle">${label}</text><g ${effect('spin',spin)} opacity="${spin}"><g transform="translate(${w/2} ${h/2}) rotate(${angle}) scale(${scale}) translate(-12 -12)">${loader.replace('currentColor',fg)}</g></g>`
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+for(let i=0;i<2;i++){
+const a=document.createElement('article')
+document.querySelector('section').append(a)
+for(let j=0;j<7;j++){
+const row=document.createElement('div'),b=document.createElement('button')
+a.append(row);row.append(b)
+b.setAttribute('aria-label',palette[j][0]+' button preview')
+const target=document.createElement('span')
+target.innerHTML='<i style="background:'+palette[j][3]+'"></i>'+palette[j][1]
+row.append(target)
+const render=(x,y,t)=>b.innerHTML='<svg viewBox="0 0 216 56" aria-hidden="true">'+button(j,'p'+i+j,216,56,x,y,t,true,palette[j][0],reduced.matches)+'</svg>'
+render(0,0,-1)
+b.onclick=e=>{
+if(b.getAttribute('aria-busy')==='true')return
+b.setAttribute('aria-busy','true')
+const r=b.getBoundingClientRect(),x=e.detail?(e.clientX-r.left)*216/r.width:108,y=e.detail?(e.clientY-r.top)*56/r.height:28
+const start=performance.now(),rate=document.querySelector('#slow').checked?2:1
+function tick(now){
+const ms=(now-start)/rate
+render(x,y,ms)
+if(ms<1590)requestAnimationFrame(tick)
+else b.removeAttribute('aria-busy')
+}
+requestAnimationFrame(tick)
+}
+}
+}
+</script></html>
