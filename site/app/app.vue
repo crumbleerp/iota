@@ -1,7 +1,7 @@
 <script setup>
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
-const { pages, repo, version, start, catalog, brand } = data
+const { pages, repo, version, start, catalog } = data
 const mode = useColorMode()
 const route = useRoute()
 const drawer = ref(false)
@@ -26,7 +26,6 @@ const icons = {
     Navigation: 'map-pin',
     Overlay: 'layers',
     Pages: 'files',
-    'Design system': 'palette',
 }
 const expanded = ref(groups.filter(([, entries]) => entries.length > 1).map(([label]) => label))
 const menu = groups.map(([label, entries]) => {
@@ -61,7 +60,6 @@ const commands = groups.map(([label, entries]) => ({
 const top = [
     { label: 'Get started', to: start },
     { label: 'Components', to: catalog },
-    { label: 'Design system', to: brand },
 ]
 function shortcuts(e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
