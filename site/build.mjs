@@ -82,6 +82,7 @@ for (const [key, items] of Object.entries(grouped)) {
             const source = [meta?.getText(), node.getText()].filter(Boolean).join('\n\n')
             return {
                 value: id,
+                exportName,
                 label: name,
                 description: ts.getTextOfJSDocComment(ts.getJSDocCommentsAndTags(node)[0]?.comment),
                 source,

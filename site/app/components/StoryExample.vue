@@ -1,6 +1,28 @@
 <script setup>
 const props = defineProps({ story: Object, file: String })
 const mode = useColorMode()
+const stories = import.meta.glob('../../../src/runtime/components/*/*/*.stories.ts')
+const isolated = ref(/\/(Error|Sidebar|Drawer|Dialog|NotificationGroup|Notification|Dropdown|ContextMenu|CommandPalette)$/.test(props.file))
+const demo = shallowRef()
+async function loadStory() {
+    if (isolated.value) return
+    try {
+        const module = await stories['../../../' + props.file + '.stories.ts']()
+        const meta = module.default
+        const story = module[props.story.exportName]
+        const args = reactive({ ...meta.args, ...story.args })
+        const render = story.render ?? meta.render
+        const context = { parameters: { ...meta.parameters, ...story.parameters }, args }
+        demo.value = render ? render(args, context) : () => h(meta.component, args)
+    } catch {
+        isolated.value = true
+    }
+}
+onErrorCaptured(() => {
+    if (isolated.value) return
+    isolated.value = true
+    return false
+})
 const tab = ref('preview')
 const tabs = [
     { value: 'preview', label: 'Preview' },
@@ -10,22 +32,17 @@ const host = ref()
 const mounted = ref(false)
 const ready = ref(false)
 const height = ref(props.file.endsWith('/Error') ? 400 : 210)
-const code = computed(() => '```ts\n' + props.story.source + '\n```')
-const copied = ref(false)
-async function copy() {
-    await navigator.clipboard.writeText(props.story.source)
-    copied.value = true
-    setTimeout(() => (copied.value = false), 1300)
-}
+const code = computed(() => '```vue\n' + props.story.source + '\n```')
 let viewport, observer
 onMounted(() => {
     viewport = new IntersectionObserver(
         ([entry]) => {
             if (!entry.isIntersecting) return
             mounted.value = true
+            loadStory()
             viewport.disconnect()
         },
-        { rootMargin: '1450px 0px' },
+        { rootMargin: isolated.value ? '450px 0px' : '1200px 0px' },
     )
     viewport.observe(host.value)
 })
@@ -67,9 +84,10 @@ onBeforeUnmount(() => {
             <div class="tabs">
                 <UITabs v-model="tab" :items="tabs" :content="false" :label="story.label + ' view'" size="sm" />
             </div>
-            <div v-show="tab === 'preview'" :style="{ minHeight: height + 'px' }">
+            <div v-show="tab === 'preview'" class="canvas">
+                <component :is="demo" v-if="demo && !isolated" />
                 <iframe
-                    v-if="mounted"
+                    v-else-if="mounted && isolated"
                     :class="{ ready }"
                     :title="story.label + ' preview'"
                     :height="height"
@@ -82,19 +100,7 @@ onBeforeUnmount(() => {
                     @load="measure"
                 />
             </div>
-            <template v-if="tab === 'code'">
-                <div class="actions">
-                    <UIButton
-                        size="xs"
-                        variant="ghost"
-                        :to="'https://github.com/crumbleerp/iota/blob/main/' + file + '.stories.ts#L' + story.line"
-                        label="Source"
-                        target="_blank"
-                    />
-                    <UIButton size="xs" variant="ghost" :label="copied ? 'Copied' : 'Copy'" @click="copy" />
-                </div>
-                <UIMarkdown :value="code" />
-            </template>
+            <div v-if="tab === 'code'" class="snippet"><UIMarkdown :value="code" /></div>
         </div>
     </section>
 </template>
@@ -103,14 +109,10 @@ onBeforeUnmount(() => {
     min-width: 0;
     scroll-margin-top: 1rem;
 }
-.actions {
-    display: flex;
-    min-height: 60px;
-    padding-inline: 8px 150px;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+.snippet {
+    background: var(--ui-bg-elevated);
 }
+.snippet :deep(pre) {border:0; padding-top: 3.75rem}
 .tabs {
     position: absolute;
     z-index: 1;
@@ -124,6 +126,17 @@ onBeforeUnmount(() => {
     border-radius: calc(var(--ui-radius) * 2);
     border: 1px solid var(--ui-border);
 }
+.canvas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-height: 210px;
+    padding: 64px clamp(12px, 4%, 32px) 36px;
+    overflow: auto;
+    background: var(--ui-bg-elevated);
+}
+.canvas:has(iframe) {padding:60px 0 0}
+.canvas :deep(.story-viewport) { height: 420px; width: 100% }
 iframe {
     opacity: 0;
     display: block;
