@@ -85,7 +85,7 @@ async function copy() {
                 <div class="row">
                     <UIButton label="Replay" icon="rotate-ccw" color="primary" @click="run" /><UIButton
                         :label="copied ? 'Copied' : 'Copy CSS'"
-                        variant="outline"
+                        variant="soft" color="neutral"
                         @click="copy"
                     />
                 </div>

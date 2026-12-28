@@ -8,7 +8,7 @@ defineProps({changes:Array})
 <ol>
 <li v-for="group in changes" :key="group.tag">
 <span class="marker"><UIIcon name="package" :size="14"/></span>
-<div><header><UIBadge variant="soft" size="sm" :label="group.tag"/><time :datetime="group.date">{{group.date}}</time></header>
+<div><header><UIBadge color="neutral" variant="soft" size="sm" :label="group.tag"/><time :datetime="group.date">{{group.date}}</time></header>
 <p v-for="change in group.commits" :key="change.hash">
 <a :href="repo+'/commit/'+change.hash"><code>{{change.hash.slice(0,7)}}</code></a> — {{change.subject}}
 </p></div></li>

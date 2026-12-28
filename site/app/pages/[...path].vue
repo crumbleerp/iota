@@ -33,7 +33,7 @@ onMounted(() => {
         <div class="layout">
             <article ref="article" class="document">
                 <div class="row">
-                    <UIBadge :label="page.group" variant="soft" />
+                    <UIBadge color="neutral" :label="page.group" variant="soft" />
                     <UIButton
                         v-if="guide.file"
                         :to="repo + '/blob/main/' + guide.file + '.vue'"
@@ -59,14 +59,14 @@ onMounted(() => {
                         v-if="index"
                         :to="pages[index - 1].url"
                         :label="pages[index - 1].title"
-                        variant="outline"
+                        variant="soft" color="neutral"
                         size="sm"
                     />
                     <UIButton
                         v-if="pages[index + 1]"
                         :to="pages[index + 1].url"
                         :label="pages[index + 1].title"
-                        variant="outline"
+                        variant="soft" color="neutral"
                         size="sm"
                     />
                 </div>

@@ -39,13 +39,13 @@ const tabs = [
                 <div class="row">
                     <UIButton label="Get started" color="primary" :to="start" /><UIButton
                         label="Components"
-                        variant="outline"
+                        variant="soft" color="neutral"
                         :to="catalog"
                     />
                 </div>
             </div>
             <div class="choices">
-                <UITabs v-model="tab" :items="tabs" :content="false" label="Interactive examples" />
+                <UITabs color="primary" variant="solid" v-model="tab" :items="tabs" :content="false" label="Interactive examples" />
             </div>
             <div ref="stage">
                 <div class="panels">

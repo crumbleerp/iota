@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
             </UITransition>
             <div class="transport">
                 <div class="row">
-                    <UIBadge label="Studio sessions" variant="soft" color="primary" /><span
+                    <UIBadge label="Studio sessions" variant="soft" color="neutral" /><span
                         >0{{ index + 1 }} / 03</span
                     >
                 </div>
@@ -212,13 +212,11 @@ onBeforeUnmount(() => {
         radial-gradient(circle, #222 1%, var(--ink) 1.5% 29%, #141414 29% 31%, transparent 31%),
         repeating-radial-gradient(circle, #0006 0 1px, transparent 1px 3px),
         repeating-conic-gradient(#101014, #494951 40deg, #161618 72deg, #101014 120deg);
-    box-shadow: 0 8px 20px #0004;
 }
 .art {
     background: var(--ink);
     border-radius: 5px;
     overflow: hidden;
-    box-shadow: 4px 8px 24px #0005;
     color: white;
 }
 .art strong,

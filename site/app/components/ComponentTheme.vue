@@ -10,7 +10,7 @@ const large=computed(()=>props.theme.code.split('\n').length>7)
 <div class="frame">
 <header><b>TS</b> {{ theme.name }}</header>
 <div :class="{collapsed:large&&!open}"><UIMarkdown :value="'```ts\n'+theme.code+'\n```'"/></div>
-<footer v-if="large"><UIButton size="sm" variant="outline" :aria-expanded="open" :icon="open?'chevron-up':'chevron-down'" :label="open?'Collapse code':'Expand code'" @click="open=!open"/></footer>
+<footer v-if="large"><UIButton size="sm" variant="soft" color="neutral" :aria-expanded="open" :icon="open?'chevron-up':'chevron-down'" :label="open?'Collapse code':'Expand code'" @click="open=!open"/></footer>
 </div>
 <a :href="repo+'/blob/main/'+theme.path" target="_blank" rel="noopener">View the full theme on GitHub <UIIcon name="external-link" :size="16"/></a>
 </section>

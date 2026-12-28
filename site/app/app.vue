@@ -95,7 +95,7 @@ watch(
                         <NuxtLink to="/" aria-label="Iota home" @click="drawer = false">
                             <img class="brandmark" src="/assets/logo-light.svg" alt="Iota" />
                         </NuxtLink>
-                        <UIBadge size="xs" :label="'v' + version" variant="soft" />
+                        <UIBadge color="neutral" size="xs" :label="'v' + version" variant="soft" />
                         <div v-if="drawer" class="dismiss">
                             <UIButton
                                 icon="x"
@@ -116,7 +116,7 @@ watch(
                             :collapsed="collapsed"
                             orientation="vertical"
                             type="multiple"
-                            variant="soft"
+                            variant="solid"
                             size="sm"
                             tooltip
                             popover
@@ -126,7 +126,7 @@ watch(
                 </template>
                 <template #toolbar>
                     <div class="toolbar">
-                        <div class="desktop"><UIMenu :items="top" aria-label="Documentation sections" /></div>
+                        <div class="desktop"><UIMenu color="neutral" :items="top" aria-label="Documentation sections" /></div>
                         <div class="compact">
                             <NuxtLink to="/"
                                 ><img class="brandmark" :src="'/assets/logo-light.svg'" alt="Iota"
@@ -139,7 +139,7 @@ watch(
                                     label="Search"
                                     icon="search"
                                     :kbds="['meta', 'K']"
-                                    variant="outline"
+                                    variant="soft" color="neutral"
                                     @click="searching = true"
                                 />
                             </div>
