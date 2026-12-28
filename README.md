@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/crumbleerp/iota/main/docs/assets/header.png" alt="Iota — UI component library for Nuxt and Vue, made by Crumble and xlsft" width="100%" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/crumbleerp/iota/main/docs/assets/header.png" />
+    <img src="https://raw.githubusercontent.com/crumbleerp/iota/main/docs/assets/header.gif" alt="Iota UI components for Nuxt and Vue switching between dark and light themes" width="100%" />
+  </picture>
 </p>
 
 <h1 align="center">Iota</h1>
