@@ -165,6 +165,6 @@ writeFileSync(out + '/index.json', JSON.stringify({ pages: index, version, repo,
 console.log(pages.length, 'guides and indexes,', stories.length, 'examples')
 const assets = 'site/.cache/public'
 rmSync(assets, { recursive: true, force: true })
-for (const from of ['assets/logo.svg', 'assets/logo-light.svg', 'assets/symbol-light.svg', 'dist/storybook']) {
+for (const from of ['assets/logo.svg', 'assets/logo-light.svg', 'assets/symbol.svg', 'assets/symbol-light.svg', 'dist/storybook']) {
     cpSync(from, assets + '/' + from.replace(/^dist\//, ''), { recursive: true })
 }

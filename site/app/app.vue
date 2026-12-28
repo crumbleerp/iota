@@ -8,6 +8,10 @@ const resources = [
     { label: 'Report an issue', to: repo + '/issues/new/choose' },
     { label: 'GitHub', to: repo },
 ]
+const systemDark = useMediaQuery('(prefers-color-scheme: dark)')
+useHead(() => ({
+    link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: systemDark.value ? '/assets/symbol.svg' : '/assets/symbol-light.svg' }],
+}))
 const mode = useColorMode()
 const route = useRoute()
 const drawer = ref(false)

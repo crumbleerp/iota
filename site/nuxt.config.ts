@@ -8,6 +8,6 @@ export default defineNuxtConfig({
         experimental: { payloadExtraction: false, defaults: { nuxtLink: { prefetch: false } } },
     },
     devtools: { enabled: false },
-    app: { head: { htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/assets/symbol-light.svg' }] } },
+    app: { head: { htmlAttrs: { lang: 'en' } } },
     nitro: { prerender: { crawlLinks: false, routes: ['/', ...data.pages.map((page) => page.url)] } },
 })
