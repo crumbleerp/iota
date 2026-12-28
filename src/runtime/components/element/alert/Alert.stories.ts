@@ -102,7 +102,7 @@ export const Slots: StoryObj<typeof meta> = {
         leading: () => h(UIIcon, { name: 'folder' }),
         title: () => 'New project',
         description: () => 'Catalog is ready for review.',
-        actions: () => h(UIButton, { label: 'View docs', size: 'xs', href: 'https://ui.nuxt.com/docs/components/alert', target: '_blank' }),
+        actions: () => h(UIButton, { label: 'View docs', size: 'xs', href: '/docs/components/alert/', target: '_blank' }),
         close: ({ close }: { close: () => void }) => h(UIButton, { label: 'Dismiss', size: 'xs', variant: 'ghost', onClick: close }),
     }),
 }
