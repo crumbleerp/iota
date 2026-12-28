@@ -1,5 +1,5 @@
 import { pages } from '../.cache/content/index.json'
-const files = import.meta.glob('../.cache/content/*.json', { import: 'default' })
+const files = import.meta.glob('../.cache/content/[0-9]*.json', { import: 'default' })
 export const guideAt = (index) => files['../.cache/content/' + index + '.json']()
 export function preloadGuide(event) {
     const link = event.target.closest('a')
