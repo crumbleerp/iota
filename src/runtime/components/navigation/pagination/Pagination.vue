@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtPagination from '@nuxt/ui/components/Pagination.vue'
     import { useLocale } from '@nuxt/ui/composables/useLocale'
     import { useElementSize } from '@vueuse/core'
     import { computed, nextTick, useTemplateRef, watch } from 'vue'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtIcon from '@nuxt/ui/components/Icon.vue'
     import { Animator, type Handle } from '@xlsft/animator/vue'
     import type { Definition } from '@xlsft/animator'
     import UI_ICONS from '#build/ui/motion'

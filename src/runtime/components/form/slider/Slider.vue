@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends number | number[] = number">
+    import NuxtSlider from '@nuxt/ui/components/Slider.vue'
     import { computed, ref } from 'vue'
     import { useFieldValue } from '../../../composables/useFormModel'
     import Tooltip from '../../overlay/tooltip/Tooltip.vue'

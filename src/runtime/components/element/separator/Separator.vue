@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="Name extends UI.Icon.Name">
+    import NuxtSeparator from '@nuxt/ui/components/Separator.vue'
     import { useControlIcons } from '../../../composables/useControlIcons'
     import ControlContent from '../../internal/control-content/ControlContent.vue'
     import ControlExtras from '../../internal/control-content/ControlExtras.vue'

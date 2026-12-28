@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtModal from '@nuxt/ui/components/Modal.vue'
     import { useLocale } from '@nuxt/ui/composables/useLocale'
     import { tv } from '@nuxt/ui/utils/tv'
     import { cloneVNode } from 'vue'

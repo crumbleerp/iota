@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtFieldGroup from '@nuxt/ui/components/FieldGroup.vue'
     import { useFieldGroup } from '@nuxt/ui/composables/useFieldGroup'
     import recipe from './FieldGroup.theme'
     import type { FieldGroupProps, FieldGroupSlots } from '@nuxt/ui'

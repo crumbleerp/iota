@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T">
+    import NuxtScrollArea from '@nuxt/ui/components/ScrollArea.vue'
     import { useScroll } from '@vueuse/core'
     import type { ScrollAreaProps, ScrollAreaSlots, ScrollAreaVirtualizeOptions } from '@nuxt/ui'
 

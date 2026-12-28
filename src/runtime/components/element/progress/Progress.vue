@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtProgress from '@nuxt/ui/components/Progress.vue'
     import type { ProgressProps, ProgressSlots } from '@nuxt/ui'
 
     defineProps<{

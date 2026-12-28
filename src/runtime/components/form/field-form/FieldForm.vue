@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtFormField from '@nuxt/ui/components/FormField.vue'
     import UITitle from '../../element/title/Title.vue'
     import FieldHelp from '../../internal/field-help/FieldHelp.vue'
     import recipe from './FieldForm.theme'

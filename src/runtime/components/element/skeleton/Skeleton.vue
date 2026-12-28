@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtSkeleton from '@nuxt/ui/components/Skeleton.vue'
     import type { SkeletonProps } from '@nuxt/ui'
     import type { VNode } from 'vue'
 

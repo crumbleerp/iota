@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtChip from '@nuxt/ui/components/Chip.vue'
     import { useMotion } from '../../../composables/useMotion'
     import { CHIP_DURATION, CHIP_SAMPLES } from './Chip.const'
     import recipe from './Chip.theme'

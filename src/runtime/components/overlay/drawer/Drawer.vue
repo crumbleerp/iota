@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtDrawer from '@nuxt/ui/components/Drawer.vue'
     import { useDismissFeedback } from '../../../composables/useDismissFeedback'
     import Panel from '../../internal/panel/Panel.vue'
     import type { CardActions } from '../../element/card/Card.types'

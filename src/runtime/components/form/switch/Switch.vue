@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T = boolean, Name extends UI.Icon.Name = UI.Icon.Name">
+    import NuxtSwitch from '@nuxt/ui/components/Switch.vue'
     import { h } from 'vue'
     import { playIcons } from '../../../composables/useControlIcons'
     import { useFormModel } from '../../../composables/useFormModel'

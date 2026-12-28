@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="Name extends UI.Icon.Name">
+    import NuxtAvatar from '@nuxt/ui/components/Avatar.vue'
     import { omit, pick, resolveAs } from '@nuxt/ui/utils'
     import { createVNode, defineComponent, h, type FunctionalComponent } from 'vue'
     import { renderHint } from '../../overlay/tooltip/Tooltip.utils'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtContainer from '@nuxt/ui/components/Container.vue'
     import type { ContainerProps, ContainerSlots } from '@nuxt/ui'
 
     defineProps<{

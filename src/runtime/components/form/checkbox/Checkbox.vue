@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T = boolean, Name extends UI.Icon.Name = UI.Icon.Name">
+    import NuxtCheckbox from '@nuxt/ui/components/Checkbox.vue'
     import { playIcons } from '../../../composables/useControlIcons'
     import { useFormModel } from '../../../composables/useFormModel'
     import UITitle from '../../element/title/Title.vue'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+    import NuxtProgressGroup from '@nuxt/ui/components/ProgressGroup.vue'
     import { tv } from '@nuxt/ui/utils/tv'
     import Tooltip from '../../overlay/tooltip/Tooltip.vue'
     import Icon from '../icon/Icon.vue'

@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends CheckboxGroupItem[] = CheckboxGroupItem[], Name extends UI.Icon.Name = UI.Icon.Name">
+    import NuxtCheckboxGroup from '@nuxt/ui/components/CheckboxGroup.vue'
     import { playIcons } from '../../../composables/useControlIcons'
     import { useFormModel } from '../../../composables/useFormModel'
     import UITitle from '../../element/title/Title.vue'
