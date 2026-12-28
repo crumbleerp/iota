@@ -62,22 +62,15 @@ onMounted(() => {
                 <div v-if="guide.content" class="guide"><UIMarkdown preview :value="guide.content" /></div>
                 <ComponentTheme v-if="guide.theme" :theme="guide.theme" class="chapter" />
                 <ComponentHistory v-if="guide.changes?.length" :changes="guide.changes" class="chapter" />
-                <div class="pager">
-                    <UIButton
-                        v-if="index"
-                        :to="pages[index - 1].url"
-                        :label="pages[index - 1].title"
-                        variant="soft" color="neutral"
-                        size="sm"
-                    />
-                    <UIButton
-                        v-if="pages[index + 1]"
-                        :to="pages[index + 1].url"
-                        :label="pages[index + 1].title"
-                        variant="soft" color="neutral"
-                        size="sm"
-                    />
-                </div>
+                <nav class="pager" aria-label="Adjacent pages">
+                    <template v-for="offset in [-1,1]" :key="offset">
+                        <NuxtLink v-if="pages[index+offset]" :rel="offset<0?'prev':'next'" :to="pages[index+offset].url">
+                            <span><UIIcon :name="pages[index+offset].component?'square-stack':'terminal'" :size="18"/></span>
+                            <strong>{{pages[index+offset].title}}</strong>
+                            <p>{{pages[index+offset].description}}</p>
+                        </NuxtLink>
+                    </template>
+                </nav>
             </article>
             <aside>
                 <UITitle v-if="toc.length" title="On this page" size="sm" />
@@ -142,7 +135,15 @@ aside {
     max-height: calc(100dvh - 130px);
     overflow: auto;
 }
-.pager,
+.pager {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pager a,.catalog a {border:1px solid var(--ui-border);border-radius:12px;overflow:hidden;overflow-wrap:anywhere}
+.pager a {padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.pager a[rel=next]{grid-column:2;align-items:flex-end;text-align:right}
+.pager span{display:grid;place-items:center;border-radius:50%;background:var(--ui-bg-elevated);width:34px;height:34px;margin-bottom:16px}
+.pager p,.catalog p{margin-top:6px;color:var(--ui-text-muted);font-size:14px}
+.pager a:hover,.catalog a:hover{border-color:var(--ui-text-muted)}
+@media(max-width:640px){.pager{grid-template-columns:1fr;gap:12px}.pager a[rel=next]{grid-column:1}}
+
 .row {
     display: flex;
     justify-content: space-between;
