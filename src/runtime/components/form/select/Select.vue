@@ -76,6 +76,14 @@
     let changed = -1
 
     const methods = {
+        clearKey(event: KeyboardEvent) {
+            if (event.key !== 'Enter' && event.key !== ' ') return
+            event.preventDefault()
+            event.stopPropagation()
+            if (event.currentTarget instanceof HTMLElement) event.currentTarget.click()
+            const trigger = control.value?.inputRef ?? control.value?.triggerRef
+            trigger?.focus()
+        },
         remember(value: unknown) {
             if (!local.value) return
             const name = Array.isArray(value) ? value.at(-1) : value
@@ -170,7 +178,7 @@
                     ...content,
                     side: state.side ?? content?.side,
                 }"
-                :clear="clear"
+                :clear="clear && { role: 'button', tabindex: 0, 'aria-label': t('chatPrompt.remove'), onKeydown: methods.clearKey, ...typeof clear === 'object' && clear }"
                 :items="results"
                 :create-item="create && onCreate && term?.trim() && !loading ? 'always' : false"
                 @create="onCreate?.($event.trim())"
@@ -282,7 +290,7 @@
                             <template #trailing>
                                 <TagsInputItemDelete as-child>
                                     <slot name="tags-item-delete" v-bind="scope">
-                                        <UIIcon compact :name="deleteIcon ?? 'x'" size="1em" :label="methods.resolveLabel(scope.item)" />
+                                        <UIIcon compact :name="deleteIcon ?? 'x'" size="1em" :label="t('chatPrompt.remove') + ' ' + methods.resolveLabel(scope.item)" />
                                     </slot>
                                 </TagsInputItemDelete>
                             </template>
