@@ -59,17 +59,19 @@ const playing = ref(false)
 const failed = ref(false)
 const clock = (value) => Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2, '0')
 watch(volume, (value) => {
-    audio.value.volume = value / 100
+    if (audio.value) audio.value.volume = value / 100
 })
 function pause() {
     audio.value?.pause()
     playing.value = false
 }
 async function play() {
+    const player = audio.value
+    if (!player) return
     failed.value = false
-    audio.value.volume = volume.value / 100
+    player.volume = volume.value / 100
     try {
-        await audio.value.play()
+        await player.play()
     } catch (error) {
         if (error.name !== 'AbortError') failed.value = true
     }
@@ -83,6 +85,7 @@ function select(next, resume = playing.value) {
     })
 }
 function seek(value) {
+    if (!audio.value) return
     position.value = value
     audio.value.currentTime = value
 }
@@ -98,7 +101,7 @@ onBeforeUnmount(pause)
             @play="playing = true"
             @pause="playing = false"
             @ended="select(index + 1, true)"
-            @timeupdate="position = audio.currentTime"
+            @timeupdate="position = $event.currentTarget.currentTime"
         />
         <div class="player">
             <div class="sleeve" :style="{ '--ink': track.tint }">
