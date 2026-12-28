@@ -11,7 +11,6 @@
 @import "../../components/element/transition/Transition.css";
 
 @source "../../components/**/*.{vue,ts}";
-@source not "../../components/**/*.stories.ts";
 @source "../../composables/**/*.ts";
 @source "../../ui.theme.ts";
 
