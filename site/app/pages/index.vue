@@ -1,10 +1,10 @@
 <script setup>
-import { pages, start, catalog } from '../../.cache/content/index.json'
+import { start, catalog } from '../../.cache/content/index.json'
 import ava from '../../../docs/banner/app/avatars/1494790108377-be9c29b29330.jpg?inline'
 import jo from '../../../docs/banner/app/avatars/1507003211169-0a1dd7228f2d.jpg?inline'
 import max from '../../../docs/banner/app/avatars/1531123897727-8f129e1688ce.jpg?inline'
-const count = pages.filter((page) => page.component).length
-const description = `Buttons ripple where you press. Dialogs settle into place. Iota gives you ${count} components for Nuxt and Vue with a shared motion system, so your whole app moves in sync.`
+const description =
+    'Iota is a motion-first UI library for Nuxt and Vue. Give your product a distinctive rhythm and a tactile feel without building a design system from scratch.'
 useSeoMeta({ title: 'Iota · UI you can feel', description, ogDescription: description })
 const people = { 'Ava Lee': ava, 'Jo Wu': jo, 'Max Day': max }
 const stages = ['Backlog', 'In progress', 'Done']
