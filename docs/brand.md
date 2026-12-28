@@ -13,3 +13,12 @@ The logo uses a 135 × 50 frame. The 23 × 23 symbol sits at the right edge of a
 (900) and the wordmark uses Unbounded Medium (500) at 40 px with −3% tracking.
 
 Scale the artwork uniformly. Use the standalone symbol for compact placements.
+
+## Repository banner
+
+The [2000 × 700 banner](assets/header.png) pairs the notification settings template
+with its preview. The background uses Clarity’s BackgroundGlow GLSL shader
+at 92 seconds, rendered at 2240 × 1560 and cropped from (100, 440).
+The color grade follows Flow. Panel labels use Google Sans at 20 px and
+source code uses Google Sans Code at 18 px. Keep the original Crumble and
+xlsft credit at (48, 593).

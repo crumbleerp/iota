@@ -1,9 +1,8 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo.svg">
-    <img src="assets/logo-light.svg" alt="Iota" width="135" height="50">
-  </picture>
+  <img src="docs/assets/header.png" alt="Iota — UI component library for Nuxt and Vue, made by Crumble and xlsft" width="100%" />
 </p>
+
+<h1 align="center">Iota</h1>
 
 <p align="center">A UI kit for Nuxt and Vue.</p>
 
