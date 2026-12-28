@@ -88,7 +88,8 @@ onBeforeUnmount(() => {
 </script>
 <template>
     <section ref="host" :id="story.value" class="example">
-        <UITitle as="h2" :title="story.label" :description="story.description" size="md" />
+        <h2 class="section-title">{{ story.label }}</h2>
+        <UIMarkdown v-if="story.description" :value="story.description" />
         <div class="surface">
             <div class="canvas">
                 <component :is="demo" v-if="demo && !isolated" />
@@ -112,6 +113,9 @@ onBeforeUnmount(() => {
 </template>
 <style scoped>
 .example {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
     min-width: 0;
     scroll-margin-top: 1rem;
 }
@@ -126,7 +130,7 @@ onBeforeUnmount(() => {
 }
 .surface {
     position: relative;
-    margin-top: 12px;
+
     overflow: hidden;
     border-radius: calc(var(--ui-radius) * 2);
     border: 1px solid var(--ui-border);

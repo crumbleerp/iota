@@ -29,7 +29,7 @@ onMounted(() => {
 <template>
     <UIContainer>
         <div class="layout">
-            <article ref="article">
+            <article ref="article" class="document">
                 <div class="row">
                     <UIBadge :label="page.group" variant="soft" />
                     <UIButton
@@ -92,6 +92,25 @@ onMounted(() => {
     </UIContainer>
 </template>
 <style scoped>
+.document :deep(.guide > article), .document :deep(.example > article) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    font-size: 1rem;
+    line-height: 1.625;
+}
+.document :deep(.guide > article > *), .document :deep(.example > article > *) { margin-block: 0; }
+.document :deep(.guide > article > :is(h2,h3)), .document :deep(.section-title) {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+    font-weight: 650;
+    scroll-margin-top: 24px;
+}
+.document :deep(.guide > article > h3) { font-size: 1.25rem; }
+.document :deep(.guide > article > :is(h2,h3):not(:first-child)), .document > :is(.guide,.example,.chapter,.pager) { margin-top: 24px; }
+.document :deep(.guide > article > :is(h2,h3):first-child) { margin-top: 0; }
+
 .layout {
     max-width: 1110px;
     margin: auto;
@@ -100,9 +119,9 @@ onMounted(() => {
     gap: 4vw;
     padding: 40px 0 72px;
 }
-article {
+.document {
     display: grid;
-    gap: 20px;
+    gap: 16px;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
 }
