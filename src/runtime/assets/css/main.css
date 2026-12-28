@@ -376,10 +376,6 @@
         &:focus:has(~ [data-slot="caret"]),
         :has(~ [data-slot="caret"]) > &:focus {
             caret-color: transparent;
-
-            &::placeholder {
-                color: transparent;
-            }
         }
     }
 
