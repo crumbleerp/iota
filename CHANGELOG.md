@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8
+
+- Markdown tables now preserve whole words on narrow screens and scroll inside their own viewport.
+
 ## 0.2.7
 
 - Keep the visible revision in view when a virtual ScrollArea changes column count.
