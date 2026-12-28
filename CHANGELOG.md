@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Field keeps the placeholder visible with a custom caret and preserves highlighted border colors in dark mode across text and date inputs.
+
 ## 0.2.4
 
 - Datetime distributes space using the natural widths of the date and time, keeping the year visible in compact layouts.
