@@ -126,7 +126,7 @@ watch(
                 </template>
                 <template #toolbar>
                     <div class="toolbar">
-                        <div class="desktop"><UIMenu color="neutral" :items="top" aria-label="Documentation sections" /></div>
+                        <div class="desktop"><UIMenu color="neutral" variant="solid" :items="top" aria-label="Documentation sections" /></div>
                         <div class="compact">
                             <NuxtLink to="/"
                                 ><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota"
