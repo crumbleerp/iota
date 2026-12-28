@@ -1,5 +1,5 @@
 <script setup>
-import { start, catalog } from '../../.cache/content/index.json'
+import { start } from '../../.cache/content/index.json'
 const description =
     'Iota is a motion-first UI library for Nuxt and Vue. Give your product a distinctive rhythm and a tactile feel without building a design system from scratch.'
 useSeoMeta({
@@ -34,18 +34,9 @@ const tabs = [
     <UIContainer>
         <div class="home">
             <div class="intro">
-                <div>
-                    <h1>UI you can feel</h1>
-                    <p>{{ description }}</p>
-                </div>
-                <div class="row">
-                    <UIButton label="Get started" color="neutral" :to="start" /><UIButton
-                        label="Components"
-                        variant="soft"
-                        color="neutral"
-                        :to="catalog"
-                    />
-                </div>
+                <h1>UI you can feel</h1>
+                <UIButton label="Get started" color="neutral" :to="start" />
+                <p>{{ description }}</p>
             </div>
             <div ref="stage">
                 <UICard variant="soft" separator :theme="{ header: 'py-3 sm:py-3' }">
@@ -85,10 +76,10 @@ const tabs = [
     container-type: inline-size;
 }
 .intro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 12px 20px;
     margin-bottom: 32px;
 }
 h1 {
@@ -98,8 +89,8 @@ h1 {
     line-height: 1.12;
 }
 p {
-    margin-top: 12px;
-    max-width: 560px;
+    grid-column: 1 / -1;
+    max-width: 760px;
     text-wrap: balance;
     font-size: 16px;
     color: var(--ui-text-muted);
@@ -117,13 +108,13 @@ p {
     align-items: center;
     justify-content: space-between;
 }
-.intro .row {
-    flex-shrink: 0;
-}
-@container (max-width: 740px) {
+@container (max-width: 480px) {
     .intro {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+    .intro p {
+        grid-row: 2;
     }
 }
 @container (max-width: 410px) {
@@ -132,9 +123,6 @@ p {
     }
     .choices {
         justify-content: center;
-    }
-    .intro .row {
-        flex-wrap: wrap;
     }
 }
 </style>
