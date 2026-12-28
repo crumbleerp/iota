@@ -27,7 +27,7 @@ onBeforeUnmount(() => observer?.disconnect())
 const tabs = [
     { label: 'Player', value: 'player' },
     { label: 'Flights', value: 'flights' },
-    { label: 'Motion', value: 'motion' },
+    { label: 'Editor', value: 'editor' },
 ]
 </script>
 <template>
@@ -53,7 +53,7 @@ const tabs = [
                         <KeepAlive>
                             <RecordPlayer v-if="tab === 'player'" />
                             <FlightPass v-else-if="tab === 'flights'" />
-                            <MotionStudy v-else />
+                            <PhotoStudio v-else />
                         </KeepAlive>
                     </UITransition>
                 </div>
