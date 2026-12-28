@@ -1,5 +1,5 @@
 <script setup>
-import { useEventListener, useResizeObserver } from '@vueuse/core'
+import { useScroll, useResizeObserver } from '@vueuse/core'
 import { guideAt } from '../guides'
 import { pages, repo, catalog } from '../../.cache/content/index.json'
 const route = useRoute()
@@ -36,7 +36,7 @@ function updateSection() {
     const section = atEnd ? sections.at(-1) : sections.findLast(el => el.getBoundingClientRect().top <= top)
     active.value = '#' + (section ?? sections[0]).id
 }
-useEventListener(viewport, 'scroll', updateSection, { passive: true })
+const { isScrolling } = useScroll(viewport, { onScroll: updateSection })
 useResizeObserver(article, updateSection)
 watch(active, (hash) => {
     const list = outline.value?.querySelector('.toc-list')
@@ -54,8 +54,8 @@ onMounted(() => {
     })
     sections = toc.map(item => article.value.querySelector(item.to)).filter(Boolean)
     const target = sections.find(el => '#' + el.id === route.hash)
-    if (target) target.scrollIntoView()
-    else viewport.value?.scrollTo(0, 0)
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else viewport.value?.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     updateSection()
 })
 </script>
@@ -76,7 +76,7 @@ onMounted(() => {
                 </div>
                 <h1>{{ page.title }}</h1>
                 <UIMarkdown preview v-if="guide.intro" :value="guide.intro" />
-                <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" />
+                <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" :scrolling="isScrolling" />
                 <template v-if="page.url === catalog">
                     <section v-for="[name, entries] in groups" :key="name" class="chapter" :id="name.toLowerCase()">
                         <h2 class="section-title"><a :href="'#' + name.toLowerCase()">{{ name }}</a></h2>

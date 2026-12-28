@@ -100,7 +100,7 @@ watch(
                 v-model:collapsed="collapsed"
                 :breakpoint="touch ? 640 : 0"
                 storage-key="iota-docs-sidebar"
-                :theme="{ content: 'overflow-y-auto', page: 'flex-auto overflow-visible' }"
+                :theme="{ content: 'overflow-y-auto motion-safe:scroll-smooth', page: 'flex-auto overflow-visible' }"
                 resizable
             >
                 <template #header>

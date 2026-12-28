@@ -1,7 +1,7 @@
 <script setup>
 import { example } from '../example'
 const sample = shallowRef()
-const props = defineProps({ story: Object, file: String })
+const props = defineProps({ story: Object, file: String, scrolling: Boolean })
 const mode = useColorMode()
 const stories = import.meta.glob('../../../src/runtime/components/*/*/*.stories.ts')
 const isolated = ref(props.file.endsWith('/NotificationGroup') || props.story.exportName === 'WithinErrorPage')
@@ -46,13 +46,18 @@ const ready = ref(false)
 const height = ref(props.file.endsWith('/Error') ? 400 : 210)
 const code = computed(() => '```vue\n' + (sample.value?.() ?? props.story.source) + '\n```')
 let viewport, observer, pending
+const nearby = ref(false)
+// Keep unloaded examples at their reserved height during anchor navigation.
+watchEffect(() => {
+    if (mounted.value || !nearby.value || props.scrolling) return
+    mounted.value = true
+    viewport.disconnect()
+    loadStory()
+})
 onMounted(() => {
     viewport = new IntersectionObserver(
         ([entry]) => {
-            if (!entry.isIntersecting) return
-            mounted.value = true
-            loadStory()
-            viewport.disconnect()
+            nearby.value = entry.isIntersecting
         },
         { rootMargin: isolated.value ? '0px' : '750px 0px' },
     )
