@@ -4,7 +4,7 @@ const sample = shallowRef()
 const props = defineProps({ story: Object, file: String, scrolling: Boolean })
 const mode = useColorMode()
 const stories = import.meta.glob('../../../src/runtime/components/*/*/*.stories.ts')
-const isolated = ref(props.file.endsWith('/NotificationGroup') || props.story.exportName === 'WithinErrorPage')
+const isolated = ref(props.file.endsWith('/NotificationGroup'))
 const demo = shallowRef()
 async function loadStory() {
     if (isolated.value) return
