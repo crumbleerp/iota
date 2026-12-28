@@ -116,9 +116,9 @@ watch(
                             size="sm"
                             @click="drawer = false"
                         >
-                            <span class="wordmark"><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" /></span>
+                            <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
                         </UIButton>
-                        <UIBadge color="neutral" size="xs" :label="'v' + version" variant="soft" />
+                        <UIBadge color="neutral" size="sm" :label="'v' + version" variant="soft" />
                         <div v-if="drawer" class="dismiss">
                             <UIButton
                                 icon="x"
@@ -207,11 +207,11 @@ watch(
                     <footer class="site-footer">
                         <UISeparator decorative />
                         <div class="row footer-links">
-                            <div class="row identity">
+                            <div class="row">
                                 <UIButton to="/" aria-label="Iota home" color="neutral" variant="ghost" size="sm">
-                                    <span class="wordmark"><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" /></span>
+                                    <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
                                 </UIButton>
-                                <span class="text-sm text-muted">v{{ version }}</span>
+                                <span class="text-base text-muted">v{{ version }}</span>
                             </div>
                             <nav class="row" aria-label="Project links">
                                 <UIButton
@@ -279,23 +279,11 @@ watch(
 .navigation {
     padding: 0 6px 12px;
 }
-.identity {
-    align-items: baseline;
-}
-.wordmark {
-    font-size: 0;
-    line-height: 0;
-}
-.wordmark .brandmark {
-    display: inline;
-    /* The wordmark baseline is at y=40 in the 135 × 50 viewBox. */
-    vertical-align: calc(-60px * 10 / 135);
-}
 .dismiss {
-    align-self: center;
     margin-left: auto;
 }
 .brandmark {
+    margin-bottom: 2px;
     width: 60px;
 }
 .dark .brandmark {
