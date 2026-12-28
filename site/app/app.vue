@@ -92,9 +92,17 @@ watch(
             >
                 <template #header>
                     <div class="row identity">
-                        <NuxtLink to="/" aria-label="Iota home" @click="drawer = false">
+                        <UIButton
+                            to="/"
+                            aria-label="Iota home"
+                            color="neutral"
+                            variant="ghost"
+                            size="sm"
+                            :theme="{ base: 'p-1' }"
+                            @click="drawer = false"
+                        >
                             <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
-                        </NuxtLink>
+                        </UIButton>
                         <UIBadge color="neutral" size="xs" :label="'v' + version" variant="soft" />
                         <div v-if="drawer" class="dismiss">
                             <UIButton
@@ -136,9 +144,17 @@ watch(
                             />
                         </div>
                         <div class="compact">
-                            <NuxtLink to="/"
-                                ><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota"
-                            /></NuxtLink>
+                            <UIButton
+                                to="/"
+                                aria-label="Iota home"
+                                color="neutral"
+                                variant="ghost"
+                                size="sm"
+                                :theme="{ base: 'p-1' }"
+                                @click="drawer = false"
+                            >
+                                <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
+                            </UIButton>
                         </div>
                         <div class="row">
                             <div class="desktop">
@@ -203,7 +219,7 @@ watch(
     justify-content: space-between;
 }
 .identity {
-    padding-inline-start: 4px;
+    gap: 4px;
 }
 .navigation {
     padding: 0 6px 12px;
