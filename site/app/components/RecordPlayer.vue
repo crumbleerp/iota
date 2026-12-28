@@ -1,4 +1,5 @@
 <script setup>
+import { useMotion } from '../../../src/runtime/composables/useMotion'
 import song0 from '../media/city-nights.mp3'
 import cover0 from '../media/city-nights.jpg'
 import song1 from '../media/night-train.mp3'
@@ -50,6 +51,33 @@ const tracks = [
     },
 ]
 const index = ref(0)
+const artwork = ref()
+const motion = useMotion()
+const visibleCover = ref(0)
+const previousCover = ref(-1)
+let coverAnimation
+async function showCover(target, direction) {
+    const image = artwork.value?.children[target]
+    if (!image) return
+    try {
+        await image.decode()
+    } catch {
+        if (!image.naturalWidth) return
+    }
+    if (target !== index.value || !artwork.value || target === visibleCover.value) return
+    // Keep the last opaque cover below the incoming one, even on a slow connection.
+    previousCover.value = visibleCover.value
+    visibleCover.value = target
+    coverAnimation?.cancel()
+    coverAnimation = motion.animate(
+        image,
+        [
+            { transform: 'translateX(' + direction * 12 + '%)', opacity: 0 },
+            { transform: 'translateX(0)', opacity: 1 },
+        ],
+        { easing: getComputedStyle(image).getPropertyValue('--ease-collapse').trim() || 'ease-out' },
+    )
+}
 const track = computed(() => tracks[index.value])
 const duration = computed(() => track.value.duration)
 const position = ref(0)
@@ -77,7 +105,9 @@ async function play() {
     }
 }
 function select(next, resume = playing.value) {
+    const direction = Math.sign(next - index.value)
     index.value = (next + tracks.length) % tracks.length
+    showCover(index.value, direction)
     position.value = 0
     failed.value = false
     nextTick(() => {
@@ -106,16 +136,17 @@ onBeforeUnmount(pause)
         <div class="player">
             <div class="sleeve" :style="{ '--ink': track.tint }">
                 <div class="disc" :class="{ playing }"></div>
-                <UITransition variant="blur">
+                <div ref="artwork" class="art">
                     <img
-                        class="art"
-                        :key="index"
-                        :src="covers[index]"
-                        :alt="track.album + ' by ' + track.artist"
+                        v-for="(cover, i) in covers"
+                        :key="cover"
+                        :src="cover"
+                        :alt="i === visibleCover ? tracks[i].album + ' by ' + tracks[i].artist : ''"
+                        :class="{ current: i === visibleCover, previous: i === previousCover }"
                         width="700"
                         height="700"
                     />
-                </UITransition>
+                </div>
             </div>
             <div class="transport">
                 <div class="row">
@@ -225,7 +256,23 @@ onBeforeUnmount(pause)
         repeating-radial-gradient(circle, #0006 0 1px, transparent 1px 3px),
         repeating-conic-gradient(#101014, #494951 40deg, #161618 72deg, #101014 120deg);
 }
+.art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+}
+.art .current,
+.art .previous {
+    visibility: visible;
+}
+.art .current {
+    z-index: 1;
+}
 .art {
+    overflow: hidden;
+    isolation: isolate;
     width: 100%;
     height: 100%;
     border: 1px solid var(--ui-border);
