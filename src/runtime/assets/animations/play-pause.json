@@ -1,0 +1,67 @@
+{
+    "default": "play",
+    "active": "pause",
+    "states": {
+        "play": {},
+        "pause": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M9 4.5C7.1 4.5 6.8 6.4 6.8 12C6.8 17.6 7.1 19.5 9 19.5C9 19.5 9 19.5 9 19.5L9 19.5M9 4.5L9 4.5M9 4.5C10.6 4.5 13.7 7 15 8.1C17 9.7 18.05 10.6 18.05 12C18.05 13.4 17 14.3 15 15.9C13.7 17 10.6 19.5 9 19.5L9 19.5M9 4.5L9 4.5",
+            "endD": "M9 5.5C9 3.5 5 3.5 5 5.5C5 10 5 15 5 18.5C5 20.5 9 20.5 9 18.5L9 12M9 5.5L9 12M15 5.5C15 3.5 19 3.5 19 5.5C19 7 19 10 19 12C19 14 19 17 19 18.5C19 20.5 15 20.5 15 18.5L15 12M15 5.5L15 12",
+            "actions": {
+                "play": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1.25px)"
+                        },
+                        {
+                            "transform": "translateX(-0.2375px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "pause": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.84)",
+                            "strokeWidth": 2.380952380952381
+                        },
+                        {
+                            "transform": "scale(1.06)",
+                            "strokeWidth": 1.8867924528301885
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            },
+            "origin": "12px 12px"
+        }
+    ],
+    "impact": {}
+}

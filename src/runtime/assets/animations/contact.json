@@ -1,0 +1,37 @@
+{
+    "source": "vadivam:contact",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "d": "M8 2a4.47 4.47 0 0 1 0 4m4-4a4.47 4.47 0 0 1 0 4m4-4a4.47 4.47 0 0 1 0 4"
+        },
+        {
+            "d": "M9.5 12a2.5 2.5 0 1 1 5 0a2.5 2.5 0 0 1-5 0",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "transform": "translateY(0.55px)"
+                    },
+                    {
+                        "transform": "translateY(-0.5px)"
+                    },
+                    {
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M17 22c-.357-6-9.64-6-10 0"
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "default": "short",
+    "active": "tall",
+    "states": {
+        "short": {},
+        "tall": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M2 15c0 .929 0 1.393.051 1.783a6 6 0 0 0 5.166 5.166C7.607 22 8.07 22 9 22h6c.929 0 1.393 0 1.783-.051a6 6 0 0 0 5.166-5.166C22 16.393 22 15.93 22 15v-3.4c0-3.36 0-5.04-.654-6.324a6 6 0 0 0-2.622-2.622C17.44 2 15.76 2 12.4 2h-.8c-3.36 0-5.04 0-6.324.654a6 6 0 0 0-2.622 2.622C2 6.56 2 8.24 2 11.6z"
+        },
+        {
+            "d": "M2 15H22M9 10Q11 9 12 7Q13 9 15 10",
+            "endD": "M2 12H22M9 5Q11 6 12 8Q13 6 15 5",
+            "actions": {
+                "short": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 15H22M9 10Q11 9 12 7Q13 9 15 10\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 13.56H22M9 7.6Q11 7.56 12 7.48Q13 7.56 15 7.6\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 15H22M9 10Q11 9 12 7Q13 9 15 10\")"
+                        }
+                    ]
+                },
+                "tall": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 12H22M9 5Q11 6 12 8Q13 6 15 5\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 13.11H22M9 6.85Q11 7.11 12 7.63Q13 7.11 15 6.85\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 12H22M9 5Q11 6 12 8Q13 6 15 5\")"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

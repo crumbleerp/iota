@@ -1,0 +1,93 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "deleting": {
+            "loop": true
+        },
+        "deleted": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M5.6 8.706s-.252 6.219.445 9.227C6.73 20.89 7.8 22 10.741 22h2.518c2.941 0 4.012-1.11 4.697-4.067c.697-3.008.444-9.227.444-9.227"
+        },
+        {
+            "d": "M13.6 10.367a26.8 26.8 0 0 1 0 6.537m-3.2-6.536a26.8 26.8 0 0 0 0 6.536",
+            "show": [
+                "idle",
+                "deleting"
+            ]
+        },
+        {
+            "d": "M4 6h16M8.923 6c0-5.313 6.154-5.313 6.154 0",
+            "origin": "4px 6px",
+            "motion": {
+                "duration": 440,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "transform": "rotate(-5.5deg)"
+                    },
+                    {
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "transform": "rotate(-1.4deg)"
+                    },
+                    {
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M8.4 14l2.448 2.268q2.772 -3.564 4.752 -4.716",
+            "draw": 12,
+            "show": [
+                "deleted"
+            ]
+        },
+        {
+            "d": "M9.552 11.552l4.896 4.896m-4.896 0l4.896 -4.896",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "deleting": {
+            "duration": 360,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateY(0px)"
+                },
+                {
+                    "transform": "translateY(0.64px)"
+                },
+                {
+                    "transform": "translateY(-0.1152px)"
+                },
+                {
+                    "transform": "translateY(0px)"
+                }
+            ]
+        }
+    }
+}

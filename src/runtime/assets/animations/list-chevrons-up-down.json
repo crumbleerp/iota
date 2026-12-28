@@ -1,0 +1,74 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M3 6H11M3 12H11M3 18H11"
+        },
+        {
+            "d": "M14.5 6.5Q16.8 5.3 18 3Q19.2 5.3 21.5 6.5M14.5 17.5Q16.8 18.7 18 21Q19.2 18.7 21.5 17.5",
+            "endD": "M14.5 6Q16.8 7.2 18 9.5Q19.2 7.2 21.5 6M14.5 18Q16.8 16.8 18 14.5Q19.2 16.8 21.5 18",
+            "origin": "18px 12px",
+            "actions": {
+                "expand-all": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(0.94)",
+                            "strokeWidth": 2.127659574468085
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                },
+                "collapse-all": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.81)",
+                            "strokeWidth": 2.4691358024691357
+                        },
+                        {
+                            "transform": "scale(1.04)",
+                            "strokeWidth": 1.923076923076923
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "expand-all",
+    "states": {
+        "expand-all": {},
+        "collapse-all": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "collapse-all"
+}

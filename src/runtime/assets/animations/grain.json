@@ -1,0 +1,245 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M5 4h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(-1px, -1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M12 3h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 47,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M18 5h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 94,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(-1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M3 10h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 141,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(1px, -1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M9 9h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 28,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(-1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M15 10h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 75,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M21 11h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 122,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(-1px, -1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M5 16h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 9,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M12 15h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 56,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(-1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M18 17h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 103,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(1px, -1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M9 21h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 150,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(-1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M15 21h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 37,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translate(1px, 1px)",
+                        "opacity": 0.38
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        }
+    ]
+}

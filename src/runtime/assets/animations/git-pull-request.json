@@ -1,0 +1,136 @@
+{
+    "default": "draft",
+    "active": "ready",
+    "states": {
+        "draft": {},
+        "ready": {
+            "end": true
+        },
+        "merged": {
+            "end": true
+        },
+        "closed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M5 22V8a3 3 0 1 1 0-6a3 3 0 0 1 0 6M16 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0"
+        },
+        {
+            "d": "M19 4L19 5Q19 5.5 19 6M19 10V12",
+            "endD": "M11.5 5L15 5Q19 5 19 9M19 9V16",
+            "show": [
+                "draft",
+                "ready"
+            ],
+            "actions": {
+                "draft": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.7px)"
+                        },
+                        {
+                            "transform": "translateY(-0.126px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "ready": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.7px)"
+                        },
+                        {
+                            "transform": "translateY(0.126px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16 19C10.553 19 5 13.719 5 8",
+            "show": [
+                "merged"
+            ],
+            "draw": 19,
+            "actions": {
+                "merged": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M15.5 3.5l7 7m0-7-7 7",
+            "show": [
+                "closed"
+            ],
+            "actions": {
+                "closed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.4px)"
+                        },
+                        {
+                            "transform": "translateX(0.4px)"
+                        },
+                        {
+                            "transform": "translateX(-0.192px)"
+                        },
+                        {
+                            "transform": "translateX(0.096px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

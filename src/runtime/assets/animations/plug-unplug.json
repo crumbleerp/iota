@@ -1,0 +1,280 @@
+{
+    "default": "connected",
+    "active": "unplugged",
+    "states": {
+        "connected": {},
+        "connecting": {
+            "loop": true,
+            "end": true
+        },
+        "unplugged": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M2 22L6.8 17.2M8.5 8.5L15.5 15.5C12.5 18.5 9.8 20.2 6.8 17.2C3.8 14.2 5.5 11.5 8.5 8.5",
+            "endD": "M2 22L4.8 19.2M5.5 11.5L12.5 18.5C10 21 7.6 22 4.8 19.2C2 16.4 3 14 5.5 11.5",
+            "cycles": {
+                "connecting": {
+                    "duration": 960,
+                    "delay": 300,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M2 22L4.8 19.2M5.5 11.5L12.5 18.5C10 21 7.6 22 4.8 19.2C2 16.4 3 14 5.5 11.5\")"
+                        },
+                        {
+                            "offset": 0.46,
+                            "transform": "none",
+                            "d": "path(\"M2.0 22.0L5.48 18.52M6.52 10.48L13.52 17.48C10.85 20.15 8.348 21.388 5.48 18.52C2.612 15.652 3.85 13.15 6.52 10.48\")"
+                        },
+                        {
+                            "offset": 0.6,
+                            "transform": "none",
+                            "d": "path(\"M2.0 22.0L5.48 18.52M6.52 10.48L13.52 17.48C10.85 20.15 8.348 21.388 5.48 18.52C2.612 15.652 3.85 13.15 6.52 10.48\")"
+                        },
+                        {
+                            "offset": 0.92,
+                            "transform": "none",
+                            "d": "path(\"M2 22L4.8 19.2M5.5 11.5L12.5 18.5C10 21 7.6 22 4.8 19.2C2 16.4 3 14 5.5 11.5\")"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M2 22L4.8 19.2M5.5 11.5L12.5 18.5C10 21 7.6 22 4.8 19.2C2 16.4 3 14 5.5 11.5\")"
+                        }
+                    ],
+                    "d": "M2 22L4.8 19.2M5.5 11.5L12.5 18.5C10 21 7.6 22 4.8 19.2C2 16.4 3 14 5.5 11.5"
+                }
+            },
+            "actions": {
+                "connected": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.74px)"
+                        },
+                        {
+                            "transform": "translateX(-0.1406px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "unplugged": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.72px)"
+                        },
+                        {
+                            "transform": "translateX(0.1368px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M22 2L17.2 6.8M15.5 15.5L8.5 8.5C11.5 5.5 14.2 3.8 17.2 6.8C20.2 9.8 18.5 12.5 15.5 15.5",
+            "endD": "M22 2L19.2 4.8M18.5 12.5L11.5 5.5C14 3 16.4 2 19.2 4.8C22 7.6 21 10 18.5 12.5",
+            "cycles": {
+                "connecting": {
+                    "duration": 960,
+                    "delay": 300,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M22 2L19.2 4.8M18.5 12.5L11.5 5.5C14 3 16.4 2 19.2 4.8C22 7.6 21 10 18.5 12.5\")"
+                        },
+                        {
+                            "offset": 0.46,
+                            "transform": "none",
+                            "d": "path(\"M22.0 2.0L18.52 5.48M17.48 13.52L10.48 6.52C13.15 3.85 15.652 2.612 18.52 5.48C21.388 8.348 20.15 10.85 17.48 13.52\")"
+                        },
+                        {
+                            "offset": 0.6,
+                            "transform": "none",
+                            "d": "path(\"M22.0 2.0L18.52 5.48M17.48 13.52L10.48 6.52C13.15 3.85 15.652 2.612 18.52 5.48C21.388 8.348 20.15 10.85 17.48 13.52\")"
+                        },
+                        {
+                            "offset": 0.92,
+                            "transform": "none",
+                            "d": "path(\"M22 2L19.2 4.8M18.5 12.5L11.5 5.5C14 3 16.4 2 19.2 4.8C22 7.6 21 10 18.5 12.5\")"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M22 2L19.2 4.8M18.5 12.5L11.5 5.5C14 3 16.4 2 19.2 4.8C22 7.6 21 10 18.5 12.5\")"
+                        }
+                    ],
+                    "d": "M22 2L19.2 4.8M18.5 12.5L11.5 5.5C14 3 16.4 2 19.2 4.8C22 7.6 21 10 18.5 12.5"
+                }
+            },
+            "actions": {
+                "connected": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.74px)"
+                        },
+                        {
+                            "transform": "translateX(0.1406px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "unplugged": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.72px)"
+                        },
+                        {
+                            "transform": "translateX(-0.1368px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M10.3 10.3L10.3 10.3M13.7 13.7L13.7 13.7",
+            "endD": "M7.3 13.3L9.7 10.9M10.7 16.7L13.1 14.3",
+            "cycles": {
+                "connecting": {
+                    "duration": 960,
+                    "delay": 300,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M7.3 13.3L9.7 10.9M10.7 16.7L13.1 14.3\")"
+                        },
+                        {
+                            "offset": 0.46,
+                            "transform": "none",
+                            "d": "path(\"M8.32 12.28L9.904 10.696M11.72 15.68L13.304 14.096\")"
+                        },
+                        {
+                            "offset": 0.6,
+                            "transform": "none",
+                            "d": "path(\"M8.32 12.28L9.904 10.696M11.72 15.68L13.304 14.096\")"
+                        },
+                        {
+                            "offset": 0.92,
+                            "transform": "none",
+                            "d": "path(\"M7.3 13.3L9.7 10.9M10.7 16.7L13.1 14.3\")"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M7.3 13.3L9.7 10.9M10.7 16.7L13.1 14.3\")"
+                        }
+                    ],
+                    "d": "M7.3 13.3L9.7 10.9M10.7 16.7L13.1 14.3"
+                }
+            }
+        },
+        {
+            "d": "M3 3L7 7M7 3L3 7",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "connecting": {
+            "duration": 380,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                },
+                {
+                    "transform": "scale(0.91)",
+                    "strokeWidth": 2.1978021978021975
+                },
+                {
+                    "transform": "scale(1.015)",
+                    "strokeWidth": 1.9704433497536948
+                },
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                }
+            ]
+        }
+    }
+}

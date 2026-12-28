@@ -1,0 +1,38 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M2 12a10 10 0 0 1 20 0c0 2.626-1.072 5.214-2.929 7.071A10.1 10.1 0 0 1 12 22a10.1 10.1 0 0 1-7.071-2.929A10.1 10.1 0 0 1 2 12"
+        },
+        {
+            "d": "M12 13V7M12 17v-.556",
+            "motion": {
+                "duration": 330,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateX(0px)"
+                    },
+                    {
+                        "offset": 0.21,
+                        "transform": "translateX(-1.6px)"
+                    },
+                    {
+                        "offset": 0.48,
+                        "transform": "translateX(1.25px)"
+                    },
+                    {
+                        "offset": 0.75,
+                        "transform": "translateX(-.48px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateX(0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

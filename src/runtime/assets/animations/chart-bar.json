@@ -1,0 +1,86 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M22 22H11.6c-3.36 0-5.04 0-6.324-.654a6 6 0 0 1-2.622-2.622C2 17.44 2 15.76 2 12.4V2"
+        },
+        {
+            "d": "M7 17H13",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 17H13\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 17H8\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 17H13.45\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 17H13\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M7 12H19",
+            "motion": {
+                "duration": 420,
+                "delay": 54,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 12H19\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 12H8\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 12H19.45\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 12H19\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M7 7H15.4",
+            "motion": {
+                "duration": 420,
+                "delay": 108,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 7H15.4\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 7H8\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 7H15.85\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M7 7H15.4\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

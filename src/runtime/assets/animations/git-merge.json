@@ -1,0 +1,175 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M2 5a3 3 0 1 0 6 0a3 3 0 0 0-6 0m14 14a3 3 0 1 0 6 0a3 3 0 0 0-6 0M5 8V22",
+            "actions": {
+                "merging": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.58px)"
+                        },
+                        {
+                            "transform": "translateY(0.1044px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16 19C10.553 19 5 13.719 5 8",
+            "motion": {
+                "duration": 460,
+                "delay": 0,
+                "easing": "linear",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M16 19C10.553 19 5 13.719 5 8\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.23,
+                        "transform": "none",
+                        "d": "path(\"M16 19C10.553 19 5 13.719 5 8\")",
+                        "opacity": 0
+                    },
+                    {
+                        "offset": 0.24,
+                        "transform": "none",
+                        "d": "path(\"M16 19C16 19 16 19 16 19\")",
+                        "opacity": 0
+                    },
+                    {
+                        "offset": 0.31,
+                        "transform": "none",
+                        "d": "path(\"M16 19C15.755 19 15.51 18.989 15.265 18.968\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.46,
+                        "transform": "none",
+                        "d": "path(\"M16 19C14.584 19 13.16 18.643 11.829 18.014\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.62,
+                        "transform": "none",
+                        "d": "path(\"M16 19C12.895 19 9.756 17.284 7.63 14.749\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.8,
+                        "transform": "none",
+                        "d": "path(\"M16 19C11.261 19 6.442 15.003 5.269 10.198\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M16 19C10.553 19 5 13.719 5 8\")",
+                        "opacity": 1
+                    }
+                ]
+            },
+            "cycles": {
+                "merging": {
+                    "duration": 740,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M16 19C10.553 19 5 13.719 5 8\")",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.23,
+                            "transform": "none",
+                            "d": "path(\"M16 19C10.553 19 5 13.719 5 8\")",
+                            "opacity": 0
+                        },
+                        {
+                            "offset": 0.24,
+                            "transform": "none",
+                            "d": "path(\"M16 19C16 19 16 19 16 19\")",
+                            "opacity": 0
+                        },
+                        {
+                            "offset": 0.31,
+                            "transform": "none",
+                            "d": "path(\"M16 19C15.755 19 15.51 18.989 15.265 18.968\")",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.46,
+                            "transform": "none",
+                            "d": "path(\"M16 19C14.584 19 13.16 18.643 11.829 18.014\")",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.62,
+                            "transform": "none",
+                            "d": "path(\"M16 19C12.895 19 9.756 17.284 7.63 14.749\")",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.8,
+                            "transform": "none",
+                            "d": "path(\"M16 19C11.261 19 6.442 15.003 5.269 10.198\")",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M16 19C10.553 19 5 13.719 5 8\")",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12.5 6l3 3L22 2.5",
+            "show": [
+                "merged"
+            ],
+            "draw": 15
+        },
+        {
+            "d": "M14 3l6 6m0-6-6 6",
+            "show": [
+                "conflict"
+            ]
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "merging": {
+            "loop": true
+        },
+        "merged": {
+            "end": true
+        },
+        "conflict": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {}
+}

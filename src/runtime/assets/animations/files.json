@@ -1,0 +1,35 @@
+{
+    "source": "vadivam:files",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "path": 1,
+            "motion": {
+                "duration": 425,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.25,
+                        "transform": "translate(-1px, 1px)"
+                    },
+                    {
+                        "offset": 0.62,
+                        "transform": "translate(1.7px, -.85px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,90 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M8.242 10.036a2.778 2.778 0 1 0-3.928 3.928a2.778 2.778 0 0 0 3.928-3.928"
+        },
+        {
+            "d": "M8.24 10.04Q12 9 14.82 5.72M8.24 13.96Q12 15 14.82 18.28",
+            "motion": {
+                "duration": 390,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M8.24 10.04Q12 9 14.82 5.72M8.24 13.96Q12 15 14.82 18.28\")"
+                    },
+                    {
+                        "offset": 0.25,
+                        "transform": "none",
+                        "d": "path(\"M8.24 10.04Q12 9 13.27 7.27M8.24 13.96Q12 15 13.27 16.73\")"
+                    },
+                    {
+                        "offset": 0.61,
+                        "transform": "none",
+                        "d": "path(\"M8.24 10.04Q12 9 15.67 4.87M8.24 13.96Q12 15 15.67 19.130000000000003\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M8.24 10.04Q12 9 14.82 5.72M8.24 13.96Q12 15 14.82 18.28\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20.278 19a2.778 2.778 0 1 1-5.556 0a2.778 2.778 0 1 1 5.556 0",
+            "motion": {
+                "duration": 390,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.25,
+                        "transform": "translate(-1.55px, -1.55px)"
+                    },
+                    {
+                        "offset": 0.61,
+                        "transform": "translate(.85px, 0.85px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20.278 5a2.778 2.778 0 1 1-5.556 0a2.778 2.778 0 1 1 5.556 0",
+            "motion": {
+                "duration": 390,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.25,
+                        "transform": "translate(-1.55px, 1.55px)"
+                    },
+                    {
+                        "offset": 0.61,
+                        "transform": "translate(.85px, -0.85px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "default": "ascending",
+    "active": "descending",
+    "states": {
+        "ascending": {},
+        "descending": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M3 6H5M3 12H5M3 18H5M9 12H17",
+            "actions": {
+                "ascending": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.82px)"
+                        },
+                        {
+                            "transform": "translateY(0.1476px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "descending": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.82px)"
+                        },
+                        {
+                            "transform": "translateY(-0.1476px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9 6H13M9 18H21",
+            "endD": "M9 6H21M9 18H13"
+        }
+    ],
+    "impact": {}
+}

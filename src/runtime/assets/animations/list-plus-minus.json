@@ -1,0 +1,104 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M3 5H21M3 11H21"
+        },
+        {
+            "d": "M11 17H21",
+            "motion": {
+                "duration": 490,
+                "delay": 45,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M11 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M19.8 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M10.5 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M11 17H21\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M2.5 17H7.5",
+            "motion": {
+                "duration": 400,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M2.5 17H7.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4.7 17H5.3\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M2.1 17H7.9\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M2.5 17H7.5\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M5 14.5V19.5",
+            "motion": {
+                "duration": 400,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M5 14.5V19.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M5 16.7V17.3\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M5 14.1V19.9\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M5 14.5V19.5\")"
+                    }
+                ]
+            },
+            "show": [
+                "plus"
+            ],
+            "draw": 5.8,
+            "reverse": true
+        }
+    ],
+    "default": "plus",
+    "states": {
+        "plus": {},
+        "minus": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "minus"
+}

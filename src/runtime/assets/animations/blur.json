@@ -1,0 +1,148 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M12 2a10 10 0 0 0 0 20Z"
+        },
+        {
+            "d": "M16 4h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M16 9h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 18,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M16 15h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 36,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M16 20h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 54,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20 7h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 72,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20 12h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 90,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20 17h.01",
+            "motion": {
+                "duration": 420,
+                "delay": 108,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "none"
+                    },
+                    {
+                        "transform": "translateX(-1.6px)",
+                        "opacity": 0.35
+                    },
+                    {
+                        "transform": "none"
+                    }
+                ]
+            }
+        }
+    ]
+}

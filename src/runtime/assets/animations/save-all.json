@@ -1,0 +1,140 @@
+{
+    "source": "vadivam:save-all",
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "saving": {
+            "loop": true
+        },
+        "saved": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M5.5 14.969A4 4 0 0 1 2 11V8.4c0-2.24 0-3.36.436-4.216a4 4 0 0 1 1.748-1.748C5.04 2 6.16 2 8.4 2H11l3.5 3.5M11 2v1.6c0 .84 0 1.26-.164 1.581a1.5 1.5 0 0 1-.655.656C9.861 6 9.441 6 8.6 6h-.2c-.84 0-1.26 0-1.581-.163a1.5 1.5 0 0 1-.655-.656C6 4.861 6 4.441 6 3.6V2.038",
+            "motion": {
+                "duration": 340,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.33,
+                        "transform": "translate(-0.88px, -0.88px)"
+                    },
+                    {
+                        "offset": 0.73,
+                        "transform": "translate(0.32px, 0.32px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M18 9h-2.6c-2.24 0-3.36 0-4.216.436a4 4 0 0 0-1.748 1.748C9 12.04 9 13.16 9 15.4v.2c0 2.24 0 3.36.436 4.216a4 4 0 0 0 1.748 1.748C12.04 22 13.16 22 15.4 22h.2c2.24 0 3.36 0 4.216-.436a4 4 0 0 0 1.748-1.748C22 18.96 22 17.84 22 15.6V13Z",
+            "motion": {
+                "duration": 340,
+                "delay": 96,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.33,
+                        "transform": "translate(0.88px, 0.88px)"
+                    },
+                    {
+                        "offset": 0.73,
+                        "transform": "translate(-0.32px, -0.32px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "path": 1,
+            "show": [
+                "idle",
+                "saving"
+            ],
+            "motion": {
+                "duration": 340,
+                "delay": 96,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.33,
+                        "transform": "translate(0.88px, 0.88px)"
+                    },
+                    {
+                        "offset": 0.73,
+                        "transform": "translate(-0.32px, -0.32px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M12.25 15.9l2.074 1.921q2.349 -3.019 4.026 -3.995",
+            "draw": 10,
+            "show": [
+                "saved"
+            ]
+        },
+        {
+            "d": "M13.226 13.826l4.148 4.148m-4.148 0l4.148 -4.148",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "saving": {
+            "duration": 360,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateY(0px)"
+                },
+                {
+                    "transform": "translateY(0.45px)"
+                },
+                {
+                    "transform": "translateY(-0.081px)"
+                },
+                {
+                    "transform": "translateY(0px)"
+                }
+            ]
+        }
+    }
+}

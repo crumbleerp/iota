@@ -1,0 +1,26 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "origin": "12px 12px",
+            "motion": {
+                "duration": 530,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "transform": "rotate(45deg)"
+                    },
+                    {
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        }
+    ],
+    "source": "vadivam:aperture"
+}

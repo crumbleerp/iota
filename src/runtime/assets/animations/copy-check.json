@@ -1,0 +1,123 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M17.003 7a5 5 0 0 0-4.997-5H7.451C4.458 2 2.015 4.396 2.004 7.39A787 787 0 0 0 2.003 12A5.01 5.01 0 0 0 7 17M21.983 12.008c.017-.33.017-.735.017-1.258A3.747 3.747 0 0 0 18.255 7h-2.452c-3.078 0-4.618 0-5.793.599a5.5 5.5 0 0 0-2.402 2.402C7 11.177 7 12.716 7 15.794v2.456A3.75 3.75 0 0 0 10.757 22c1.091 0 1.672 0 2.119-.157"
+        },
+        {
+            "d": "M14.25 18.357L16.594 20.5Q19.454 16.5 21.75 15.5",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M14.25 18.357L16.594 20.5Q19.454 16.5 21.75 15.5\")"
+                    },
+                    {
+                        "offset": 0.24,
+                        "transform": "none",
+                        "d": "path(\"M14.25 18.357L14.25 18.357Q14.25 18.357 14.25 18.357\")"
+                    },
+                    {
+                        "offset": 0.25,
+                        "transform": "none",
+                        "d": "path(\"M14.25 18.357L14.25 18.357Q14.25 18.357 14.25 18.357\")"
+                    },
+                    {
+                        "offset": 0.46,
+                        "transform": "none",
+                        "d": "path(\"M14.25 18.357L16.594 20.5Q16.594 20.5 16.594 20.5\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M14.25 18.357L16.594 20.5Q19.454 16.5 21.75 15.5\")"
+                    }
+                ]
+            },
+            "show": [
+                "copied"
+            ],
+            "draw": 11,
+            "reverse": true
+        },
+        {
+            "d": "M15.5 18.5H21",
+            "show": [
+                "idle"
+            ],
+            "actions": {
+                "idle": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.85px)"
+                        },
+                        {
+                            "transform": "translateX(-0.1615px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16 16l5 5m0-5-5 5",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "copied",
+    "states": {
+        "copied": {},
+        "idle": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {}
+}

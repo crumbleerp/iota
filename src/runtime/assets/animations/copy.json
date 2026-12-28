@@ -1,0 +1,142 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "copied": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M7 17c-2.751 0-4.991-2.239-4.997-5q-.006-2.305.001-4.61C2.015 4.396 4.458 2 7.451 2h4.555a5 5 0 0 1 4.997 5"
+        },
+        {
+            "d": "M12.96 21.81C17.45 20.66 20.78 17.48 21.81 12.96C22 12.5 22 11.91 22 10.75C22 8.68 20.32 7 18.25 7H13C9 7 7 9 7 13V18.25C7 20.32 8.68 22 10.75 22C11.91 22 12.5 22 12.96 21.81Z",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "transform": "scale(0.88)",
+                        "strokeWidth": 2.27273
+                    },
+                    {
+                        "transform": "scale(1.035)",
+                        "strokeWidth": 1.93237
+                    },
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            },
+            "origin": "7px 7px",
+            "endD": "M12.96 22C20 22 22 20 22 12.96C22 12.5 22 11.91 22 10.75C22 8.68 20.32 7 18.25 7H13C9 7 7 9 7 13V18.25C7 20.32 8.68 22 10.75 22C11.91 22 12.5 22 12.96 22Z"
+        },
+        {
+            "d": "M12.96 21.81C15.14 20.9 13.8 17.42 14.69 16.04C15.8 13.38 20.56 15.67 21.81 12.96",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "transform": "scale(0.88)",
+                        "strokeWidth": 2.27273
+                    },
+                    {
+                        "transform": "scale(1.035)",
+                        "strokeWidth": 1.93237
+                    },
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            },
+            "origin": "7px 7px",
+            "show": [
+                "idle"
+            ]
+        },
+        {
+            "d": "M11.4 14.45L13.5 16.45Q15.8 13.5 17.6 12.45",
+            "draw": 11,
+            "show": [
+                "copied"
+            ],
+            "origin": "7px 7px",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "transform": "scale(0.88)",
+                        "strokeWidth": 2.27273
+                    },
+                    {
+                        "transform": "scale(1.035)",
+                        "strokeWidth": 1.93237
+                    },
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M12.35 12.35L16.65 16.65M12.35 16.65L16.65 12.35",
+            "show": [
+                "failed"
+            ],
+            "origin": "7px 7px",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "transform": "scale(0.88)",
+                        "strokeWidth": 2.27273
+                    },
+                    {
+                        "transform": "scale(1.035)",
+                        "strokeWidth": 1.93237
+                    },
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            }
+        }
+    ],
+    "impact": {}
+}

@@ -1,0 +1,34 @@
+{
+    "source": "vadivam:calendar",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "d": "M9 16H15M11.25 18.5S10.558 17.084 9 16c1.558-1.084 2.25-2.5 2.25-2.5",
+            "motion": {
+                "duration": 440,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translateX(0px)"
+                    },
+                    {
+                        "transform": "translateX(0.8px)"
+                    },
+                    {
+                        "transform": "translateX(-2.7px)"
+                    },
+                    {
+                        "transform": "translateX(-1.1px)"
+                    },
+                    {
+                        "transform": "translateX(0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

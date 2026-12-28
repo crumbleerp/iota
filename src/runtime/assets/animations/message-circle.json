@@ -1,0 +1,87 @@
+{
+    "default": "on",
+    "active": "off",
+    "states": {
+        "on": {},
+        "off": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M20.95 16c.649-1.281 1.022-2.675 1.048-4.08c.102-5.38-4.474-9.89-9.995-9.92c-1.411-.007-2.818.331-4.113.941M2.894 7.843a8.9 8.9 0 0 0-.891 4.077c.049 2.1.228 2.983 1.623 5.13c.467.867.158 1.95-.328 2.895c-.351.682-.437 1.294-.296 1.54c.571.998 2.893.318 3.5-.14c1.626-1.23 3.396.574 5.498.495a10.1 10.1 0 0 0 3.929-.961"
+        },
+        {
+            "d": "M7.89 2.941Q6.13 3.75 4.93 4.93",
+            "draw": 3.9,
+            "reverse": true
+        },
+        {
+            "d": "M2.894 7.843Q3.6 6.24 4.93 4.93",
+            "draw": 3.9,
+            "reverse": true
+        },
+        {
+            "d": "M20.95 16Q20.1 17.8 19 19",
+            "draw": 3.9,
+            "reverse": true
+        },
+        {
+            "d": "M15.929 20.879Q17.65 20.08 19 19",
+            "draw": 3.9,
+            "reverse": true
+        },
+        {
+            "d": "M2 2L22 22",
+            "draw": 30,
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "on": {
+            "duration": 420,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "rotate(0deg)"
+                },
+                {
+                    "transform": "rotate(5deg)"
+                },
+                {
+                    "transform": "rotate(-1.8deg)"
+                },
+                {
+                    "transform": "rotate(0deg)"
+                }
+            ]
+        }
+    }
+}

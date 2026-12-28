@@ -1,0 +1,66 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M5 2V16M8 19a3 3 0 1 1-6 0a3 3 0 0 1 6 0M22 5a3 3 0 1 1-6 0a3 3 0 0 1 6 0"
+        },
+        {
+            "d": "M5 16C5 10.281 10.553 5 16 5",
+            "motion": {
+                "duration": 460,
+                "delay": 0,
+                "easing": "linear",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 10.281 10.553 5 16 5\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.23,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 10.281 10.553 5 16 5\")",
+                        "opacity": 0
+                    },
+                    {
+                        "offset": 0.24,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 16 5 16 5 16\")",
+                        "opacity": 0
+                    },
+                    {
+                        "offset": 0.31,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 15.743 5.011 15.486 5.033 15.231\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.46,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 14.513 5.375 13.056 6.027 11.713\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.62,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 12.74 6.804 9.623 9.365 7.544\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.8,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 11.024 9.203 6.38 13.883 5.257\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M5 16C5 10.281 10.553 5 16 5\")",
+                        "opacity": 1
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,193 @@
+{
+    "source": "vadivam:image",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "show": [
+                "visible",
+                "loading",
+                "failed"
+            ]
+        },
+        {
+            "path": 1,
+            "show": [
+                "visible"
+            ]
+        },
+        {
+            "d": "M2 13.066c2.78-.385 6.832 1.463 8.181 3.605",
+            "show": [
+                "visible"
+            ]
+        },
+        {
+            "d": "M10.5 8c0-1.09-.91-2-2-2s-2 .91-2 2s.91 2 2 2s2-.91 2-2",
+            "show": [
+                "visible"
+            ],
+            "origin": "8.5px 8px",
+            "actions": {
+                "visible": {
+                    "duration": 400,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.48)",
+                            "strokeWidth": 4.166666666666667
+                        },
+                        {
+                            "transform": "scale(1.2)",
+                            "strokeWidth": 1.6666666666666667
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M7.028 2.078Q7.51 2 8 2h6.01c1.85 0 2.776 0 3.535.202a6 6 0 0 1 4.253 4.253C22 7.215 22 8.139 22 9.99V16q0 .489-.078.972M22 9.99c-2.058-.283-4.131.144-5.999 1.061m.971 10.871A6 6 0 0 1 16 22H9c-.929 0-1.393 0-1.783-.051a6 6 0 0 1-5.166-5.166C2 16.393 2 15.93 2 15V8q0-.489.078-.972M9 22c-.129-2.196.556-4.38 1.774-6.276M2 13.066c2.78-.385 6.832 1.463 8.181 3.605",
+            "show": [
+                "hidden"
+            ]
+        },
+        {
+            "d": "M2 2L22 22",
+            "draw": 29,
+            "show": [
+                "hidden"
+            ],
+            "actions": {
+                "hidden": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 7.5a4.5 4.5 0 1 1-4.5 4.5",
+            "origin": "12px 12px",
+            "show": [
+                "loading"
+            ],
+            "cycles": {
+                "loading": {
+                    "duration": 680,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 12h.01",
+            "show": [
+                "loading"
+            ],
+            "origin": "12px 12px",
+            "start": "scale(0)",
+            "end": "scale(0)",
+            "actions": {
+                "loading": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 0
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9 9L15 15M15 9L9 15",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translate(0px, 0px)"
+                        },
+                        {
+                            "transform": "translate(-1px, 0px)"
+                        },
+                        {
+                            "transform": "translate(1px, 0px)"
+                        },
+                        {
+                            "transform": "translate(-0.5px, 0px)"
+                        },
+                        {
+                            "transform": "translate(0.22px, 0px)"
+                        },
+                        {
+                            "transform": "translate(0px, 0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "visible",
+    "active": "hidden",
+    "states": {
+        "visible": {},
+        "hidden": {
+            "end": true
+        },
+        "loading": {
+            "loop": true
+        },
+        "failed": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    }
+}

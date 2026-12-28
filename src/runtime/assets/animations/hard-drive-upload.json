@@ -1,0 +1,115 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "uploading": {
+            "loop": true
+        },
+        "done": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M3.25 12.258a75 75 0 0 0 17.5 0M17.003 2c.913.017 1.7.651 1.91 1.542l1.799 7.646c.19.71.288 1.443.288 2.18v6.07c0 1.118-.91 2.052-2 2.052c-4.643.68-9.357.68-14 0c-1.09 0-2-.934-2-2.052v-6.07c0-.737.097-1.47.288-2.18L5.591 3.43a2 2 0 0 1 1.204-1.299M17 17h.01",
+            "actions": {
+                "uploading": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.68px)"
+                        },
+                        {
+                            "transform": "translateY(0.1224px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 9V2m3.2 3a6.2 6.2 0 0 1-2.598-2.134L12 2l-.602.866A6.2 6.2 0 0 1 8.8 5",
+            "motion": {
+                "duration": 380,
+                "delay": 108,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.26,
+                        "transform": "translateY(1.85px)"
+                    },
+                    {
+                        "offset": 0.55,
+                        "transform": "translateY(-0.82px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "uploading"
+            ]
+        },
+        {
+            "d": "M12 17h.01",
+            "motion": {
+                "duration": 320,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.34,
+                        "transform": "none",
+                        "opacity": 0.23
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M8.7 5.6l2.31 2.145 4.29 -4.455",
+            "draw": 10,
+            "show": [
+                "done"
+            ]
+        },
+        {
+            "d": "M9.591 3.191l4.818 4.818m-4.818 0l4.818 -4.818",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "impact": {}
+}

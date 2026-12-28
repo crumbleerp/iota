@@ -1,0 +1,65 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M3 7H5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M11 7H21",
+            "motion": {
+                "duration": 660,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 7H5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M11 7H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 7H12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M18 7H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 7H10.7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16.7 7H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 7H11a3 3 0 1 0 6 0a3 3 0 1 0-6 0M17 7H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 7H5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M11 7H21\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M3 17H13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M19 17H21",
+            "motion": {
+                "duration": 660,
+                "delay": 70,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 17H13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M19 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 17H6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 17H7.300000000000001a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13.3 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 17H7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13 17H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M3 17H13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M19 17H21\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

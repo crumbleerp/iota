@@ -1,0 +1,60 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M15.5 6.5a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0M4 21c.253-5.334 4.128-8 8.002-8c1.021 0 2.043.186 2.998.557"
+        },
+        {
+            "d": "M16 19H22",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M16 19H22\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M18.9 19H19.1\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15.75 19H22.25\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M16 19H22\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M19 16V22",
+            "motion": {
+                "duration": 360,
+                "delay": 60,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M19 16V22\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M19 18.9V19.1\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M19 15.75V22.25\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M19 16V22\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

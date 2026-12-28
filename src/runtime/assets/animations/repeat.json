@@ -1,0 +1,118 @@
+{
+    "source": "vadivam:repeat",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "show": [
+                "all",
+                "one"
+            ],
+            "origin": "12px 12px",
+            "actions": {
+                "all": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(12deg)"
+                        },
+                        {
+                            "transform": "rotate(-4.32deg)"
+                        },
+                        {
+                            "transform": "rotate(0deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M18 9.5c.76-1.937 2.256-3.08 4-3.5c-1.744-.42-3.24-1.563-4-3.5M22 6H10.95M2.737 7.686A4 4 0 0 0 2 10v2m4 2.5c-.76 1.937-2.256 3.08-4 3.5c1.744.42 3.24 1.563 4 3.5M2 18h11.05m8.213-1.686A4 4 0 0 0 22 14v-2",
+            "show": [
+                "off"
+            ]
+        },
+        {
+            "d": "M10.5 10.2Q12 9.5 13 8.8V15.2",
+            "draw": 10,
+            "show": [
+                "one"
+            ],
+            "origin": "12px 12px",
+            "actions": {
+                "one": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.68)",
+                            "strokeWidth": 2.941176470588235
+                        },
+                        {
+                            "transform": "scale(1.13)",
+                            "strokeWidth": 1.7699115044247788
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M2 2L22 22",
+            "show": [
+                "off"
+            ],
+            "draw": 29,
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "all",
+    "states": {
+        "all": {},
+        "one": {
+            "end": true
+        },
+        "off": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "one"
+}

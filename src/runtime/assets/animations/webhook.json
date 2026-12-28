@@ -1,0 +1,248 @@
+{
+    "default": "on",
+    "active": "off",
+    "states": {
+        "on": {},
+        "off": {
+            "end": true
+        },
+        "delivering": {
+            "loop": true
+        },
+        "failed": {}
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M6 17L9 11.8Q9.8 10.4 8.6 8.77Q7 6.3 9 4M9 4C10.9 1.8 14.2 2.3 15.46 4.65",
+            "endD": "M6 17L8.25 13.1Q8.25 13.1 8.25 13.1Q8.25 13.1 8.25 13.1M9 4C10.9 1.8 14.2 2.3 15.46 4.65",
+            "cycles": {
+                "delivering": {
+                    "duration": 950,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.05,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.21,
+                            "transform": "none",
+                            "opacity": 0.16
+                        },
+                        {
+                            "offset": 0.54,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 6.65L15 11.85Q15.7 13.1 18 13M18 13Q22 13 22 17Q22 21 18 21",
+            "endD": "M18 13L18 13Q18 13 18 13M18 13Q22 13 22 17Q22 17 22 17",
+            "show": [
+                "on",
+                "off",
+                "delivering"
+            ],
+            "cycles": {
+                "delivering": {
+                    "duration": 950,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.23,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.39,
+                            "transform": "none",
+                            "opacity": 0.16
+                        },
+                        {
+                            "offset": 0.72,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M18 17H12Q10.6 17 9.55 18.88C7 23.5 .1 19.6 2.56 15",
+            "endD": "M12 17H12Q10.6 17 9.55 18.88C7 23.5 .1 19.6 2.56 15",
+            "show": [
+                "on",
+                "off",
+                "delivering"
+            ],
+            "cycles": {
+                "delivering": {
+                    "duration": 950,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.41,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.57,
+                            "transform": "none",
+                            "opacity": 0.16
+                        },
+                        {
+                            "offset": 0.9,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M2 2L22 22",
+            "draw": 30,
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 6.65L14.5 11M12 17Q10.6 17 9.55 18.88C7 23.5 .1 19.6 2.56 15M16 14L22 20M22 14L16 20",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "on": {
+            "duration": 420,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "rotate(0deg)"
+                },
+                {
+                    "transform": "rotate(12deg)"
+                },
+                {
+                    "transform": "rotate(-4.32deg)"
+                },
+                {
+                    "transform": "rotate(0deg)"
+                }
+            ]
+        },
+        "delivering": {
+            "duration": 380,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                },
+                {
+                    "transform": "scale(0.89)",
+                    "strokeWidth": 2.247191011235955
+                },
+                {
+                    "transform": "scale(1.035)",
+                    "strokeWidth": 1.9323671497584543
+                },
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                }
+            ]
+        }
+    }
+}

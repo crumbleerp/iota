@@ -1,0 +1,40 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M3 12.858Q6.58 14.1 8.625 18Q12.7 9.6 21 6",
+            "motion": {
+                "duration": 390,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M3 12.858Q6.58 14.1 8.625 18Q12.7 9.6 21 6\")"
+                    },
+                    {
+                        "offset": 0.26,
+                        "transform": "none",
+                        "d": "path(\"M3 12.858Q5.4 13.65 7.5 16.2Q8.6 14.4 9.9 13.3\")"
+                    },
+                    {
+                        "offset": 0.45,
+                        "transform": "none",
+                        "d": "path(\"M3 12.858Q6.58 14.1 8.625 18Q9.5 16.2 10.9 14.4\")"
+                    },
+                    {
+                        "offset": 0.81,
+                        "transform": "none",
+                        "d": "path(\"M3 12.858Q6.58 14.1 8.625 18Q13 9.3 21.8 5.65\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M3 12.858Q6.58 14.1 8.625 18Q12.7 9.6 21 6\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

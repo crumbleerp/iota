@@ -1,0 +1,119 @@
+{
+    "source": "vadivam:clipboard-paste",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "path": 1,
+            "motion": {
+                "duration": 390,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateX(0px)"
+                    },
+                    {
+                        "offset": 0.25,
+                        "transform": "translateX(-2.4px)"
+                    },
+                    {
+                        "offset": 0.6,
+                        "transform": "translateX(1px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateX(0px)"
+                    }
+                ]
+            },
+            "show": [
+                "idle"
+            ]
+        },
+        {
+            "d": "M11 13l3.2 3.2L21 9.4",
+            "show": [
+                "pasted"
+            ],
+            "draw": 15,
+            "origin": "15px 13px",
+            "actions": {
+                "pasted": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M13 10l6 6m0-6-6 6",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "pasted": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {}
+}

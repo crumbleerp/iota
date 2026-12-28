@@ -1,0 +1,232 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M9 5a3 3 0 1 0 6 0a3 3 0 0 0-6 0",
+            "motion": {
+                "duration": 320,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.34,
+                        "transform": "none",
+                        "opacity": 0.23
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            },
+            "cycles": {
+                "connecting": {
+                    "duration": 950,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.05,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.21,
+                            "transform": "none",
+                            "opacity": 0.16
+                        },
+                        {
+                            "offset": 0.54,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M5 16c0 -4 7 -4 7 -8c0 4 7 4 7 8",
+            "motion": {
+                "duration": 320,
+                "delay": 90,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.34,
+                        "transform": "none",
+                        "opacity": 0.23
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            },
+            "endD": "M12 8c0 0 0 0 0 0c0 0 0 0 0 0",
+            "cycles": {
+                "connecting": {
+                    "duration": 950,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.23,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.39,
+                            "transform": "none",
+                            "opacity": 0.16
+                        },
+                        {
+                            "offset": 0.72,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M2 19a3 3 0 1 0 6 0a3 3 0 0 0-6 0m14 0a3 3 0 1 0 6 0a3 3 0 0 0-6 0",
+            "motion": {
+                "duration": 320,
+                "delay": 180,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.34,
+                        "transform": "none",
+                        "opacity": 0.23
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            },
+            "cycles": {
+                "connecting": {
+                    "duration": 950,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.41,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 0.57,
+                            "transform": "none",
+                            "opacity": 0.16
+                        },
+                        {
+                            "offset": 0.9,
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.7 11.5L14.3 16.1M14.3 11.5L9.7 16.1",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "default": "online",
+    "states": {
+        "online": {},
+        "connecting": {
+            "loop": true
+        },
+        "offline": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "actions": {
+        "connecting": {
+            "duration": 380,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                },
+                {
+                    "transform": "scale(0.92)",
+                    "strokeWidth": 2.1739130434782608
+                },
+                {
+                    "transform": "scale(1.015)",
+                    "strokeWidth": 1.9704433497536948
+                },
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                }
+            ]
+        }
+    }
+}

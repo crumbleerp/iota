@@ -1,0 +1,219 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M5 22V8a3 3 0 1 1 0-6a3 3 0 0 1 0 6m6.5-3h2.7c1.68 0 2.52 0 3.162.327a3 3 0 0 1 1.311 1.311C19 7.28 19 8.12 19 9.8v2.7",
+            "actions": {
+                "creating": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.58px)"
+                        },
+                        {
+                            "transform": "translateY(0.1044px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16 19H22",
+            "motion": {
+                "duration": 320,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M16 19H22\")"
+                    },
+                    {
+                        "offset": 0.31,
+                        "transform": "none",
+                        "d": "path(\"M18.65 19H19.35\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M16 19H22\")"
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "creating"
+            ],
+            "cycles": {
+                "creating": {
+                    "duration": 700,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M16 19H22\")"
+                        },
+                        {
+                            "offset": 0.31,
+                            "transform": "none",
+                            "d": "path(\"M18.65 19H19.35\")"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M16 19H22\")"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M19 16V22",
+            "motion": {
+                "duration": 320,
+                "delay": 65,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M19 16V22\")"
+                    },
+                    {
+                        "offset": 0.31,
+                        "transform": "none",
+                        "d": "path(\"M19 18.65V19.35\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M19 16V22\")"
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "creating"
+            ],
+            "cycles": {
+                "creating": {
+                    "duration": 700,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M19 16V22\")"
+                        },
+                        {
+                            "offset": 0.49,
+                            "transform": "none",
+                            "d": "path(\"M19 18.65V19.35\")"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M19 16V22\")"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M14.5 19l2.75 2.75L22 16",
+            "show": [
+                "created"
+            ],
+            "draw": 13,
+            "origin": "19px 19px",
+            "actions": {
+                "created": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16.5 16.5l5 5m0-5-5 5",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "creating": {
+            "loop": true
+        },
+        "created": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {}
+}

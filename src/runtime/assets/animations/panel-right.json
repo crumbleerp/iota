@@ -1,0 +1,65 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M15 2c.929 0 1.393 0 1.783.051a6 6 0 0 1 5.166 5.166C22 7.607 22 8.07 22 9v6c0 .929 0 1.393-.051 1.783a6 6 0 0 1-5.166 5.166C16.393 22 15.93 22 15 22h-3.4c-3.36 0-5.04 0-6.324-.654a6 6 0 0 1-2.622-2.622C2 17.44 2 15.76 2 12.4v-.8c0-3.36 0-5.04.654-6.324a6 6 0 0 1 2.622-2.622C6.56 2 8.24 2 11.6 2z"
+        },
+        {
+            "d": "M15 2V22M10 9Q9 11 7 12Q9 13 10 15",
+            "endD": "M12 2V22M5 9Q6 11 8 12Q6 13 5 15",
+            "actions": {
+                "narrow": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M15 2V22M10 9Q9 11 7 12Q9 13 10 15\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M13.56 2V22M7.6 9Q7.56 11 7.48 12Q7.56 13 7.6 15\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M15 2V22M10 9Q9 11 7 12Q9 13 10 15\")"
+                        }
+                    ]
+                },
+                "wide": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M12 2V22M5 9Q6 11 8 12Q6 13 5 15\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M13.11 2V22M6.85 9Q7.11 11 7.63 12Q7.11 13 6.85 15\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M12 2V22M5 9Q6 11 8 12Q6 13 5 15\")"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "narrow",
+    "states": {
+        "narrow": {},
+        "wide": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "wide"
+}

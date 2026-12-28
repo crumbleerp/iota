@@ -1,0 +1,206 @@
+{
+    "source": "vadivam:square-play",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "d": "M9.5 8.8Q9.5 7.9 10.4 8.5L15.8 12L10.4 15.5Q9.5 16.1 9.5 15.2L9.5 8.8",
+            "endD": "M14.3 8.5Q14.3 8.5 14.3 8.5L14.3 12L14.3 15.5Q14.3 15.5 14.3 15.5L14.3 8.5",
+            "show": [
+                "play",
+                "pause"
+            ],
+            "actions": {
+                "play": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1.1px)"
+                        },
+                        {
+                            "transform": "translateX(-0.209px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "pause": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.74px)"
+                        },
+                        {
+                            "transform": "translateX(0.1406px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.5 8.8V15.2",
+            "endD": "M9.7 8.5V15.5",
+            "show": [
+                "play",
+                "pause"
+            ],
+            "actions": {
+                "play": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1.1px)"
+                        },
+                        {
+                            "transform": "translateX(-0.209px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "pause": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.74px)"
+                        },
+                        {
+                            "transform": "translateX(-0.1406px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.7 8.6H14.3Q15.4 8.6 15.4 9.7V14.3Q15.4 15.4 14.3 15.4H9.7Q8.6 15.4 8.6 14.3V9.7Q8.6 8.6 9.7 8.6Z",
+            "show": [
+                "stop"
+            ],
+            "origin": "12px 12px",
+            "actions": {
+                "stop": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 7.8a4.2 4.2 0 1 1-4.2 4.2",
+            "show": [
+                "buffering"
+            ],
+            "origin": "12px 12px",
+            "cycles": {
+                "buffering": {
+                    "duration": 720,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 12h.01",
+            "show": [
+                "buffering"
+            ],
+            "origin": "12px 12px",
+            "start": "scale(0)",
+            "end": "scale(0)",
+            "actions": {
+                "buffering": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 0
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "play",
+    "states": {
+        "play": {},
+        "buffering": {
+            "loop": true
+        },
+        "pause": {
+            "end": true
+        },
+        "stop": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "pause"
+}

@@ -1,0 +1,194 @@
+{
+    "default": "locked",
+    "active": "unlocked",
+    "states": {
+        "locked": {},
+        "unlocking": {
+            "loop": true
+        },
+        "unlocked": {
+            "end": true
+        },
+        "failed": {}
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M16 9H8c-3.314 0-6 2.94-6 5.333v2.334C2 19.06 4.686 22 8 22h8c3.314 0 6-2.94 6-5.333v-2.334C22 11.94 19.314 9 16 9Z"
+        },
+        {
+            "d": "M16 9V6.85a3.75 3.75 0 0 0-7.5 0V9",
+            "origin": "16px 9px",
+            "end": "rotate(30deg)",
+            "cycles": {
+                "unlocking": {
+                    "duration": 880,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "none",
+                            "d": "path(\"M16 9V6.85a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 0.15,
+                            "transform": "none",
+                            "d": "path(\"M16 9V6.85a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 0.32,
+                            "transform": "none",
+                            "d": "path(\"M16 9V7.95a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 0.38,
+                            "transform": "none",
+                            "d": "path(\"M16 9V8.05a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 0.52,
+                            "transform": "none",
+                            "d": "path(\"M16 9V6.45a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 0.64,
+                            "transform": "none",
+                            "d": "path(\"M16 9V6.98a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 0.76,
+                            "transform": "none",
+                            "d": "path(\"M16 9V6.85a3.75 3.75 0 0 0-7.5 0V9\")"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "none",
+                            "d": "path(\"M16 9V6.85a3.75 3.75 0 0 0-7.5 0V9\")"
+                        }
+                    ]
+                }
+            },
+            "actions": {
+                "locked": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.95px)"
+                        },
+                        {
+                            "transform": "translateY(-0.171px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "unlocked": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(30deg)"
+                        },
+                        {
+                            "transform": "rotate(19deg)"
+                        },
+                        {
+                            "transform": "rotate(34deg)"
+                        },
+                        {
+                            "transform": "rotate(30deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.5 13L14.5 18M14.5 13L9.5 18",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {
+        "start": {
+            "duration": 216,
+            "delay": 138,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateY(0px)"
+                },
+                {
+                    "transform": "translateY(0.92px)"
+                },
+                {
+                    "transform": "translateY(-0.28px)"
+                },
+                {
+                    "transform": "translateY(0px)"
+                }
+            ],
+            "from": "unlocked"
+        }
+    },
+    "actions": {
+        "unlocking": {
+            "duration": 360,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateY(0px)"
+                },
+                {
+                    "transform": "translateY(0.65px)"
+                },
+                {
+                    "transform": "translateY(-0.117px)"
+                },
+                {
+                    "transform": "translateY(0px)"
+                }
+            ]
+        }
+    }
+}

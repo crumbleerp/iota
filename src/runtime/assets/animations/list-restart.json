@@ -1,0 +1,39 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M3 2H21M3 7H21M3 12H7"
+        },
+        {
+            "d": "M11.703 14.025C12.572 12.082 14.23 11 16.541 11c7.373 0 7.185 11 0 11c-2.532 0-4.623-1.629-5.321-3.871M11 11.55a3.63 3.63 0 0 1 0 2.75a3.88 3.88 0 0 1 2.818 0",
+            "origin": "16.5px 16.5px",
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "rotate(0deg) scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "offset": 0.18,
+                        "transform": "rotate(-13deg) scale(0.81)",
+                        "strokeWidth": 2.4691358024691357
+                    },
+                    {
+                        "offset": 0.78,
+                        "transform": "rotate(-348deg) scale(0.81)",
+                        "strokeWidth": 2.4691358024691357
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "rotate(-360deg) scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            }
+        }
+    ]
+}

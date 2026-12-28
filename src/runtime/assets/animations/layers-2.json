@@ -1,0 +1,53 @@
+{
+    "source": "vadivam:layers-2",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0.55px)"
+                    },
+                    {
+                        "transform": "translate(0px, -2.35px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0.3px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "path": 1,
+            "motion": {
+                "duration": 360,
+                "delay": 85,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0.9px)"
+                    },
+                    {
+                        "transform": "translate(0px, -0.18px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

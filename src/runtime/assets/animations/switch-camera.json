@@ -1,0 +1,47 @@
+{
+    "source": "vadivam:switch-camera",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "path": 1
+        },
+        {
+            "path": 2
+        }
+    ],
+    "motion": {
+        "duration": 580,
+        "delay": 0,
+        "easing": "ease-in-out",
+        "frames": [
+            {
+                "transform": "rotate(0deg) scale(1)",
+                "strokeWidth": 2.0,
+                "offset": 0
+            },
+            {
+                "transform": "rotate(-6deg) scale(0.87)",
+                "strokeWidth": 2.298851,
+                "offset": 0.15
+            },
+            {
+                "transform": "rotate(180deg) scale(0.79)",
+                "strokeWidth": 2.531646,
+                "offset": 0.48
+            },
+            {
+                "transform": "rotate(366deg) scale(0.87)",
+                "strokeWidth": 2.298851,
+                "offset": 0.85
+            },
+            {
+                "transform": "rotate(360deg) scale(1)",
+                "strokeWidth": 2.0,
+                "offset": 1
+            }
+        ]
+    }
+}

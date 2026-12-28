@@ -1,0 +1,159 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "scanning": {
+            "loop": true
+        },
+        "verified": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M10 12a2 2 0 1 1 4 0v7.5",
+            "motion": {
+                "duration": 540,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.13,
+                        "transform": "none",
+                        "opacity": 0.22
+                    },
+                    {
+                        "offset": 0.44,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "scanning"
+            ]
+        },
+        {
+            "d": "M6 21v-9a6 6 0 0 1 9-5.196M17.481 9.56c.342.768.519 1.599.519 2.44v3",
+            "motion": {
+                "duration": 540,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.35,
+                        "transform": "none",
+                        "opacity": 0.22
+                    },
+                    {
+                        "offset": 0.66,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "scanning"
+            ]
+        },
+        {
+            "d": "M2 18v-6a10 10 0 0 1 6.58-9.397M12.349 2.006A10 10 0 0 1 22 12v6.75",
+            "motion": {
+                "duration": 540,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.5700000000000001,
+                        "transform": "none",
+                        "opacity": 0.22
+                    },
+                    {
+                        "offset": 0.88,
+                        "transform": "none",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "opacity": 1
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M7 13l3.4 3.15q3.85 -4.95 6.6 -6.55",
+            "draw": 16,
+            "show": [
+                "verified"
+            ]
+        },
+        {
+            "d": "M8.6 9.6l6.8 6.8m-6.8 0l6.8 -6.8",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "scanning": {
+            "duration": 380,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                },
+                {
+                    "transform": "scale(0.93)",
+                    "strokeWidth": 2.150537634408602
+                },
+                {
+                    "transform": "scale(1.02)",
+                    "strokeWidth": 1.9607843137254901
+                },
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                }
+            ]
+        }
+    }
+}

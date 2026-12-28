@@ -1,0 +1,105 @@
+{
+    "default": "off",
+    "active": "on",
+    "states": {
+        "off": {},
+        "on": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M8 6h8a6 6 0 1 1 0 12H8A6 6 0 1 1 8 6Z"
+        },
+        {
+            "d": "M5.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 0 0-5 0",
+            "origin": "0px 0px",
+            "end": "translateX(8px)",
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1.6px)"
+                        },
+                        {
+                            "transform": "translateX(-0.32px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "on": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(8px)"
+                        },
+                        {
+                            "transform": "translateX(6.4px)"
+                        },
+                        {
+                            "transform": "translateX(8.32px)"
+                        },
+                        {
+                            "transform": "translateX(8px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {
+        "end": {
+            "duration": 180,
+            "delay": 135,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateX(0px)"
+                },
+                {
+                    "transform": "translateX(0.56px)"
+                },
+                {
+                    "transform": "translateX(-0.14px)"
+                },
+                {
+                    "transform": "translateX(0px)"
+                }
+            ]
+        },
+        "start": {
+            "duration": 180,
+            "delay": 135,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateX(0px)"
+                },
+                {
+                    "transform": "translateX(-0.56px)"
+                },
+                {
+                    "transform": "translateX(0.14px)"
+                },
+                {
+                    "transform": "translateX(0px)"
+                }
+            ]
+        }
+    }
+}

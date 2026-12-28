@@ -1,0 +1,50 @@
+{
+    "source": "vadivam:folders",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "motion": {
+                "duration": 460,
+                "delay": 55,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(0.8px, -0.9px)"
+                    },
+                    {
+                        "transform": "translate(-0.3px, 0.3px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "path": 1,
+            "motion": {
+                "duration": 460,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(-0.9px, 1.55px)"
+                    },
+                    {
+                        "transform": "translate(0.25px, -0.45px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,67 @@
+{
+    "default": "menu",
+    "active": "close",
+    "states": {
+        "menu": {},
+        "close": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M4.5 6L19.5 6M4.5 12L19.5 12M4.5 18L19.5 18",
+            "endD": "M12 12L18.5 5.5M5.5 5.5L18.5 18.5M5.5 18.5L12 12",
+            "origin": "12px 12px",
+            "actions": {
+                "menu": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.84)",
+                            "strokeWidth": 2.380952380952381
+                        },
+                        {
+                            "transform": "scale(1.04)",
+                            "strokeWidth": 1.923076923076923
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                },
+                "close": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(-18deg)"
+                        },
+                        {
+                            "transform": "rotate(6.48deg)"
+                        },
+                        {
+                            "transform": "rotate(0deg)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

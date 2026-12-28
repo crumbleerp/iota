@@ -1,0 +1,126 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M12 17v3.658m3.333.342a16.4 16.4 0 0 0-6.666 0M5 10A7 7 0 0 0 12 17M8.75 3.8A7 7 0 0 1 18.2 13.25"
+        },
+        {
+            "d": "M5 10A7 7 0 0 1 8.75 3.8M12 17A7 7 0 0 0 18.2 13.25",
+            "show": [
+                "on",
+                "blocked"
+            ]
+        },
+        {
+            "d": "M9.5 10a2.5 2.5 0 1 0 5 0a2.5 2.5 0 0 0-5 0",
+            "show": [
+                "on"
+            ],
+            "origin": "12px 10px",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "transform": "scale(0.38)",
+                        "strokeWidth": 5.2631578947368425
+                    },
+                    {
+                        "transform": "scale(1.12)",
+                        "strokeWidth": 1.7857142857142856
+                    },
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M11.1 7.67A2.5 2.5 0 0 1 14.33 10.9",
+            "show": [
+                "off"
+            ]
+        },
+        {
+            "d": "M2 2L22 22",
+            "show": [
+                "off"
+            ],
+            "draw": 29,
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 7.1v2.9m0 2.9v.05",
+            "show": [
+                "blocked"
+            ],
+            "actions": {
+                "blocked": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "on",
+    "states": {
+        "on": {},
+        "off": {
+            "end": true
+        },
+        "blocked": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "off"
+}

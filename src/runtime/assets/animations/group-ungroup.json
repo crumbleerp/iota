@@ -1,0 +1,112 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M2 7V6c0-1.4 0-2.1.272-2.635a2.5 2.5 0 0 1 1.093-1.093C3.9 2 4.6 2 6 2h1m10 0h1c1.4 0 2.1 0 2.635.272a2.5 2.5 0 0 1 1.092 1.093C22 3.9 22 4.6 22 6v1m0 10v1c0 1.4 0 2.1-.273 2.635a2.5 2.5 0 0 1-1.092 1.092C20.1 22 19.4 22 18 22h-1M7 22H6c-1.4 0-2.1 0-2.635-.273a2.5 2.5 0 0 1-1.093-1.092C2 20.1 2 19.4 2 18v-1",
+            "show": [
+                "separate"
+            ]
+        },
+        {
+            "d": "M8.5 7H15.5Q17 7 17 8.5Q17 10 15.5 10H8.5Q7 10 7 8.5Q7 7 8.5 7Z",
+            "endD": "M6.0 3H8.0Q12 3 12 7.0Q12 11 8.0 11H6.0Q2 11 2 7.0Q2 3 6.0 3Z",
+            "actions": {
+                "separate": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.85px)"
+                        },
+                        {
+                            "transform": "translateY(0.153px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "grouped": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.8px)"
+                        },
+                        {
+                            "transform": "translateY(-0.144px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8.5 14H15.5Q17 14 17 15.5Q17 17 15.5 17H8.5Q7 17 7 15.5Q7 14 8.5 14Z",
+            "endD": "M16.0 13H18.0Q22 13 22 17.0Q22 21 18.0 21H16.0Q12 21 12 17.0Q12 13 16.0 13Z",
+            "actions": {
+                "separate": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.85px)"
+                        },
+                        {
+                            "transform": "translateY(-0.153px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "grouped": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.8px)"
+                        },
+                        {
+                            "transform": "translateY(0.144px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "separate",
+    "states": {
+        "separate": {},
+        "grouped": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "grouped"
+}

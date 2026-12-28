@@ -1,0 +1,120 @@
+{
+    "source": "vadivam:mic",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "show": [
+                "on"
+            ],
+            "actions": {
+                "on": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.84px)"
+                        },
+                        {
+                            "transform": "translateY(-0.1512px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8.592 3.642C10.443.906 16 1.589 16 5.692v5.358m-4 7.617V22m1.561-3.489q-.758.156-1.561.156c-3.11 0-5.814-1.804-7-4.667m10 8H9",
+            "show": [
+                "off"
+            ]
+        },
+        {
+            "d": "M2 2L22 22",
+            "show": [
+                "off"
+            ],
+            "draw": 29,
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M14 5.692v5.616c0 4.923-8 4.923-8 0V5.692c0-4.923 8-4.923 8 0M10 18.67V22M12.2 18.3Q5.6 20 3 14M7 22H13",
+            "show": [
+                "blocked"
+            ]
+        },
+        {
+            "d": "M19 10V16M19 20v.1",
+            "show": [
+                "blocked"
+            ],
+            "actions": {
+                "blocked": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "on",
+    "states": {
+        "on": {},
+        "off": {
+            "end": true
+        },
+        "blocked": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "off"
+}

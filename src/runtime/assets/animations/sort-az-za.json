@@ -1,0 +1,65 @@
+{
+    "default": "ascending",
+    "active": "descending",
+    "states": {
+        "ascending": {},
+        "descending": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M7 2v20m4-6a8.64 8.64 0 0 0-2.974 3.639L7 22l-1.026-2.361A8.64 8.64 0 0 0 3 16",
+            "actions": {
+                "ascending": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.82px)"
+                        },
+                        {
+                            "transform": "translateY(0.1476px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "descending": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.82px)"
+                        },
+                        {
+                            "transform": "translateY(-0.1476px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M15 10L17 2.6Q17.5 1.4 18 2.6L20 10M15.75 7.3Q17.5 8.2 19.25 7.3M15 14L20 14Q16.5 17.4 15 22L20 22M15 22Q17.5 22 20 22",
+            "endD": "M15 2L20 2Q16.5 5.4 15 10L20 10M15 10Q17.5 10 20 10M15 22L17 14.6Q17.5 13.4 18 14.6L20 22M15.75 19.3Q17.5 20.2 19.25 19.3"
+        }
+    ],
+    "impact": {}
+}

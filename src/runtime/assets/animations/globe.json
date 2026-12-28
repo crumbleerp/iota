@@ -1,0 +1,115 @@
+{
+    "default": "public",
+    "active": "private",
+    "states": {
+        "public": {},
+        "private": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M22 12A10 10 0 1 0 12 22M12 2C6 2 6 22 12 22M12 2C14.15 2 15.55 4.6 16.15 8.4M2 12H12"
+        },
+        {
+            "d": "M22 12A10 10 0 0 1 19.071 19.071",
+            "draw": 8,
+            "reverse": true
+        },
+        {
+            "d": "M12 22A10 10 0 0 0 19.071 19.071",
+            "draw": 8,
+            "reverse": true,
+            "actions": {
+                "public": {
+                    "duration": 380,
+                    "delay": 70,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16.15 8.4Q16.5 10.2 16.5 12",
+            "draw": 3.7,
+            "reverse": true
+        },
+        {
+            "d": "M12 22C14.6 22 16.5 17.5 16.5 12",
+            "draw": 12,
+            "reverse": true,
+            "actions": {
+                "public": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 12H22",
+            "draw": 10.1,
+            "reverse": true
+        },
+        {
+            "d": "M16 16V14.5a2 2 0 0 1 4 0V16M16 16H20Q22 16 22 18V20Q22 22 20 22H16Q14 22 14 20V18Q14 16 16 16Z",
+            "origin": "18px 17px",
+            "start": "scale(0)",
+            "end": "scale(1)"
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "private": {
+            "duration": 360,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "translateY(0px)"
+                },
+                {
+                    "transform": "translateY(0.75px)"
+                },
+                {
+                    "transform": "translateY(-0.135px)"
+                },
+                {
+                    "transform": "translateY(0px)"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "source": "vadivam:circle",
+    "default": "clear",
+    "active": "selected",
+    "states": {
+        "clear": {},
+        "selected": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "path": 0,
+            "origin": "12px 12px",
+            "actions": {
+                "clear": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.89)",
+                            "strokeWidth": 2.247191011235955
+                        },
+                        {
+                            "transform": "scale(1.025)",
+                            "strokeWidth": 1.9512195121951221
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z",
+            "origin": "12px 12px",
+            "start": "scale(0)",
+            "end": "scale(1)",
+            "actions": {
+                "selected": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(1.5)",
+                            "strokeWidth": 1.3333333333333333
+                        },
+                        {
+                            "transform": "scale(0.86)",
+                            "strokeWidth": 2.3255813953488373
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

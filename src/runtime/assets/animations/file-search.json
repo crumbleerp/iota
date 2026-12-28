@@ -1,0 +1,167 @@
+{
+    "source": "vadivam:file-search",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 1,
+            "origin": "12px 12px",
+            "actions": {
+                "searching": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(-3.8deg)"
+                        },
+                        {
+                            "transform": "rotate(1.368deg)"
+                        },
+                        {
+                            "transform": "rotate(0deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "path": 0,
+            "show": [
+                "idle",
+                "searching"
+            ],
+            "motion": {
+                "duration": 710,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(-1.35px, -1.8px)"
+                    },
+                    {
+                        "transform": "translate(1.9px, -0.5px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M8.1 15l2.3 2.25q1.9-2.95 4.2-4.65",
+            "show": [
+                "found"
+            ],
+            "draw": 10,
+            "origin": "11px 15px",
+            "actions": {
+                "found": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8.5 15h5.2",
+            "show": [
+                "empty"
+            ],
+            "actions": {
+                "empty": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.9px)"
+                        },
+                        {
+                            "transform": "translateX(-0.171px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.1 13l4 4m-4 0l4-4",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "searching": {
+            "loop": true
+        },
+        "found": {
+            "end": true
+        },
+        "empty": {},
+        "failed": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {}
+}

@@ -1,0 +1,55 @@
+{
+    "source": "vadivam:rotate-cw",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "origin": "12px 12px",
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "offset": 0.15,
+                        "transform": "scale(0.8)",
+                        "strokeWidth": 2.5
+                    },
+                    {
+                        "offset": 0.58,
+                        "transform": "scale(0.8)",
+                        "strokeWidth": 2.5
+                    },
+                    {
+                        "offset": 0.82,
+                        "transform": "scale(0.95)",
+                        "strokeWidth": 2.1052631578947367
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            }
+        }
+    ],
+    "motion": {
+        "duration": 480,
+        "delay": 0,
+        "easing": "settle",
+        "frames": [
+            {
+                "transform": "rotate(0deg)"
+            },
+            {
+                "transform": "rotate(360deg)"
+            }
+        ]
+    }
+}

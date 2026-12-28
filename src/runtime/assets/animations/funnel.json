@@ -1,0 +1,63 @@
+{
+    "default": "filter",
+    "active": "clear",
+    "states": {
+        "filter": {},
+        "clear": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M3 4.5C3 1.17 21 1.17 21 4.5C21 7.83 3 7.83 3 4.5C3 7.5 9.5 10.5 10 14V20.5Q10 22 11.5 22H12.5Q14 22 14 20.5V14C14.5 10.5 21 7.5 21 4.5M14 19L14 19M14 19L14 19",
+            "endD": "M2 4.5C2 1.17 20 1.17 20 4.5C20 7.83 2 7.83 2 4.5C2 7.5 8.5 10.5 9 14V20.5Q9 22 10.5 22H11.5Q13 22 13 20.5V14C13.5 10.5 20 7.5 20 4.5M16.5 16.5L21.5 21.5M16.5 21.5L21.5 16.5",
+            "actions": {
+                "filter": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.94px)"
+                        },
+                        {
+                            "transform": "translateY(-0.1692px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                },
+                "clear": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(-8deg)"
+                        },
+                        {
+                            "transform": "rotate(2.88deg)"
+                        },
+                        {
+                            "transform": "rotate(0deg)"
+                        }
+                    ]
+                }
+            },
+            "origin": "12px 12px"
+        }
+    ],
+    "impact": {}
+}

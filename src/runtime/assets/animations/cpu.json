@@ -1,0 +1,216 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M9 4h3c2.8 0 4.2 0 5.27.545a5 5 0 0 1 2.185 2.185C20 7.8 20 9.2 20 12s0 4.2-.545 5.27a5 5 0 0 1-2.185 2.185C16.2 20 14.8 20 12 20s-4.2 0-5.27-.545a5 5 0 0 1-2.185-2.185C4 16.2 4 14.8 4 12V9a5 5 0 0 1 5-5M12 9c.932 0 1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C15 10.602 15 11.068 15 12s0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C13.398 15 12.932 15 12 15s-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C9 13.398 9 12.932 9 12s0-1.398.152-1.765a2 2 0 0 1 1.083-1.083C10.602 9 11.068 9 12 9"
+        },
+        {
+            "d": "M9 4v-2",
+            "motion": {
+                "duration": 280,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 4v-2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 4v-0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 4v-2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 4v-2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M15 4v-2",
+            "motion": {
+                "duration": 280,
+                "delay": 60,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 4v-2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 4v-0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 4v-2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 4v-2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20 9h2",
+            "motion": {
+                "duration": 280,
+                "delay": 120,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 9h2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 9h0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 9h2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 9h2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M20 15h2",
+            "motion": {
+                "duration": 280,
+                "delay": 180,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 15h2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 15h0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 15h2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M20 15h2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M15 20v2",
+            "motion": {
+                "duration": 280,
+                "delay": 240,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 20v2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 20v0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 20v2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M15 20v2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M9 20v2",
+            "motion": {
+                "duration": 280,
+                "delay": 300,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 20v2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 20v0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 20v2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M9 20v2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M4 15h-2",
+            "motion": {
+                "duration": 280,
+                "delay": 360,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 15h-2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 15h-0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 15h-2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 15h-2\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M4 9h-2",
+            "motion": {
+                "duration": 280,
+                "delay": 420,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 9h-2\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 9h-0.05\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 9h-2.5\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M4 9h-2\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M3 6h18M3 18h18"
+        },
+        {
+            "d": "M3 12h6M6.75 9.5S7.442 10.917 9 12c-1.557 1.083-2.25 2.5-2.25 2.5",
+            "motion": {
+                "duration": 450,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translateX(0px)"
+                    },
+                    {
+                        "transform": "translateX(-0.6px)"
+                    },
+                    {
+                        "transform": "translateX(3px)"
+                    },
+                    {
+                        "transform": "translateX(0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M12.5 12H21",
+            "motion": {
+                "duration": 450,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M12.5 12H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M12.5 12H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M16.5 12H21\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M12.5 12H21\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

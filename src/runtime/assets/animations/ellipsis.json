@@ -1,0 +1,83 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M5 12a1 1 0 1 1-2 0a1 1 0 0 1 2 0",
+            "motion": {
+                "duration": 340,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.4,
+                        "transform": "translateY(-3px)"
+                    },
+                    {
+                        "offset": 0.78,
+                        "transform": "translateY(.35px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M13 12a1 1 0 1 1-2 0a1 1 0 0 1 2 0",
+            "motion": {
+                "duration": 340,
+                "delay": 85,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.4,
+                        "transform": "translateY(-3px)"
+                    },
+                    {
+                        "offset": 0.78,
+                        "transform": "translateY(.35px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M21 12a1 1 0 1 1-2 0a1 1 0 0 1 2 0",
+            "motion": {
+                "duration": 340,
+                "delay": 170,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.4,
+                        "transform": "translateY(-3px)"
+                    },
+                    {
+                        "offset": 0.78,
+                        "transform": "translateY(.35px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,86 @@
+{
+    "default": "list",
+    "active": "grid",
+    "states": {
+        "list": {},
+        "grid": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M6 2c3 0 4 0 4 4s-1 4-4 4s-4 0-4-4s1-4 4-4ZM6 14c3 0 4 0 4 4s-1 4-4 4s-4 0-4-4s1-4 4-4Z",
+            "actions": {
+                "grid": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.64px)"
+                        },
+                        {
+                            "transform": "translateY(0.1152px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M14 4C15 4 16 4 18 4C20 4 21 4 22 4M14 8C15 8 16 8 17 8C18 8 19 8 19 8M14 16C15 16 16 16 18 16C20 16 21 16 22 16M14 20C15 20 16 20 17 20C18 20 19 20 19 20",
+            "endD": "M14 6C14 2 15 2 18 2C21 2 22 2 22 6M14 6C14 10 15 10 18 10C21 10 22 10 22 6M14 18C14 14 15 14 18 14C21 14 22 14 22 18M14 18C14 22 15 22 18 22C21 22 22 22 22 18",
+            "actions": {
+                "list": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.1444px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "grid": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(0.64px)"
+                        },
+                        {
+                            "transform": "translateY(-0.1152px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

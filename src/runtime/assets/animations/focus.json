@@ -1,0 +1,96 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M2 8Q2 2 8 2",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(2px, 2px)"
+                    },
+                    {
+                        "transform": "translate(-0.35px, -0.35px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M16 2Q22 2 22 8",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(-2px, 2px)"
+                    },
+                    {
+                        "transform": "translate(0.35px, -0.35px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M22 16Q22 22 16 22",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(-2px, -2px)"
+                    },
+                    {
+                        "transform": "translate(0.35px, 0.35px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M8 22Q2 22 2 16",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "transform": "translate(2px, -2px)"
+                    },
+                    {
+                        "transform": "translate(-0.35px, 0.35px)"
+                    },
+                    {
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0"
+        }
+    ]
+}

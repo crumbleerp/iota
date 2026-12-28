@@ -1,0 +1,35 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M18.5 5.5L5.5 18.5M18.5 18.5L5.5 5.5",
+            "motion": {
+                "duration": 280,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M18.5 5.5L5.5 18.5M18.5 18.5L5.5 5.5\")"
+                    },
+                    {
+                        "offset": 0.33,
+                        "transform": "none",
+                        "d": "path(\"M16.5 7.5L7.5 16.5M16.5 16.5L7.5 7.5\")"
+                    },
+                    {
+                        "offset": 0.72,
+                        "transform": "none",
+                        "d": "path(\"M18.85 5.15L5.15 18.85M18.85 18.85L5.15 5.15\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M18.5 5.5L5.5 18.5M18.5 18.5L5.5 5.5\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

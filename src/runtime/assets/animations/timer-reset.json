@@ -1,0 +1,31 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M5.022 10.4C6.286 7.574 8.698 6 12.059 6c10.725 0 10.45 16 0 16C7.808 22 4.411 18.842 4 14.8M4 6.8a5.28 5.28 0 0 1 0 4a5.64 5.64 0 0 1 4.098 0M15 2H9"
+        },
+        {
+            "d": "M12 14V10",
+            "origin": "12px 14px",
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "transform": "rotate(104deg)"
+                    },
+                    {
+                        "transform": "rotate(-9deg)"
+                    },
+                    {
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,67 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "origin": "12px 12px",
+            "d": "M8.15 5.3a2.45 2.45 0 1 0-4.9 0a2.45 2.45 0 1 0 4.9 0M7.38 7.08L12 12L21.7 16.45",
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "offset": 0.17,
+                        "transform": "rotate(2deg)"
+                    },
+                    {
+                        "offset": 0.44,
+                        "transform": "rotate(-22.8deg)"
+                    },
+                    {
+                        "offset": 0.54,
+                        "transform": "rotate(-22.8deg)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        },
+        {
+            "origin": "12px 12px",
+            "d": "M8.15 18.7a2.45 2.45 0 1 0-4.9 0a2.45 2.45 0 1 0 4.9 0M7.38 16.92L12 12L21.7 7.55",
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "offset": 0.17,
+                        "transform": "rotate(-2deg)"
+                    },
+                    {
+                        "offset": 0.44,
+                        "transform": "rotate(22.8deg)"
+                    },
+                    {
+                        "offset": 0.54,
+                        "transform": "rotate(22.8deg)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        }
+    ]
+}

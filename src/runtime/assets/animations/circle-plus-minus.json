@@ -1,0 +1,70 @@
+{
+    "default": "plus",
+    "active": "minus",
+    "states": {
+        "plus": {},
+        "minus": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M2 12a10 10 0 0 1 20 0c0 2.626-1.072 5.214-2.929 7.071A10.1 10.1 0 0 1 12 22a10.1 10.1 0 0 1-7.071-2.929A10.1 10.1 0 0 1 2 12"
+        },
+        {
+            "d": "M8 12H16M12 16V8",
+            "endD": "M8 12H16M12 12V12",
+            "origin": "12px 12px",
+            "actions": {
+                "plus": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(22deg)"
+                        },
+                        {
+                            "transform": "rotate(-7.92deg)"
+                        },
+                        {
+                            "transform": "rotate(0deg)"
+                        }
+                    ]
+                },
+                "minus": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.74)",
+                            "strokeWidth": 2.7027027027027026
+                        },
+                        {
+                            "transform": "scale(1.09)",
+                            "strokeWidth": 1.8348623853211008
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

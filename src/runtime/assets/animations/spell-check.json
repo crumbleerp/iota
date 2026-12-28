@@ -1,0 +1,137 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M10 9a3 3 0 1 1-6.001 0A3 3 0 0 1 10 9m0 3V6m4-3v9m0-3a3 3 0 1 0 6 0a3 3 0 0 0-6 0",
+            "origin": "12px 12px",
+            "actions": {
+                "checking": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.94)",
+                            "strokeWidth": 2.127659574468085
+                        },
+                        {
+                            "transform": "scale(1.015)",
+                            "strokeWidth": 1.9704433497536948
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M7.5 17.93Q9.5 18.65 10.31 20.5Q12.6 15.9 16.5 14.5",
+            "draw": 14,
+            "show": [
+                "correct"
+            ],
+            "origin": "12px 18px",
+            "actions": {
+                "correct": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9 15L15 21M15 15L9 21",
+            "show": [
+                "incorrect"
+            ],
+            "actions": {
+                "incorrect": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 15a3.4 3.4 0 1 1-3.4 3.4",
+            "show": [
+                "checking"
+            ],
+            "origin": "12px 18.4px",
+            "cycles": {
+                "checking": {
+                    "duration": 760,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "checking",
+    "states": {
+        "checking": {
+            "loop": true
+        },
+        "correct": {
+            "end": true
+        },
+        "incorrect": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {}
+}

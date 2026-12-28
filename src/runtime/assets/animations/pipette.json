@@ -1,0 +1,37 @@
+{
+    "source": "vadivam:pipette",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "path": 1
+        }
+    ],
+    "motion": {
+        "duration": 480,
+        "delay": 0,
+        "easing": "ease-in-out",
+        "frames": [
+            {
+                "transform": "translate(0px, 0px)"
+            },
+            {
+                "transform": "translate(0.7px, -0.7px)"
+            },
+            {
+                "transform": "translate(-2.35px, 2.35px)"
+            },
+            {
+                "transform": "translate(-2.35px, 2.35px)"
+            },
+            {
+                "transform": "translate(0.25px, -0.25px)"
+            },
+            {
+                "transform": "translate(0px, 0px)"
+            }
+        ]
+    }
+}

@@ -1,0 +1,37 @@
+{
+    "source": "vadivam:heart",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "origin": "12px 12px",
+            "motion": {
+                "duration": 380,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "scale(1)",
+                        "strokeWidth": 2.0
+                    },
+                    {
+                        "offset": 0.26,
+                        "transform": "scale(0.84)",
+                        "strokeWidth": 2.380952
+                    },
+                    {
+                        "offset": 0.57,
+                        "transform": "scale(1.075)",
+                        "strokeWidth": 1.860465
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "scale(1)",
+                        "strokeWidth": 2.0
+                    }
+                ]
+            }
+        }
+    ]
+}

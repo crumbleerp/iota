@@ -1,0 +1,29 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "path": 1,
+            "origin": "12px 15px",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "transform": "rotate(-65deg)"
+                    },
+                    {
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        }
+    ],
+    "source": "vadivam:droplet"
+}

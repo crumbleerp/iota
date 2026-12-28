@@ -1,0 +1,144 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "uploading": {
+            "loop": true
+        },
+        "done": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M15.5 21.62c-5.332.983-13.5.059-13.5-2.77V5.2C2 3.434 6.032 2 11 2s9 1.434 9 3.2v4.446M2 5.2c0 4.622 18 4.622 18 0M2 11.722c0 2.883 5.562 4.163 10.503 3.841",
+            "endD": "M13.632 21.877c-5.179.497-11.632-.512-11.632-3.027V5.2C2 3.434 6.032 2 11 2s9 1.434 9 3.2v4.446M2 5.2c0 4.622 18 4.622 18 0M2 11.722c0 2.883 5.562 4.163 10.503 3.841",
+            "actions": {
+                "uploading": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateY(0px)"
+                        },
+                        {
+                            "transform": "translateY(-0.68px)"
+                        },
+                        {
+                            "transform": "translateY(0.1224px)"
+                        },
+                        {
+                            "transform": "translateY(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M19 22v-9m-3 2.7s1.7-.831 3-2.7c1.3 1.869 3 2.7 3 2.7",
+            "motion": {
+                "duration": 380,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.26,
+                        "transform": "translateY(0.85px)"
+                    },
+                    {
+                        "offset": 0.55,
+                        "transform": "translateY(-1.1px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "uploading"
+            ]
+        },
+        {
+            "d": "M16.1 18.8l2.03 1.885 3.77 -3.915",
+            "draw": 9,
+            "show": [
+                "done"
+            ],
+            "origin": "19px 18px",
+            "actions": {
+                "done": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16.883 16.683l4.234 4.234m-4.234 0l4.234 -4.234",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

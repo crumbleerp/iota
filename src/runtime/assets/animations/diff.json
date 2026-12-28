@@ -1,0 +1,57 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M7 9H17M12 14V4",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.24,
+                        "transform": "translateY(1.45px)"
+                    },
+                    {
+                        "offset": 0.56,
+                        "transform": "translateY(-1.7px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M7 20H17",
+            "motion": {
+                "duration": 360,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translateY(0px)"
+                    },
+                    {
+                        "offset": 0.24,
+                        "transform": "translateY(-1.45px)"
+                    },
+                    {
+                        "offset": 0.56,
+                        "transform": "translateY(1.7px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translateY(0px)"
+                    }
+                ]
+            }
+        }
+    ]
+}

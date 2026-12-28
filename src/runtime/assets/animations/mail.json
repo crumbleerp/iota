@@ -1,0 +1,161 @@
+{
+    "default": "closed",
+    "active": "open",
+    "states": {
+        "closed": {},
+        "open": {
+            "end": true
+        },
+        "unread": {}
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M2 7V15Q2 21 8 21H16Q22 21 22 15V7L14 12Q12 13.25 10 12Z",
+            "endD": "M2 10V15Q2 21 8 21H16Q22 21 22 15V10L14 15Q12 16.25 10 15Z",
+            "show": [
+                "closed",
+                "open"
+            ],
+            "actions": {
+                "closed": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 7V15Q2 21 8 21H16Q22 21 22 15V7L14 12Q12 13.25 10 12Z\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 7.57V15Q2 21 8 21H16Q22 21 22 15V7.57L14 12.57Q12 13.82 10 12.57Z\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 7V15Q2 21 8 21H16Q22 21 22 15V7L14 12Q12 13.25 10 12Z\")"
+                        }
+                    ]
+                },
+                "open": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 10V15Q2 21 8 21H16Q22 21 22 15V10L14 15Q12 16.25 10 15Z\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 9.43V15Q2 21 8 21H16Q22 21 22 15V9.43L14 14.43Q12 15.68 10 14.43Z\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 10V15Q2 21 8 21H16Q22 21 22 15V10L14 15Q12 16.25 10 15Z\")"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M2 7Q2 3 6 3H18Q22 3 22 7",
+            "endD": "M6 8Q6 2 9 2H15Q18 2 18 8",
+            "show": [
+                "closed",
+                "open"
+            ],
+            "actions": {
+                "closed": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 7Q2 3 6 3H18Q22 3 22 7\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2.76 7.19Q2.76 2.81 6.57 2.81H17.43Q21.24 2.81 21.24 7.19\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M2 7Q2 3 6 3H18Q22 3 22 7\")"
+                        }
+                    ]
+                },
+                "open": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "d": "path(\"M6 8Q6 2 9 2H15Q18 2 18 8\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M5.24 7.81Q5.24 2.19 8.43 2.19H15.57Q18.76 2.19 18.76 7.81\")"
+                        },
+                        {
+                            "transform": "none",
+                            "d": "path(\"M6 8Q6 2 9 2H15Q18 2 18 8\")"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M10 6H14",
+            "draw": 4.2
+        },
+        {
+            "d": "M10 10H14",
+            "draw": 4.2
+        },
+        {
+            "d": "M2 7V15Q2 21 8 21H16Q22 21 22 15V10M2 7L10 12Q12 13.25 14 12L17 10M2 7Q2 3 6 3H13",
+            "show": [
+                "unread"
+            ]
+        },
+        {
+            "d": "M17 5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0Z",
+            "show": [
+                "unread"
+            ],
+            "origin": "19.5px 5px",
+            "actions": {
+                "unread": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.62)",
+                            "strokeWidth": 3.2258064516129035
+                        },
+                        {
+                            "transform": "scale(1.16)",
+                            "strokeWidth": 1.7241379310344829
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}

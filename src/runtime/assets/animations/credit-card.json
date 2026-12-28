@@ -1,0 +1,161 @@
+{
+    "source": "vadivam:credit-card",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "origin": "12px 12px",
+            "actions": {
+                "checking": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.94)",
+                            "strokeWidth": 2.127659574468085
+                        },
+                        {
+                            "transform": "scale(1.015)",
+                            "strokeWidth": 1.9704433497536948
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M14 14.5l1.9 2 3.1-4",
+            "draw": 9,
+            "show": [
+                "verified"
+            ],
+            "origin": "17px 14px",
+            "actions": {
+                "verified": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M14.5 12.5l4 4m-4 0l4-4",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16.5 11.8a2.7 2.7 0 1 1-2.7 2.7",
+            "show": [
+                "checking"
+            ],
+            "origin": "16.5px 14.5px",
+            "cycles": {
+                "checking": {
+                    "duration": 760,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "checking": {
+            "loop": true
+        },
+        "verified": {
+            "end": true
+        },
+        "failed": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "verified",
+    "actions": {
+        "idle": {
+            "duration": 420,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "rotate(0deg)"
+                },
+                {
+                    "transform": "rotate(-4deg)"
+                },
+                {
+                    "transform": "rotate(1.44deg)"
+                },
+                {
+                    "transform": "rotate(0deg)"
+                }
+            ]
+        }
+    }
+}

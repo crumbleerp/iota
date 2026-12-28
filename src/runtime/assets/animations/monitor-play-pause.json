@@ -1,0 +1,150 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M15.6 17H8.4c-2.24 0-3.36 0-4.216-.436a4 4 0 0 1-1.748-1.748C2 13.96 2 12.84 2 10.6V9.4c0-2.24 0-3.36.436-4.216a4 4 0 0 1 1.748-1.748C5.04 3 6.16 3 8.4 3h7.2c2.24 0 3.36 0 4.216.436a4 4 0 0 1 1.748 1.748C22 6.04 22 7.16 22 9.4v1.2c0 2.24 0 3.36-.436 4.216a4 4 0 0 1-1.748 1.748C18.96 17 17.84 17 15.6 17M12 17v3.658m3.333.342a16.4 16.4 0 0 0-6.666 0"
+        },
+        {
+            "d": "M9.6 7Q9.6 6.3 10.4 6.8L15 10L10.4 13.2Q9.6 13.7 9.6 13L9.6 7",
+            "endD": "M14 7Q14 7 14 7L14 10L14 13Q14 13 14 13L14 7",
+            "show": [
+                "play",
+                "pause"
+            ],
+            "actions": {
+                "play": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1.1px)"
+                        },
+                        {
+                            "transform": "translateX(-0.209px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "pause": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.74px)"
+                        },
+                        {
+                            "transform": "translateX(0.1406px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.6 7V13",
+            "endD": "M10 7V13",
+            "show": [
+                "play",
+                "pause"
+            ],
+            "actions": {
+                "play": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1.1px)"
+                        },
+                        {
+                            "transform": "translateX(-0.209px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                },
+                "pause": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(0.74px)"
+                        },
+                        {
+                            "transform": "translateX(-0.1406px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9 7H15V13H9Z",
+            "show": [
+                "stop"
+            ],
+            "origin": "12px 10px",
+            "actions": {
+                "stop": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "play",
+    "states": {
+        "play": {},
+        "pause": {
+            "end": true
+        },
+        "stop": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "pause"
+}

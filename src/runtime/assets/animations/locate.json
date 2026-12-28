@@ -1,0 +1,163 @@
+{
+    "source": "vadivam:locate-fixed",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "origin": "12px 12px",
+            "actions": {
+                "idle": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.82)",
+                            "strokeWidth": 2.4390243902439024
+                        },
+                        {
+                            "transform": "scale(1.035)",
+                            "strokeWidth": 1.9323671497584543
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                },
+                "locating": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.94)",
+                            "strokeWidth": 2.127659574468085
+                        },
+                        {
+                            "transform": "scale(1.015)",
+                            "strokeWidth": 1.9704433497536948
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "path": 1,
+            "show": [
+                "fixed"
+            ],
+            "draw": 16,
+            "origin": "12px 12px",
+            "actions": {
+                "fixed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 8.8a3.2 3.2 0 1 1-3.2 3.2",
+            "show": [
+                "locating"
+            ],
+            "origin": "12px 12px",
+            "cycles": {
+                "locating": {
+                    "duration": 830,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M10 10l4 4m-4 0l4-4",
+            "show": [
+                "unavailable"
+            ],
+            "actions": {
+                "unavailable": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "locating": {
+            "loop": true
+        },
+        "fixed": {
+            "end": true
+        },
+        "unavailable": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "fixed"
+}

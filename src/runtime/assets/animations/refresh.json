@@ -1,0 +1,110 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "refreshing": {
+            "loop": true
+        },
+        "refreshed": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M21 8C19.4 4.2 16.2 2 12 2C6.78 2 2.5 5.95 2 11M21.8 3Q20.86 5.5 21.8 8Q19.3 7.04 16.8 8M3 16C4.6 19.8 7.8 22 12 22C17.22 22 21.5 18.05 22 13M2.2 21Q3.14 18.5 2.2 16Q4.7 16.96 7.2 16",
+            "origin": "12px 12px",
+            "motion": {
+                "duration": 480,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "rotate(0deg) scale(1)",
+                        "strokeWidth": 2
+                    },
+                    {
+                        "offset": 0.16,
+                        "transform": "rotate(5deg) scale(0.81)",
+                        "strokeWidth": 2.46914
+                    },
+                    {
+                        "offset": 0.57,
+                        "transform": "rotate(290deg) scale(0.81)",
+                        "strokeWidth": 2.46914
+                    },
+                    {
+                        "offset": 0.8,
+                        "transform": "rotate(357deg) scale(0.94)",
+                        "strokeWidth": 2.12766
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "rotate(360deg) scale(1)",
+                        "strokeWidth": 2
+                    }
+                ]
+            },
+            "cycles": {
+                "refreshing": {
+                    "d": "M19.2 8.8C17.92 5.76 15.36 4 12 4C7.824 4 4.4 7.16 4 11.2M19.84 4.8Q19.088 6.8 19.84 8.8Q17.84 8.032 15.84 8.8M4.8 15.2C6.08 18.24 8.64 20 12 20C16.176 20 19.6 16.84 20 12.8M4.16 19.2Q4.912 17.2 4.16 15.2Q6.16 15.968 8.16 15.2",
+                    "duration": 720,
+                    "delay": 140,
+                    "easing": "linear",
+                    "symmetry": 2,
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9 12l2.04 1.89q2.31 -2.97 3.96 -3.93",
+            "draw": 10,
+            "show": [
+                "refreshed"
+            ]
+        },
+        {
+            "d": "M9.96 9.96l4.08 4.08m-4.08 0l4.08 -4.08",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "impact": {},
+    "actions": {
+        "refreshing": {
+            "duration": 420,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "rotate(0deg)"
+                },
+                {
+                    "transform": "rotate(27deg)"
+                },
+                {
+                    "transform": "rotate(-9.72deg)"
+                },
+                {
+                    "transform": "rotate(0deg)"
+                }
+            ]
+        }
+    }
+}

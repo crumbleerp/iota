@@ -1,0 +1,48 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M12 2v2M12 20v2M2 12h2M20 12h2M4.22 4.22l2.22 2.22M17.56 17.56l2.22 2.22M4.22 19.78l2.22-2.22M17.56 6.44l2.22-2.22",
+            "origin": "12px 12px",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "rotate(0deg)"
+                    },
+                    {
+                        "transform": "rotate(38deg)"
+                    },
+                    {
+                        "transform": "rotate(0deg)"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M16.44 12a4.44 4.44 0 1 1-8.88 0a4.44 4.44 0 1 1 8.88 0",
+            "origin": "12px 12px",
+            "motion": {
+                "duration": 420,
+                "delay": 0,
+                "easing": "var(--ease-settle)",
+                "frames": [
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2.0
+                    },
+                    {
+                        "transform": "scale(0.7)",
+                        "strokeWidth": 2.857142857142857
+                    },
+                    {
+                        "transform": "scale(1)",
+                        "strokeWidth": 2.0
+                    }
+                ]
+            }
+        }
+    ]
+}

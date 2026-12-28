@@ -1,0 +1,74 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M4 2.5v19l2-1l2 1l2-1l2 1l2-1l2 1l2-1l2 1v-19l-2 1l-2-1l-2 1l-2-1l-2 1l-2-1l-2 1z"
+        },
+        {
+            "d": "M8.5 8h7",
+            "motion": {
+                "duration": 380,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 8h7\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 8h0.1\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 8h7\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M8.5 12h7",
+            "motion": {
+                "duration": 380,
+                "delay": 75,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 12h7\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 12h0.1\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 12h7\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M8.5 16h4",
+            "motion": {
+                "duration": 380,
+                "delay": 150,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 16h4\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 16h0.1\")"
+                    },
+                    {
+                        "transform": "none",
+                        "d": "path(\"M8.5 16h4\")"
+                    }
+                ]
+            }
+        }
+    ]
+}

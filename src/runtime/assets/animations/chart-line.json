@@ -1,0 +1,103 @@
+{
+    "source": "vadivam:chart-line",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0
+        },
+        {
+            "d": "M2 16L6 13Q8 11 10.5 13Q12.5 15 15 13L21 8",
+            "motion": {
+                "duration": 620,
+                "delay": 0,
+                "easing": "linear",
+                "frames": [
+                    {
+                        "transform": "none",
+                        "offset": 0,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q12.5 15 15 13L21 8\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.12,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q12.5 15 15 13L21 8\")",
+                        "opacity": 0
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.13,
+                        "d": "path(\"M2 16L2 16Q2 16 2 16Q2 16 2 16L2 16\")",
+                        "opacity": 0
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.19,
+                        "d": "path(\"M2 16L3.273 15.045Q3.273 15.045 3.273 15.045Q3.273 15.045 3.273 15.045L3.273 15.045\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.3214,
+                        "d": "path(\"M2 16L6 13Q6 13 6 13Q6 13 6 13L6 13\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.3693,
+                        "d": "path(\"M2 16L6 13Q6.5 12.5 7.031 12.25Q7.031 12.25 7.031 12.25L7.031 12.25\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.4171,
+                        "d": "path(\"M2 16L6 13Q7 12 8.125 12Q8.125 12 8.125 12L8.125 12\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.465,
+                        "d": "path(\"M2 16L6 13Q7.5 11.5 9.281 12.25Q9.281 12.25 9.281 12.25L9.281 12.25\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.5128,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q10.5 13 10.5 13L10.5 13\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.5606,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q11 13.5 11.531 13.75L11.531 13.75\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.6085,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q11.5 14 12.625 14L12.625 14\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.6563,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q12 14.5 13.781 13.75L13.781 13.75\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 0.7042,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q12.5 15 15 13L15 13\")",
+                        "opacity": 1
+                    },
+                    {
+                        "transform": "none",
+                        "offset": 1,
+                        "d": "path(\"M2 16L6 13Q8 11 10.5 13Q12.5 15 15 13L21 8\")",
+                        "opacity": 1
+                    }
+                ]
+            }
+        }
+    ]
+}

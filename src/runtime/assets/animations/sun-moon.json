@@ -1,0 +1,73 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M16.44 12C16.44 14.45 14.45 16.44 12 16.44C9.55 16.44 7.56 14.45 7.56 12C7.56 9.55 9.55 7.56 12 7.56C14.45 7.56 16.44 9.55 16.44 12Z",
+            "endD": "M22 13.88C21.22 22.35 9.92 24.66 4.56 18.59C-.19 13.2 1.64 2.8 10.22 2C7.8 5.29 8.5 10.03 10.65 12.54C13.07 15.37 18.31 16.62 22 13.88Z",
+            "origin": "12px 12px",
+            "actions": {
+                "dark": {
+                    "duration": 420,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(-12deg)"
+                        },
+                        {
+                            "transform": "rotate(4.32deg)"
+                        },
+                        {
+                            "transform": "rotate(0deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 2.002v2.222m0 15.556v2.222M4.224 12H2.002m19.996 0h-2.222m0-7.776l-2.222 2.221M4.224 4.224l2.222 2.221m0 11.11l-2.222 2.22m15.552 0l-2.222-2.22",
+            "draw": 3.2,
+            "reverse": true,
+            "origin": "12px 12px",
+            "start": "rotate(0deg)",
+            "end": "rotate(45deg)"
+        }
+    ],
+    "default": "light",
+    "states": {
+        "light": {},
+        "dark": {
+            "end": true
+        }
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "dark",
+    "actions": {
+        "light": {
+            "duration": 420,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "rotate(0deg)"
+                },
+                {
+                    "transform": "rotate(22deg)"
+                },
+                {
+                    "transform": "rotate(-7.92deg)"
+                },
+                {
+                    "transform": "rotate(0deg)"
+                }
+            ]
+        }
+    }
+}

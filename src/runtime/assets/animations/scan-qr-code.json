@@ -1,0 +1,270 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M2 8c0-1.864 0-2.796.305-3.53a4 4 0 0 1 2.164-2.165C5.204 2 6.136 2 8 2",
+            "motion": {
+                "duration": 410,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.39,
+                        "transform": "translate(1px, 1px)"
+                    },
+                    {
+                        "offset": 0.74,
+                        "transform": "translate(-0.3px, -0.3px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            },
+            "cycles": {
+                "scanning": {
+                    "duration": 820,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "translate(0px, 0px)"
+                        },
+                        {
+                            "offset": 0.39,
+                            "transform": "translate(1px, 1px)"
+                        },
+                        {
+                            "offset": 0.74,
+                            "transform": "translate(-0.3px, -0.3px)"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "translate(0px, 0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M16 2c1.864 0 2.796 0 3.53.305a4 4 0 0 1 2.165 2.164C22 5.204 22 6.136 22 8",
+            "motion": {
+                "duration": 410,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.39,
+                        "transform": "translate(-1px, 1px)"
+                    },
+                    {
+                        "offset": 0.74,
+                        "transform": "translate(0.3px, -0.3px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            },
+            "cycles": {
+                "scanning": {
+                    "duration": 820,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "translate(0px, 0px)"
+                        },
+                        {
+                            "offset": 0.39,
+                            "transform": "translate(-1px, 1px)"
+                        },
+                        {
+                            "offset": 0.74,
+                            "transform": "translate(0.3px, -0.3px)"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "translate(0px, 0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M22 16c0 1.864 0 2.796-.305 3.53a4 4 0 0 1-2.164 2.165C18.796 22 17.864 22 16 22",
+            "motion": {
+                "duration": 410,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.39,
+                        "transform": "translate(-1px, -1px)"
+                    },
+                    {
+                        "offset": 0.74,
+                        "transform": "translate(0.3px, 0.3px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            },
+            "cycles": {
+                "scanning": {
+                    "duration": 820,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "translate(0px, 0px)"
+                        },
+                        {
+                            "offset": 0.39,
+                            "transform": "translate(-1px, -1px)"
+                        },
+                        {
+                            "offset": 0.74,
+                            "transform": "translate(0.3px, 0.3px)"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "translate(0px, 0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8 22c-1.864 0-2.796 0-3.53-.305a4 4 0 0 1-2.165-2.164C2 18.796 2 17.864 2 16",
+            "motion": {
+                "duration": 410,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "translate(0px, 0px)"
+                    },
+                    {
+                        "offset": 0.39,
+                        "transform": "translate(1px, -1px)"
+                    },
+                    {
+                        "offset": 0.74,
+                        "transform": "translate(-0.3px, 0.3px)"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "translate(0px, 0px)"
+                    }
+                ]
+            },
+            "cycles": {
+                "scanning": {
+                    "duration": 820,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "offset": 0,
+                            "transform": "translate(0px, 0px)"
+                        },
+                        {
+                            "offset": 0.39,
+                            "transform": "translate(1px, -1px)"
+                        },
+                        {
+                            "offset": 0.74,
+                            "transform": "translate(-0.3px, 0.3px)"
+                        },
+                        {
+                            "offset": 1,
+                            "transform": "translate(0px, 0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8 6c.465 0 .697 0 .888.051a1.5 1.5 0 0 1 1.06 1.06C10 7.304 10 7.536 10 8s0 .697-.051.888a1.5 1.5 0 0 1-1.06 1.06C8.697 10 8.464 10 8 10s-.697 0-.888-.051a1.5 1.5 0 0 1-1.06-1.06C6 8.697 6 8.464 6 8s0-.697.051-.888a1.5 1.5 0 0 1 1.06-1.06C7.304 6 7.536 6 8 6m8 0c.465 0 .698 0 .888.051a1.5 1.5 0 0 1 1.06 1.06C18 7.304 18 7.536 18 8s0 .697-.051.888a1.5 1.5 0 0 1-1.06 1.06C16.697 10 16.464 10 16 10s-.697 0-.888-.051a1.5 1.5 0 0 1-1.06-1.06C14 8.697 14 8.464 14 8s0-.697.051-.888a1.5 1.5 0 0 1 1.06-1.06C15.303 6 15.536 6 16 6m-8 8c.465 0 .697 0 .888.051a1.5 1.5 0 0 1 1.06 1.06c.052.191.052.424.052.889s0 .698-.051.888a1.5 1.5 0 0 1-1.06 1.06C8.697 18 8.464 18 8 18s-.697 0-.888-.051a1.5 1.5 0 0 1-1.06-1.06C6 16.697 6 16.464 6 16s0-.697.051-.888a1.5 1.5 0 0 1 1.06-1.06C7.304 14 7.536 14 8 14m6 0h4m-4 4h.01M18 18h.01",
+            "show": [
+                "idle",
+                "scanning"
+            ]
+        },
+        {
+            "d": "M7 12L10.5 15.5Q13.8 10.7 17 8.8",
+            "show": [
+                "matched"
+            ],
+            "draw": 16
+        },
+        {
+            "d": "M8.6 8.6L15.4 15.4M8.6 15.4L15.4 8.6",
+            "show": [
+                "failed"
+            ]
+        }
+    ],
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "scanning": {
+            "loop": true
+        },
+        "matched": {
+            "end": true
+        },
+        "failed": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "actions": {
+        "scanning": {
+            "duration": 380,
+            "delay": 0,
+            "easing": "ease-in-out",
+            "frames": [
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                },
+                {
+                    "transform": "scale(0.89)",
+                    "strokeWidth": 2.247191011235955
+                },
+                {
+                    "transform": "scale(1.025)",
+                    "strokeWidth": 1.9512195121951221
+                },
+                {
+                    "transform": "scale(1)",
+                    "strokeWidth": 2
+                }
+            ]
+        }
+    }
+}

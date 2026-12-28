@@ -1,0 +1,126 @@
+{
+    "source": "vadivam:screen-share",
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "path": 0,
+            "show": [
+                "on"
+            ]
+        },
+        {
+            "path": 1,
+            "show": [
+                "on"
+            ],
+            "actions": {
+                "on": {
+                    "duration": 360,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(1px)"
+                        },
+                        {
+                            "transform": "translateX(-0.19px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12.05 17H8.4c-2.24 0-3.36 0-4.216-.436a4 4 0 0 1-1.748-1.748C2 13.96 2 12.84 2 10.6V6.95M12 17v3.658M7.95 3h4.522M22 11.46V13a4 4 0 0 1-1.197 2.853M15.333 21a16.4 16.4 0 0 0-6.666 0M15 9l6-6m-5.038-.265S18.199 3.503 21 3c-.503 2.801.265 5.038.265 5.038",
+            "show": [
+                "off"
+            ]
+        },
+        {
+            "d": "M2 2L22 22",
+            "show": [
+                "off"
+            ],
+            "draw": 29,
+            "actions": {
+                "off": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 0.25
+                        },
+                        {
+                            "transform": "none",
+                            "opacity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "path": 0,
+            "show": [
+                "blocked"
+            ],
+            "actions": {
+                "blocked": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M12 6.5v4M12 13.5v.1",
+            "show": [
+                "blocked"
+            ]
+        }
+    ],
+    "default": "on",
+    "states": {
+        "on": {},
+        "off": {
+            "end": true
+        },
+        "blocked": {}
+    },
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "impact": {},
+    "active": "off"
+}

@@ -1,0 +1,153 @@
+{
+    "origin": "12px 12px",
+    "layers": [
+        {
+            "d": "M4 7Q4 2 9 2H15Q20 2 20 7V17Q20 22 15 22H9Q4 22 4 17ZM4 10H20"
+        },
+        {
+            "d": "M7.5 14h1",
+            "motion": {
+                "duration": 230,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M7.5 14h1\")"
+                    },
+                    {
+                        "offset": 0.4,
+                        "transform": "none",
+                        "d": "path(\"M7.99 14.82h0.02\")"
+                    },
+                    {
+                        "offset": 0.75,
+                        "transform": "none",
+                        "d": "path(\"M7.325 13.84h1.35\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M7.5 14h1\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M11.5 14h1"
+        },
+        {
+            "d": "M15.5 14h1",
+            "motion": {
+                "duration": 230,
+                "delay": 300,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M15.5 14h1\")"
+                    },
+                    {
+                        "offset": 0.4,
+                        "transform": "none",
+                        "d": "path(\"M15.99 14.82h0.02\")"
+                    },
+                    {
+                        "offset": 0.75,
+                        "transform": "none",
+                        "d": "path(\"M15.325 13.84h1.35\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M15.5 14h1\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M7.5 18h1"
+        },
+        {
+            "d": "M11.5 18h1",
+            "motion": {
+                "duration": 230,
+                "delay": 150,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M11.5 18h1\")"
+                    },
+                    {
+                        "offset": 0.4,
+                        "transform": "none",
+                        "d": "path(\"M11.99 18.82h0.02\")"
+                    },
+                    {
+                        "offset": 0.75,
+                        "transform": "none",
+                        "d": "path(\"M11.325 17.84h1.35\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M11.5 18h1\")"
+                    }
+                ]
+            }
+        },
+        {
+            "d": "M15.5 18h1"
+        },
+        {
+            "d": "M9 4.55h6M9 7.45h6",
+            "motion": {
+                "duration": 920,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "none",
+                        "d": "path(\"M9 4.55h6M9 7.45h6\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.11,
+                        "transform": "none",
+                        "d": "path(\"M11.995 4.55h0.01M11.995 7.45h0.01\")",
+                        "opacity": 0
+                    },
+                    {
+                        "offset": 0.42,
+                        "transform": "none",
+                        "d": "path(\"M11.995 4.55h0.01M11.995 7.45h0.01\")",
+                        "opacity": 0
+                    },
+                    {
+                        "offset": 0.57,
+                        "transform": "none",
+                        "d": "path(\"M8.7 4.55h6.6M8.7 7.45h6.6\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 0.67,
+                        "transform": "none",
+                        "d": "path(\"M9 4.55h6M9 7.45h6\")",
+                        "opacity": 1
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "none",
+                        "d": "path(\"M9 4.55h6M9 7.45h6\")",
+                        "opacity": 1
+                    }
+                ]
+            }
+        }
+    ]
+}

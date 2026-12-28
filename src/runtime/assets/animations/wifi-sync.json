@@ -1,0 +1,169 @@
+{
+    "default": "idle",
+    "states": {
+        "idle": {},
+        "syncing": {
+            "loop": true
+        },
+        "synced": {
+            "end": true
+        },
+        "failed": {
+            "end": true
+        }
+    },
+    "origin": "12px 12px",
+    "transition": {
+        "duration": 300,
+        "easing": "var(--ease-settle)"
+    },
+    "layers": [
+        {
+            "d": "M2 6.983c5.603-5.31 14.397-5.31 20 0M19 10.4c-3.866-3.867-10.134-3.867-14 0",
+            "origin": "12px 12px",
+            "actions": {
+                "syncing": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.94)",
+                            "strokeWidth": 2.127659574468085
+                        },
+                        {
+                            "transform": "scale(1.015)",
+                            "strokeWidth": 1.9704433497536948
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8 14C8 14 10 14 12 14C14 14 16 14 16 14M14.15 12.35Q14.95 13.4 16 14Q14.95 14.6 14.15 15.65M16 20C16 20 14 20 12 20C10 20 8 20 8 20M9.85 21.65Q9.05 20.6 8 20Q9.05 19.4 9.85 18.35",
+            "origin": "12px 17px",
+            "motion": {
+                "duration": 750,
+                "delay": 0,
+                "easing": "ease-in-out",
+                "frames": [
+                    {
+                        "offset": 0,
+                        "transform": "rotate(0deg)",
+                        "d": "path(\"M8 14C8 14 10 14 12 14C14 14 16 14 16 14M14.15 12.35Q14.95 13.4 16 14Q14.95 14.6 14.15 15.65M16 20C16 20 14 20 12 20C10 20 8 20 8 20M9.85 21.65Q9.05 20.6 8 20Q9.05 19.4 9.85 18.35\")"
+                    },
+                    {
+                        "offset": 0.23,
+                        "transform": "rotate(0deg)",
+                        "d": "path(\"M8.16 15.05C8.9 13.6 10.3 12.7 12 12.7C13.9 12.7 15.48 13.85 16.08 15.65M13.61 14.94Q14.89 15.05 16.08 15.65Q16.16 14.15 16.45 13.17M15.84 18.95C15.1 20.4 13.7 21.3 12 21.3C10.1 21.3 8.52 20.15 7.92 18.35M10.39 19.06Q9.11 18.95 7.92 18.35Q7.84 19.85 7.55 20.83\")"
+                    },
+                    {
+                        "offset": 0.77,
+                        "transform": "rotate(360deg)",
+                        "d": "path(\"M8.16 15.05C8.9 13.6 10.3 12.7 12 12.7C13.9 12.7 15.48 13.85 16.08 15.65M13.61 14.94Q14.89 15.05 16.08 15.65Q16.16 14.15 16.45 13.17M15.84 18.95C15.1 20.4 13.7 21.3 12 21.3C10.1 21.3 8.52 20.15 7.92 18.35M10.39 19.06Q9.11 18.95 7.92 18.35Q7.84 19.85 7.55 20.83\")"
+                    },
+                    {
+                        "offset": 1,
+                        "transform": "rotate(360deg)",
+                        "d": "path(\"M8 14C8 14 10 14 12 14C14 14 16 14 16 14M14.15 12.35Q14.95 13.4 16 14Q14.95 14.6 14.15 15.65M16 20C16 20 14 20 12 20C10 20 8 20 8 20M9.85 21.65Q9.05 20.6 8 20Q9.05 19.4 9.85 18.35\")"
+                    }
+                ]
+            },
+            "show": [
+                "idle",
+                "syncing"
+            ],
+            "cycles": {
+                "syncing": {
+                    "d": "M8.16 15.05C8.9 13.6 10.3 12.7 12 12.7C13.9 12.7 15.48 13.85 16.08 15.65M13.61 14.94Q14.89 15.05 16.08 15.65Q16.16 14.15 16.45 13.17M15.84 18.95C15.1 20.4 13.7 21.3 12 21.3C10.1 21.3 8.52 20.15 7.92 18.35M10.39 19.06Q9.11 18.95 7.92 18.35Q7.84 19.85 7.55 20.83",
+                    "duration": 640,
+                    "delay": 0,
+                    "easing": "linear",
+                    "frames": [
+                        {
+                            "transform": "rotate(0deg)"
+                        },
+                        {
+                            "transform": "rotate(360deg)"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M8.2 17.3l2.66 2.47 4.94 -5.13",
+            "draw": 12,
+            "show": [
+                "synced"
+            ],
+            "origin": "12px 17px",
+            "actions": {
+                "synced": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        },
+                        {
+                            "transform": "scale(0.72)",
+                            "strokeWidth": 2.7777777777777777
+                        },
+                        {
+                            "transform": "scale(1.1)",
+                            "strokeWidth": 1.8181818181818181
+                        },
+                        {
+                            "transform": "scale(1)",
+                            "strokeWidth": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "d": "M9.226 14.526l5.548 5.548m-5.548 0l5.548 -5.548",
+            "show": [
+                "failed"
+            ],
+            "actions": {
+                "failed": {
+                    "duration": 380,
+                    "delay": 0,
+                    "easing": "ease-in-out",
+                    "frames": [
+                        {
+                            "transform": "translateX(0px)"
+                        },
+                        {
+                            "transform": "translateX(-0.76px)"
+                        },
+                        {
+                            "transform": "translateX(0.76px)"
+                        },
+                        {
+                            "transform": "translateX(-0.3648px)"
+                        },
+                        {
+                            "transform": "translateX(0.1824px)"
+                        },
+                        {
+                            "transform": "translateX(0px)"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "impact": {}
+}
