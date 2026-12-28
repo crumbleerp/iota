@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- Select aligns trailing icons, exposes clear and delete actions by name and supports keyboard clearing. Listbox options communicate disabled state.
+
 ## 0.2.5
 
 - Field keeps the placeholder visible with a custom caret and preserves highlighted border colors in dark mode across text and date inputs.
