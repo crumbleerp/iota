@@ -4,7 +4,7 @@ import popover from '../popover/Popover.theme.ts'
 export default {
     slots: {
         ...popover.slots,
-        content: `${popover.slots.content} overlay-tooltip h-auto max-w-xs rounded-md border-0 bg-(--popup-surface) px-3 py-1.5 text-inverted shadow-sm`,
+        content: `${popover.slots.content} overlay-tooltip h-auto max-w-xs rounded-md border-0 bg-(--popup-surface) px-3 py-1.5 text-inverted`,
         text: 'whitespace-normal wrap-anywhere',
     },
 }
