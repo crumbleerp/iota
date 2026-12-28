@@ -1,11 +1,11 @@
 <script setup>
-import {guideAt} from '../guides'
+import { guideAt } from '../guides'
 import { pages, repo, catalog } from '../../.cache/content/index.json'
 const route = useRoute()
 const index = pages.findIndex((p) => p.url === route.path.replace(/\/?$/, '/'))
 if (index < 0) throw createError({ statusCode: 404, statusMessage: 'Page not found' })
 const page = pages[index]
-const { data: guide } = await useAsyncData('guide-' + index, () => guideAt(index), {deep:false})
+const { data: guide } = await useAsyncData('guide-' + index, () => guideAt(index), { deep: false })
 const article = ref()
 const groups = Object.entries(
     Object.groupBy(
@@ -13,13 +13,13 @@ const groups = Object.entries(
         (p) => p.group,
     ),
 )
-const images = import.meta.glob('../previews/*/*.webp',{query:'?no-inline',import:'default',eager:true})
+const images = import.meta.glob('../previews/*/*.webp', { query: '?no-inline', import: 'default', eager: true })
 const toc = [
-    ...(page.url===catalog?groups.map(([label])=>({label,to:'#'+label.toLowerCase()})):[]),
+    ...(page.url === catalog ? groups.map(([label]) => ({ label, to: '#' + label.toLowerCase() })) : []),
     ...(guide.value.items || []).map((item) => ({ label: item.label, to: '#' + item.value })),
     ...guide.value.headings.map((h) => ({ label: h.label, to: '#' + h.id })),
-    ...(guide.value.theme ? [{label:'Theme', to:'#component-theme'}] : []),
-    ...(guide.value.changes?.length ? [{label:'Changelog', to:'#changelog'}] : []),
+    ...(guide.value.theme ? [{ label: 'Theme', to: '#component-theme' }] : []),
+    ...(guide.value.changes?.length ? [{ label: 'Changelog', to: '#changelog' }] : []),
 ]
 useSeoMeta({ description: page.description })
 useHead({ title: page.title + ' · Iota', link: [{ rel: 'canonical', href: 'https://iota.xlsft.com' + page.url }] })
@@ -35,7 +35,7 @@ onMounted(() => {
     <UIContainer>
         <div class="layout">
             <article ref="article" class="document">
-                <div class="row" v-if="page.url!==catalog">
+                <div class="row" v-if="page.url !== catalog">
                     <UIBadge color="neutral" :label="page.group" variant="soft" />
                     <UIButton
                         v-if="guide.file"
@@ -49,13 +49,23 @@ onMounted(() => {
                 <h1>{{ page.title }}</h1>
                 <UIMarkdown preview v-if="guide.intro" :value="guide.intro" />
                 <StoryExample v-for="story in guide.items" :key="story.value" :file="guide.file" :story="story" />
-                <template v-if="page.url===catalog">
-                    <section v-for="[name,entries] in groups" :key="name" class="chapter" :id="name.toLowerCase()">
-                        <h2 class="section-title">{{name}}</h2>
+                <template v-if="page.url === catalog">
+                    <section v-for="[name, entries] in groups" :key="name" class="chapter" :id="name.toLowerCase()">
+                        <h2 class="section-title">{{ name }}</h2>
                         <div class="catalog">
                             <NuxtLink v-for="entry in entries" :key="entry.url" :to="entry.url" no-prefetch>
-                                <img v-for="mode in ['light','dark']" :key="mode" :class="'preview-'+mode" loading="lazy" alt="" :src="images['../previews/'+mode+'/'+entry.title+'.webp']"/>
-                                <div><strong>{{entry.title}}</strong><p>{{entry.description}}</p></div>
+                                <img
+                                    v-for="mode in ['light', 'dark']"
+                                    :key="mode"
+                                    :class="'preview-' + mode"
+                                    loading="lazy"
+                                    alt=""
+                                    :src="images['../previews/' + mode + '/' + entry.title + '.webp']"
+                                />
+                                <div>
+                                    <strong>{{ entry.title }}</strong>
+                                    <p>{{ entry.description }}</p>
+                                </div>
                             </NuxtLink>
                         </div>
                     </section>
@@ -64,18 +74,32 @@ onMounted(() => {
                 <ComponentTheme v-if="guide.theme" :theme="guide.theme" class="chapter" />
                 <ComponentHistory v-if="guide.changes?.length" :changes="guide.changes" class="chapter" />
                 <nav class="pager" aria-label="Adjacent pages">
-                    <template v-for="offset in [-1,1]" :key="offset">
-                        <NuxtLink v-if="pages[index+offset]" :rel="offset<0?'prev':'next'" :to="pages[index+offset].url">
-                            <span><UIIcon :name="pages[index+offset].component?'square-stack':'terminal'" :size="18"/></span>
-                            <strong>{{pages[index+offset].title}}</strong>
-                            <p>{{pages[index+offset].description}}</p>
+                    <template v-for="offset in [-1, 1]" :key="offset">
+                        <NuxtLink
+                            v-if="pages[index + offset]"
+                            :rel="offset < 0 ? 'prev' : 'next'"
+                            :to="pages[index + offset].url"
+                        >
+                            <span
+                                ><UIIcon
+                                    :name="pages[index + offset].component ? 'square-stack' : 'terminal'"
+                                    :size="18"
+                            /></span>
+                            <strong>{{ pages[index + offset].title }}</strong>
+                            <p>{{ pages[index + offset].description }}</p>
                         </NuxtLink>
                     </template>
                 </nav>
             </article>
             <aside>
                 <UITitle v-if="toc.length" title="On this page" size="sm" />
-                <UIMenu color="neutral" v-if="toc.length" orientation="vertical" :items="toc" aria-label="On this page" />
+                <UIMenu
+                    color="neutral"
+                    v-if="toc.length"
+                    orientation="vertical"
+                    :items="toc"
+                    aria-label="On this page"
+                />
                 <UISeparator v-if="toc.length" />
                 <UIButton
                     variant="ghost"
@@ -97,14 +121,18 @@ onMounted(() => {
     </UIContainer>
 </template>
 <style scoped>
-.document :deep(.guide > article > :is(h2,h3)) { scroll-margin-top: 24px; }
+.document :deep(.guide > article > :is(h2, h3)) {
+    scroll-margin-top: 24px;
+}
 .document :deep(.section-title) {
     font-size: 1.5rem;
     line-height: 1.25;
-    letter-spacing: -.025em;
+    letter-spacing: -0.025em;
     font-weight: 600;
 }
-.document > :is(.guide,.example,.chapter,.pager) { margin-top: 24px; }
+.document > :is(.guide, .example, .chapter, .pager) {
+    margin-top: 24px;
+}
 .layout {
     max-width: 1110px;
     margin: auto;
@@ -136,14 +164,58 @@ aside {
     max-height: calc(100dvh - 130px);
     overflow: auto;
 }
-.pager {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.pager a,.catalog a {background:var(--ui-bg-elevated);border:1px solid var(--ui-border);border-radius:12px;overflow:hidden;overflow-wrap:anywhere}
-.pager a {padding:24px;display:flex;flex-direction:column;align-items:flex-start}
-.pager a[rel=next]{grid-column:2;align-items:flex-end;text-align:right}
-.pager span{display:grid;place-items:center;border-radius:50%;background:var(--ui-bg-elevated);width:34px;height:34px;margin-bottom:16px}
-.pager p,.catalog p{margin-top:6px;color:var(--ui-text-muted);font-size:14px}
-.pager a:hover,.catalog a:hover{border-color:var(--ui-text-muted)}
-@media(max-width:640px){.pager{grid-template-columns:1fr;gap:12px}.pager a[rel=next]{grid-column:1}}
+.pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.pager a,
+.catalog a {
+    background: var(--ui-bg-elevated);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.pager a {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.pager a[rel='next'] {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+}
+.pager span {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ui-bg-elevated);
+    width: 34px;
+    height: 34px;
+    margin-bottom: 16px;
+}
+.pager p,
+.catalog p {
+    margin-top: 6px;
+    color: var(--ui-text-muted);
+    font-size: 14px;
+}
+.pager a:hover,
+.catalog a:hover {
+    border-color: var(--ui-text-muted);
+}
+@media (max-width: 640px) {
+    .pager {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .pager a[rel='next'] {
+        grid-column: 1;
+    }
+}
 
 .row {
     display: flex;
@@ -155,14 +227,31 @@ aside {
     display: grid;
     gap: 16px;
     grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-    margin-top:16px;
+    margin-top: 16px;
 }
-.catalog img{background:var(--ui-border);width:100%;aspect-ratio:16/9;object-fit:contain;border-bottom:1px solid var(--ui-border)}
-.catalog a>div{padding:16px}
-.preview-dark,.dark .preview-light{display:none}
-:global(.dark .catalog .preview-dark){display:block}
-:global(.dark .catalog .preview-light){display:none}
-.catalog strong,.pager strong{font-weight:550;
+.catalog img {
+    background: var(--ui-border);
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: contain;
+    border-bottom: 1px solid var(--ui-border);
+}
+.catalog a > div {
+    padding: 16px;
+}
+.preview-dark,
+.dark .preview-light {
+    display: none;
+}
+:global(.dark .catalog .preview-dark) {
+    display: block;
+}
+:global(.dark .catalog .preview-light) {
+    display: none;
+}
+.catalog strong,
+.pager strong {
+    font-weight: 550;
 }
 @media (max-width: 1180px) {
     aside {

@@ -1,4 +1,4 @@
-import {describeStory} from './descriptions.mjs'
+import { describeStory } from './descriptions.mjs'
 import { themeFor } from './theme.mjs'
 import { history } from './history.mjs'
 import ts from 'typescript'
@@ -58,7 +58,12 @@ add(
         .replace('(src/runtime/components)', `(${catalog})`)
         .replace('(app/app.vue)', `(${repo}/blob/main/app/app.vue)`),
 )
-add('Components', 'Components', catalog, `Explore ${new Set(stories.map(s=>s.title)).size} components for Nuxt and Vue. Open a component to try it and copy the Vue example.`)
+add(
+    'Components',
+    'Components',
+    catalog,
+    `Explore ${new Set(stories.map((s) => s.title)).size} components for Nuxt and Vue. Open a component to try it and copy the Vue example.`,
+)
 const grouped = Object.groupBy(stories, (s) => s.title)
 for (const [key, items] of Object.entries(grouped)) {
     const [group, title] = key.split('/')
@@ -94,7 +99,12 @@ for (const [key, items] of Object.entries(grouped)) {
                 value: id,
                 exportName,
                 label: name,
-                description: describeStory(title, exportName, ts.getTextOfJSDocComment(ts.getJSDocCommentsAndTags(node)[0]?.comment), meta.props),
+                description: describeStory(
+                    title,
+                    exportName,
+                    ts.getTextOfJSDocComment(ts.getJSDocCommentsAndTags(node)[0]?.comment),
+                    meta.props,
+                ),
                 source,
                 line: tree.getLineAndCharacterOfPosition(node.getStart()).line + 1,
             }
@@ -119,18 +129,34 @@ const index = pages.map(({ group, title, url, items, md, reference, file }, i) =
         while (headings.some((h) => h.id === id)) id = key + '-' + ++n
         headings.push({ label: text, id })
     }
-    writeFileSync(out + '/' + i + '.json', JSON.stringify({ theme:file ? themeFor(file):undefined, changes: file ? history(file) : [], intro, content, items, file, headings }))
+    writeFileSync(
+        out + '/' + i + '.json',
+        JSON.stringify({
+            theme: file ? themeFor(file) : undefined,
+            changes: file ? history(file) : [],
+            intro,
+            content,
+            items,
+            file,
+            headings,
+        }),
+    )
     return {
         group,
         title,
         url,
-        description: ({
-            Avatar:'Show a profile photo, initials or an icon.',
-            Installation:'Add Iota to a Nuxt application.',
-            Configuration:'Configure component prefixes, icons and fonts.',
-            Development:'Run the kit locally and test your changes.',
-            Components:'Browse the component library.',
-        })[title] || (intro || items?.[0]?.description || title).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[`*]/g,'').split(/(?<=\.)\s/)[0],
+        description:
+            {
+                Avatar: 'Show a profile photo, initials or an icon.',
+                Installation: 'Add Iota to a Nuxt application.',
+                Configuration: 'Configure component prefixes, icons and fonts.',
+                Development: 'Run the kit locally and test your changes.',
+                Components: 'Browse the component library.',
+            }[title] ||
+            (intro || items?.[0]?.description || title)
+                .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+                .replace(/[`*]/g, '')
+                .split(/(?<=\.)\s/)[0],
         keywords: [...headings.map((h) => h.label), ...(items || []).map((s) => s.label)],
         component: !!items,
     }

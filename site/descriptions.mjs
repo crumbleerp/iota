@@ -1,9 +1,11 @@
 const guidance = {
     Calendar: {
-        Default: 'Use `v-model` to read the selected day. Click the month heading to switch to the month grid, then click the year to jump across years. Select a month to return to the day grid.',
+        Default:
+            'Use `v-model` to read the selected day. Click the month heading to switch to the month grid, then click the year to jump across years. Select a month to return to the day grid.',
         Month: 'Set `type="month"` to select an entire month. The default `date` mode lets you pick an individual day.',
         Year: 'Set `type="year"` to stop at the year grid. This works well for an annual report or a graduation year.',
-        Multiple: 'Enable `multiple` to select independent dates. Bind an array to `v-model` and select a highlighted date again to remove it.',
+        Multiple:
+            'Enable `multiple` to select independent dates. Bind an array to `v-model` and select a highlighted date again to remove it.',
         Range: 'Enable `range` to select a continuous interval. Pick the start, then move to the end date to preview the interval before confirming it.',
     },
     ProgressGroup: {
@@ -17,10 +19,17 @@ const guidance = {
 }
 export function describeStory(title, name, text, props) {
     if (guidance[title]?.[name]) return guidance[title][name]
-    const prop = props.find(p=>!p.global && p.name.toLowerCase()===name.toLowerCase())
-    if(!prop) return text
-    const key = prop.name.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())
-    const body = (text || prop.description || '').replace(new RegExp('\\b'+key+'\\b','g'),'`'+key+'`')
-    const fallback = prop.default && /^(true|false|\d+|['"][\w-]+['"])$/.test(prop.default) ? ' The default is `'+prop.default.replace(/['"]/g,'')+'`.' : ''
-    return body + fallback + (body.includes('`'+key+'`') ? '' : '\n\n`'+key+'?: '+prop.type.replaceAll('`','')+'`')
+    const prop = props.find((p) => !p.global && p.name.toLowerCase() === name.toLowerCase())
+    if (!prop) return text
+    const key = prop.name.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())
+    const body = (text || prop.description || '').replace(new RegExp('\\b' + key + '\\b', 'g'), '`' + key + '`')
+    const fallback =
+        prop.default && /^(true|false|\d+|['"][\w-]+['"])$/.test(prop.default)
+            ? ' The default is `' + prop.default.replace(/['"]/g, '') + '`.'
+            : ''
+    return (
+        body +
+        fallback +
+        (body.includes('`' + key + '`') ? '' : '\n\n`' + key + '?: ' + prop.type.replaceAll('`', '') + '`')
+    )
 }

@@ -1,5 +1,5 @@
 <script setup>
-import {preloadGuide} from './guides'
+import { preloadGuide } from './guides'
 import { useMediaQuery } from '@vueuse/core'
 import data from '../.cache/content/index.json'
 const { pages, repo, version, start, catalog } = data
@@ -109,7 +109,8 @@ watch(
                 </template>
                 <template #body="{ collapsed }">
                     <div class="navigation" @pointerover="preloadGuide" @focusin="preloadGuide">
-                        <UIMenu color="neutral"
+                        <UIMenu
+                            color="neutral"
                             v-model="expanded"
                             :items="menu"
                             :selected="route.path"
@@ -126,7 +127,14 @@ watch(
                 </template>
                 <template #toolbar>
                     <div class="toolbar">
-                        <div class="desktop"><UIMenu color="neutral" variant="solid" :items="top" aria-label="Documentation sections" /></div>
+                        <div class="desktop">
+                            <UIMenu
+                                color="neutral"
+                                variant="solid"
+                                :items="top"
+                                aria-label="Documentation sections"
+                            />
+                        </div>
                         <div class="compact">
                             <NuxtLink to="/"
                                 ><img class="brandmark" src="../../assets/logo-light.svg" alt="Iota"
@@ -139,7 +147,8 @@ watch(
                                     label="Search"
                                     icon="search"
                                     :kbds="['meta', 'K']"
-                                    variant="soft" color="neutral"
+                                    variant="soft"
+                                    color="neutral"
                                     @click="searching = true"
                                 />
                             </div>
@@ -168,7 +177,8 @@ watch(
         </div>
         <UIDialog v-model:open="searching" title="Search documentation">
             <template #body
-                ><UICommandPalette color="neutral"
+                ><UICommandPalette
+                    color="neutral"
                     :groups="commands"
                     value-key="value"
                     @update:model-value="(url) => url && navigateTo(url)"
