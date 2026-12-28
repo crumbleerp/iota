@@ -1,8 +1,8 @@
 import dark from '../../../assets/symbol-light.svg?url'
 import light from '../../../assets/symbol.svg?url'
 
-/** Contrast the Iota mark with the surrounding canvas. */
-export const AVATAR_MARK = { light: dark, dark: light }
+/** Contrast the Iota mark with the inverted avatar background. */
+export const AVATAR_MARK = { light, dark }
 
 /** Image and fallback sizes in ascending order. */
 export const AVATAR_SIZES = ['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const
