@@ -3,11 +3,13 @@
     import { h, type VNodeChild } from 'vue'
     import UISeparator from '../../element/separator/Separator.vue'
     import Quote from '../../internal/quote/Quote.vue'
+    import UIPreview from '../../overlay/preview/Preview.vue'
     import { MARKDOWN_HIGHLIGHT } from './Markdown.const'
     import recipe from './Markdown.theme'
 
     const props = defineProps<{
         value: string
+        preview?: boolean
         theme?: Partial<Record<keyof typeof recipe.slots, string>>
     }>()
 
@@ -68,8 +70,20 @@
             case 'blockquote': return h(Quote, {
                 class: styles.quote({ class: props.theme?.quote }), theme: { mark: props.theme?.mark },
             }, { default: () => token.tokens?.map(methods.renderToken) })
-            case 'link': return h('a', { href: methods.resolveUrl(token.href), title: token.title, class: styles.link({ class: props.theme?.link }) }, token.tokens?.map(methods.renderToken))
-            case 'image': return h('img', { src: methods.resolveUrl(token.href, true), alt: token.text, title: token.title, loading: 'lazy', class: styles.image({ class: props.theme?.image }) })
+            case 'link': {
+                const src = methods.resolveUrl(token.href, true)
+                const image = token.tokens?.length === 1 && token.tokens[0]?.type === 'image' ? token.tokens[0] : undefined
+                if (props.preview && src && /\.(?:png|gif|svg|webp|jpe?g|avif)(?:[?#]|$)/i.test(src)) {
+                    if (image) return h(UIPreview, { src, alt: image.text, thumbnail: methods.resolveUrl(image.href, true), title: token.title ?? undefined })
+                    return h(UIPreview, { src, alt: token.text, theme: { trigger: 'text-violet-800 dark:text-veil' } }, { default: () => token.text })
+                }
+                return h('a', { href: methods.resolveUrl(token.href), title: token.title, class: styles.link({ class: props.theme?.link }) }, token.tokens?.map(methods.renderToken))
+            }
+            case 'image': {
+                const src = methods.resolveUrl(token.href, true)
+                if (props.preview && src) return h(UIPreview, { src, alt: token.text, title: token.title ?? undefined })
+                return h('img', { src: methods.resolveUrl(token.href, true), alt: token.text, title: token.title, loading: 'lazy', class: styles.image({ class: props.theme?.image }) })
+            }
             case 'list': return h(token.ordered ? 'ol' : 'ul', {
                 start: token.ordered ? token.start : undefined,
                 class: styles.list({ ordered: token.ordered, class: props.theme?.list }),
