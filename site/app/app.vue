@@ -98,7 +98,6 @@ watch(
                             color="neutral"
                             variant="ghost"
                             size="sm"
-                            :theme="{ base: 'p-1' }"
                             @click="drawer = false"
                         >
                             <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
@@ -150,7 +149,6 @@ watch(
                                 color="neutral"
                                 variant="ghost"
                                 size="sm"
-                                :theme="{ base: 'p-1' }"
                                 @click="drawer = false"
                             >
                                 <img class="brandmark" src="../../assets/logo-light.svg" alt="Iota" />
@@ -217,9 +215,6 @@ watch(
 .toolbar {
     flex: 1;
     justify-content: space-between;
-}
-.identity {
-    gap: 4px;
 }
 .navigation {
     padding: 0 6px 12px;
