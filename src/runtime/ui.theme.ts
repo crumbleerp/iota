@@ -32,7 +32,7 @@ const theme = {
         error: 'text-rose-800 dark:text-rose-200',
     },
     surface: {
-        neutral: { outline: '', soft: '', subtle: '' },
+        neutral: { outline: '', soft: 'bg-neutral-200 dark:bg-neutral-700', subtle: '' },
         primary: { outline: 'border-aster', soft: 'bg-veil', subtle: 'bg-aster/10 border-aster/50' },
         secondary: { outline: 'border-veil', soft: 'bg-veil/85', subtle: 'bg-veil/10 border-veil/50' },
         info: { outline: 'border-azure', soft: 'bg-mist', subtle: 'bg-azure/10 border-azure/50' },
