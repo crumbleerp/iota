@@ -1,4 +1,17 @@
 const guidance = {
+    Progress: {
+        Default: 'The bar shows 60 of 100 steps. Use the Storybook controls to change the value.',
+        Inverted: 'The fill starts at the opposite end. Use the orientation control in Storybook to compare both axes.',
+    },
+    Title: {
+        Compact: 'Use `compact` to reduce the gap between the title and the description.',
+    },
+    Field: {
+        Search: 'Use the search control in Storybook to switch between search states.',
+    },
+    Markdown: {
+        Default: 'Edit the value control in Storybook to preview headings, links, lists and code.',
+    },
     Calendar: {
         Default:
             'Use `v-model` to read the selected day. Click the month heading to switch to the month grid, then click the year to jump across years. Select a month to return to the day grid.',
