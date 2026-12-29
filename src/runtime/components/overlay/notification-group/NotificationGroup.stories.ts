@@ -57,7 +57,7 @@ const meta = {
                 },
             }
             onUnmounted(controller.clear)
-            return () => h('div', { class: 'flex flex-wrap justify-center gap-2' }, [
+            return () => h('div', { class: ['flex flex-wrap justify-center gap-2 p-4', args.position?.startsWith('top') ? 'self-end' : 'self-start'] }, [
                 mode === 'promise'
                     ? [methods.button('Deploy', () => actions.deploy(false)), methods.button('Simulate failure', () => actions.deploy(true))]
                     : methods.button('Show notification', actions.show),
