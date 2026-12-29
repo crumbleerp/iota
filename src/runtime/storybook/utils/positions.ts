@@ -23,6 +23,6 @@ export function createPlacements(renderPanel: (location: typeof LOCATIONS[number
                 key: location,
                 class: 'flex min-w-0 items-center justify-center last:col-start-3',
             }, [
-                renderPanel(location, () => h(Button, { class: 'w-full max-w-24', icon: 'refresh', 'aria-label': `Refresh revisions, ${location}`, variant: 'soft', color: 'neutral' })),
+                renderPanel(location, () => h(Button, { class: 'size-11', icon: 'refresh', 'aria-label': `Refresh revisions, ${location}`, variant: 'soft', color: 'neutral' })),
             ])))))
 }
