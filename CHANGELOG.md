@@ -1,5 +1,11 @@
 # Changelog
 
+## Documentation after 0.2.9
+
+- Keep retained dialogs above the page and give drawer scaling a visible background.
+- Keep notification controls clear of the stack and use consistent placement targets.
+- Clarify which examples use Storybook controls.
+
 ## 0.2.9
 
 - Modal popovers prevent background scrolling, including inside nested page layouts. Closing the last panel restores scrolling.
