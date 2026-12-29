@@ -56,7 +56,7 @@ export const Scrollable: StoryObj<typeof meta> = {
 
 /** Retain an uncontrolled draft between visits. */
 export const Unmount: StoryObj<typeof meta> = {
-    render: args => () => h(Dialog, { ...args, unmountOnHide: false, portal: false }, {
+    render: args => () => h(Dialog, { ...args, unmountOnHide: false }, {
         default: () => h(Button, { label: 'Edit draft' }),
         body: () => h(Field<UI.Icon.Name, string, ModelModifiers>, { 'aria-label': 'Draft', placeholder: 'Write a draft, close and reopen' }),
     }),
