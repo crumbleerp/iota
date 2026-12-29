@@ -47,7 +47,7 @@ export const Right: StoryObj<typeof meta> = { args: { direction: 'right' } }
 /** Scale the page beneath the drawer. */
 export const ScaleBackground: StoryObj<typeof meta> = {
     args: { shouldScaleBackground: true, setBackgroundColorOnScale: true },
-    render: args => () => h('main', { 'data-vaul-drawer-wrapper': true, class: 'grid story-fill place-items-center bg-default' }, [
+    render: args => () => h('main', { 'data-vaul-drawer-wrapper': true, class: 'grid story-fill min-h-64 w-full place-items-center rounded-xl border border-default bg-elevated' }, [
         h(Drawer, args, () => h(Button, { label: 'View logs' })),
     ]),
     parameters: { layout: 'fullscreen' },
